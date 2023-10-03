@@ -6,6 +6,8 @@ import useReadCSV from "./parse/csvParser";
 function App() {
     const csvData = useReadCSV();
 
+    console.log(csvData);
+
     return (
         <>
             <article>

@@ -1,18 +1,23 @@
 import "./App.css";
-import Navbar from "./components/Navbar/Navbar";
-import FilmCard from "./components/FilmCard/FilmCard";
 import useReadCSV from "./parse/csvParser";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import HomePage from "./pages/HomePage/HomePage";
+import SearchPage from "./pages/SearchPage/SearchPage";
+import FilmPage from "./pages/FilmPage/FilmPage";
 
 function App() {
     const csvData = useReadCSV();
 
     return (
-        <>
-            <article>
-                <Navbar />
-                <FilmCard />
-            </article>
-        </>
+        <article>
+            <Router>
+                <Routes>
+                    <Route path="" element={<HomePage />}></Route>
+                    <Route path="/search/" element={<SearchPage />}></Route>
+                    <Route path="/movies/:id/" element={<FilmPage />}></Route>
+                </Routes>
+            </Router>
+        </article>
     );
 }
 

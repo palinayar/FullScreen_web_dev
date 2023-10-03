@@ -1,0 +1,10 @@
+.arrow-button {
+    color: #bc64c5;
+    background-color: transparent;
+    width: auto;
+}
+
+.arrow-button:hover {
+    color: #d3bdd6;
+    cursor: pointer;
+}

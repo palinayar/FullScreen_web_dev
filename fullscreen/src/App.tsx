@@ -8,6 +8,8 @@ import FilmPage from "./pages/FilmPage/FilmPage";
 function App() {
     const csvData = useReadCSV();
 
+    console.log(csvData);
+
     return (
         <article>
             <Router>

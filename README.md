@@ -1,92 +1,110 @@
-# Prosjekt 2
+# Prosjekt 2 - Team 17 - FullScreen
 
+Our FullScreen application ...
 
+## Key Features
+
+**Film Cards:**
+
+**Search:**
+
+**Watched-List:**
+
+**Responsive Design:**
 
 ## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+To get started with our weather web application, follow these steps:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+1. [Clone the repository](https://gitlab.stud.idi.ntnu.no/it2810-h23/Team-17/prosjekt-2.git) to your local machine.
 
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+2. Make sure you are in the _fullscreen folder_.
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.stud.idi.ntnu.no/it2810-h23/Team-17/prosjekt-2.git
-git branch -M main
-git push -uf origin main
+cd fullscreen/
 ```
 
-## Integrate with your tools
+3. [Install the required dependencies](./fullscreen/package.json) by running
 
-- [ ] [Set up project integrations](https://gitlab.stud.idi.ntnu.no/it2810-h23/Team-17/prosjekt-2/-/settings/integrations)
+```
+npm install
+```
 
-## Collaborate with your team
+4. Launch the application with
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```
+npm run dev
+```
 
-## Test and Deploy
+5. A link to a local version of the website will be given in the terminal. Copy and paste this link in the browser of your choosing or open it in your default browser by following:
 
-Use the built-in continuous integration in GitLab.
+    Windows: Ctrl + click on link
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+    Mac: Command + click on link
 
-***
+You will also find an already running [instanse of the application here](http://it2810-17.idi.ntnu.no/project2/)
 
-# Editing this README
+## Compatibility
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+The web application has been tested on, and is compatible with, Google Chrome, Safari and Microsoft Edge.
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## API
 
-## Name
-Choose a self-explaining name for your project.
+## Code quality
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+We employ Prettier and ESLint to improve code quality by enhancing readability, consistency and identifying potential issues. Prettier focuses on code formatting and readability, while linting delves deeper into code quality by identifying potential issues and enforcing coding standards.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Prettier
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Prettier is a code formatting tool that ensures a uniform and visually pleasing style, making the code more readable and comprehensible.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Linting
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+We use ESLint as the project's linting tool which analyzes the code for potential issues, enforces coding standards, and promotes best practices, enhancing code maintainability and preventing bugs. Run linting by typing the following command in the terminal (Make sure you are in the folder _fullscreen_):
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```
+npm run lint
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Project architecture
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Our web application implementation is located in the _src_ folder within the root folder _fullscreen_.
+All components are gathered in a _components_ folder as per React project architecture conventions. Every component is located in a dedicated folder containing the source code tsx file and the styling css file. Furthermore, the types we have created to use in this project is located in _src/types_.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+We have also decided to separate the tests from the source code by putting tests, coverage, mocking and the setup file in a separate folder called _test_. More info on testing can be found below in this README file.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Testing
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The testing for this application is not complete. As of now, the testing environment is set up and tests are written for the most important functionality.
 
-## License
-For open source projects, say how it is licensed.
+### Run tests
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+To run the tests for the project input the following commands in the terminal:
+
+```
+cd weather-app/
+
+npm run test
+```
+
+To receive a test coverage report:
+
+```
+cd weather-app/
+
+npm run coverage
+```
+
+### Technical testing
+
+The tests written for this project are implemented using Vitest, a testing framework that is based on the Jest framework and React testing library. The project’s tests can be catagorized as UI tests, service tests, and unit tests.
+
+#### Mocking
+
+#### UI tests
+
+#### Service tests
+
+#### Unit tests
+
+### Usability testing

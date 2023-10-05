@@ -1,6 +1,16 @@
+.film-card-wrapper {
+    background-color: #782581;
+    border-radius: 5px;
+}
+
+.film-card-wrapper:hover {
+    transform: scale(1.05);
+    transition: transform 0.5s ease-in-out;
+}
+
 .film-card {
-    /* margin: 20px; */
-    width: 200px;
+    margin-top: 10px;
+    width: 170px;
     height: 250px;
     border-radius: 2%;
 }
@@ -8,16 +18,18 @@
 .movie-poster {
     width: 70%;
     height: auto;
+    border-radius: 5px;
 }
 
 .movie-title {
-    color: #9e27ab;
+    color: #d1cbd2;
+    font-weight: 600;
 }
 
 .film-card-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
 
 @media (max-width: 768px) {

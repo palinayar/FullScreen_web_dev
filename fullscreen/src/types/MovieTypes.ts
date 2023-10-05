@@ -3,7 +3,7 @@ type Movie = {
     title: string;
     releaseYear: number;
     certificate: string;
-    runtime: number;
+    runtime: string;
     genre: string;
     rating: number;
     summary: string;

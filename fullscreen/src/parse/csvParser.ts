@@ -1,4 +1,4 @@
-import Papa, { ParseResult } from "papaparse";
+import Papa from "papaparse";
 import { useEffect, useState } from "react";
 
 /**

@@ -1,7 +1,27 @@
 .film-card {
-    margin: auto;
+    /* margin: 20px; */
     width: 200px;
     height: 250px;
     border-radius: 2%;
-    background-color: #9e27ab;
+}
+
+.movie-poster {
+    width: 70%;
+    height: auto;
+}
+
+.movie-title {
+    color: #9e27ab;
+}
+
+.film-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+    .film-card-container {
+        justify-content: center;
+    }
 }

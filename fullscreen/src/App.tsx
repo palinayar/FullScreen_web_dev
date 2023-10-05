@@ -8,18 +8,33 @@ import FilmPage from "./pages/FilmPage/FilmPage";
 function App() {
     const csvData = useReadCSV();
 
-    console.log(csvData);
-
     return (
-        <article>
-            <Router>
-                <Routes>
-                    <Route path="" element={<HomePage />}></Route>
-                    <Route path="/search/" element={<SearchPage />}></Route>
-                    <Route path="/movies/:id/" element={<FilmPage />}></Route>
-                </Routes>
-            </Router>
-        </article>
+        <>
+            {csvData && csvData.length != 0 && (
+                <article>
+                    <Router>
+                        <Routes>
+                            <Route
+                                path=""
+                                element={
+                                    <HomePage
+                                        movieData={csvData.slice(0, 24)}
+                                    />
+                                }
+                            ></Route>
+                            <Route
+                                path="/search/"
+                                element={<SearchPage />}
+                            ></Route>
+                            <Route
+                                path="/movies/:id/"
+                                element={<FilmPage />}
+                            ></Route>
+                        </Routes>
+                    </Router>
+                </article>
+            )}
+        </>
     );
 }
 

@@ -4,36 +4,35 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage/HomePage";
 import SearchPage from "./pages/SearchPage/SearchPage";
 import FilmPage from "./pages/FilmPage/FilmPage";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+import NavbarSearch from "./components/Navbar/NavbarSearch";
+import { RecoilRoot } from "recoil";
 
 function App() {
     const csvData = useReadCSV();
 
     return (
         <>
-            {csvData && csvData.length != 0 && (
-                <article>
+            <RecoilRoot>
+                {csvData && csvData.length != 0 && (
                     <Router>
+                        <NavbarSearch />
                         <Routes>
                             <Route
-                                path=""
+                                path="/"
                                 element={
                                     <HomePage
                                         movieData={csvData.slice(0, 24)}
                                     />
                                 }
-                            ></Route>
-                            <Route
-                                path="/search/"
-                                element={<SearchPage />}
-                            ></Route>
-                            <Route
-                                path="/movies/:id/"
-                                element={<FilmPage />}
-                            ></Route>
+                            />
+                            <Route path="/search" element={<SearchPage />} />
+                            <Route path="/movies/:id/" element={<FilmPage />} />
                         </Routes>
                     </Router>
-                </article>
-            )}
+                )}
+            </RecoilRoot>
         </>
     );
 }

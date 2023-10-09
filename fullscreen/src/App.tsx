@@ -28,11 +28,9 @@ function App() {
                                     />
                                 }
                             />
-                            <Route path="/search" element={<SearchPage />} />
-                                path="/search"
                             <Route
+                                path="/search"
                                 element={<SearchPage movieData={csvData} />}
-                                path="/movies/:Series_Title"
                             />
                             <Route
                                 path="/movies/:Series_Title"

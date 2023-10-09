@@ -6,11 +6,13 @@ interface FilmCardProps {
 }
 
 const FilmCard = ({ movie }: FilmCardProps) => {
+    const to = { pathname: `/movies/${movie.title}`, state: { movie } };
+
     return (
         <article className="film-card-wrapper">
             <article className="film-card">
                 <NavLink
-                    to={"/movies/" + movie.title + "-" + movie.releaseYear}
+                    to={to}
                     style={{ textDecoration: "none", color: "#5B5B5B" }}
                 >
                     <img

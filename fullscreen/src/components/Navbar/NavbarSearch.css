@@ -1,1 +1,15 @@
+.btn-outline-success {
+    color: #cb4ada;
+    border-color: #cb4ada;
+}
+.btn-outline-success:hover {
+    background-color: #cb4ada;
+    border-color: #cb4ada;
+}
 
+.alignSearch {
+    margin: auto;
+    /* margin-right: 2rem; */
+    margin-top: 0.5rem;
+    width: 80%;
+}

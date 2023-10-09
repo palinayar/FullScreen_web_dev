@@ -13,6 +13,7 @@
     width: 170px;
     height: 250px;
     border-radius: 2%;
+    background-color: #782581;
 }
 
 .movie-poster {
@@ -24,6 +25,7 @@
 .movie-title {
     color: #d1cbd2;
     font-weight: 600;
+    background-color: #782581;
 }
 
 .film-card-container {

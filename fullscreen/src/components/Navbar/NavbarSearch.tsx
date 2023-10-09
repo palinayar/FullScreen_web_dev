@@ -9,7 +9,7 @@ import { GiFilmProjector } from "react-icons/gi";
 //import { NavLink } from "react-router-dom";
 import { useRecoilState } from "recoil";
 import { searchQueryAtom } from "../../recoil/atoms/searchAtoms";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 /* get the input from search and send it to SearchPage in folder pages */
 /*interface SearchProps {
@@ -40,24 +40,6 @@ const NavbarSearch = () => {
     return (
         // navbar should be dark, but bg-body-tertiary is light
         <Navbar expand="md" bg="dark" data-bs-theme="dark">
-            <style type="text/css">
-                {`
-                          .btn-outline-success {
-                            color: #cb4ada;
-                            border-color: #cb4ada;
-                          }
-                          .btn-outline-success:hover {
-                            background-color: #cb4ada;
-                            border-color: #cb4ada;
-                          }
-                          .alignSearch {
-                            margin: auto; 
-                            /* margin-right: 2rem; */
-                            margin-top: 0.5rem;
-                            width: 80%;
-                          }
-                          `}
-            </style>
             <Container fluid>
                 <Navbar.Brand href="#" className="logo">
                     <div className="d-flex align-items-center">
@@ -86,10 +68,9 @@ const NavbarSearch = () => {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
-                        {/*  <NavLink to={"/search/"}>
+                        <NavLink to={"/search/"}>
                             <Button variant="outline-success">Search</Button>
-                        </NavLink> */}
-                        <Button variant="outline-success">Search</Button>
+                        </NavLink>
                     </Form>
                 </Navbar.Collapse>
             </Container>

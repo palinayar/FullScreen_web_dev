@@ -1,5 +1,84 @@
-const FilmPage = () => {
-    return <h1>Film page</h1>;
+import React from "react";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import Image from "react-bootstrap/Image";
+import Table from "react-bootstrap/Table";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+interface FilmPageProps {
+    csvData: Movie[];
+}
+const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
+    // Get the right movie details by getting the movie title from the pathname
+    // NB: workaround until we can implement queeries with a database
+    const pathnameParts = window.location.pathname.split("/");
+    const movieTitleArray =
+        pathnameParts[pathnameParts.length - 1].split("%20");
+    const movieTitle = movieTitleArray.join(" ");
+    const movie = csvData.find((movie) => movie.title === movieTitle);
+
+    if (!movie) {
+        return <div>Movie not found</div>;
+    }
+
+    return (
+        <Container fluid>
+            <Row
+                style={{
+                    padding: 50,
+                    alignSelf: "center",
+                }}
+            >
+                <Col xs={4}>
+                    <Image
+                        src={movie.posterLink}
+                        alt="No picture found"
+                        thumbnail
+                        fluid
+                        style={{ width: "100%", height: "auto" }}
+                    />
+                </Col>
+                <Col
+                    xs={6}
+                    style={{
+                        alignItems: "start",
+                        margin: 30,
+                        color: "lightGray",
+                    }}
+                >
+                    <Row>
+                        <h2 style={{ textAlign: "start" }}>{movie.title}</h2>
+                    </Row>
+                    <Row style={{ marginTop: 20, marginBottom: 30 }}>
+                        <Table variant="dark" responsive>
+                            <tbody>
+                                <tr>
+                                    <td>Director:</td>
+                                    <td>{movie.director}</td>
+                                </tr>
+                                <tr>
+                                    <td>Release Year:</td>
+                                    <td>{movie.releaseYear}</td>
+                                </tr>
+                                <tr>
+                                    <td>Runtime:</td>
+                                    <td>{movie.runtime}</td>
+                                </tr>
+                                <tr>
+                                    <td>Rating:</td>
+                                    <td>{movie.rating} / 10</td>
+                                </tr>
+                            </tbody>
+                        </Table>
+                    </Row>
+                    <Row style={{ fontWeight: 300 }}>
+                        <p>{movie.summary}</p>
+                    </Row>
+                </Col>
+            </Row>
+        </Container>
+    );
 };
 
 export default FilmPage;

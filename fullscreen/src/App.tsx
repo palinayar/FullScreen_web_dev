@@ -3,11 +3,12 @@ import useReadCSV from "./parse/csvParser";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import HomePage from "./pages/HomePage/HomePage";
 import SearchPage from "./pages/SearchPage/SearchPage";
-import FilmPage from "./pages/FilmPage/FilmPage";
+//import FilmPage from "./pages/FilmPage/FilmPage";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import NavbarSearch from "./components/Navbar/NavbarSearch";
 import { RecoilRoot } from "recoil";
+import FilmPage from "./pages/FilmPage/FilmPage";
 
 function App() {
     const csvData = useReadCSV();
@@ -28,7 +29,10 @@ function App() {
                                 }
                             />
                             <Route path="/search" element={<SearchPage />} />
-                            <Route path="/movies/:id/" element={<FilmPage />} />
+                            <Route
+                                path="/movies/:Series_Title"
+                                element={<FilmPage csvData={csvData} />}
+                            />
                         </Routes>
                     </Router>
                 )}

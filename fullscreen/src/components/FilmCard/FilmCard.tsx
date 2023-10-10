@@ -13,7 +13,7 @@ const FilmCard = ({ movie }: FilmCardProps) => {
             <article className="film-card">
                 <NavLink
                     to={to}
-                    style={{ textDecoration: "none", color: "#5B5B5B" }}
+                    style={{ textDecoration: "none", color: "#782581" }}
                 >
                     <img
                         className="movie-poster"

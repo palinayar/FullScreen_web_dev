@@ -12,7 +12,6 @@
     margin-top: 10px;
     width: 170px;
     height: 250px;
-    border-radius: 2%;
     background-color: #782581;
 }
 
@@ -32,10 +31,4 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
-}
-
-@media (max-width: 768px) {
-    .film-card-container {
-        justify-content: center;
-    }
 }

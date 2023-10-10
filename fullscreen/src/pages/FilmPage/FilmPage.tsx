@@ -16,9 +16,14 @@ const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
     // NB: workaround until we can implement queeries with a database
     const pathnameParts = window.location.pathname.split("/");
     const movieTitleArray =
-        pathnameParts[pathnameParts.length - 1].split("%20");
+        pathnameParts[pathnameParts.length - 2].split("%20");
     const movieTitle = movieTitleArray.join(" ");
-    const movie = csvData.find((movie) => movie.title === movieTitle);
+    const movieReleaseYear = parseInt(pathnameParts[pathnameParts.length - 1]);
+
+    const movie = csvData.find(
+        (movie) =>
+            movie.title === movieTitle && movie.releaseYear === movieReleaseYear
+    );
 
     if (!movie) {
         return <div>Movie not found</div>;

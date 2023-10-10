@@ -9,36 +9,44 @@ import "./App.css";
 import NavbarSearch from "./components/Navbar/NavbarSearch";
 import { RecoilRoot } from "recoil";
 import FilmPage from "./pages/FilmPage/FilmPage";
+import FavoritesPage from "./pages/FavoritesPage/FavoritesPage";
+import ErrorPage from "./pages/ErrorPage/ErrorPage";
 
 function App() {
-    const csvData = useReadCSV();
+    //Henter data fra csvParser.tsx
+    //Dette er midlertidig, skal hente fra database når den implementeres
+    const { movieData, loading } = useReadCSV();
 
     return (
         <>
             <RecoilRoot>
-                {csvData && csvData.length != 0 && (
-                    <Router>
-                        <NavbarSearch />
-                        <Routes>
-                            <Route
-                                path="/"
-                                element={
-                                    <HomePage
-                                        movieData={csvData.slice(0, 24)}
-                                    />
-                                }
-                            />
-                            <Route
-                                path="/search"
-                                element={<SearchPage movieData={csvData} />}
-                            />
-                            <Route
-                                path="/movies/:Series_Title"
-                                element={<FilmPage csvData={csvData} />}
-                            />
-                        </Routes>
-                    </Router>
-                )}
+                <Router>
+                    <NavbarSearch />
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={
+                                <HomePage
+                                    movieData={movieData.slice(0, 24)}
+                                    isFetching={loading}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/search"
+                            element={<SearchPage movieData={movieData} />}
+                        />
+                        <Route
+                            path="/movies/:Series_Title"
+                            element={<FilmPage csvData={movieData} />}
+                        />
+                        <Route
+                            path="/favorites"
+                            element={<FavoritesPage movieData={movieData} />}
+                        />
+                        <Route path="/error" element={<ErrorPage />} />
+                    </Routes>
+                </Router>
             </RecoilRoot>
         </>
     );

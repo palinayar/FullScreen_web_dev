@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useRecoilState } from "recoil";
-import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteAtoms";
+import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
 import Button from "react-bootstrap/Button";
 import "./FavoriteButton.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -22,13 +22,6 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
     useEffect(() => {
         setIsFavorite(favoriteMovieIds.includes(movieId));
     }, [favoriteMovieIds, movieId]);
-
-    useEffect(() => {
-        localStorage.setItem(
-            "favoriteMovies",
-            JSON.stringify(favoriteMovieIds)
-        );
-    }, [favoriteMovieIds]);
 
     const toggleFavorite = () => {
         setIsFavorite(!isFavorite);

@@ -7,7 +7,9 @@ import { useEffect, useState } from "react";
  * @returns the CSV file parsed as json objects of type Movie
  */
 const useReadCSV = () => {
-    const [movieData, setMovieData] = useState<Movie[] | undefined>([]);
+    const [movieData, setMovieData] = useState<Movie[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<unknown | null>(null);
 
     useEffect(() => {
         const getCSV = async () => {
@@ -48,13 +50,16 @@ const useReadCSV = () => {
                 }
             } catch (error) {
                 console.error("Error fetching or parsing CSV:", error);
+                setError(error);
+            } finally {
+                setLoading(false);
             }
         };
 
         getCSV();
     }, []);
 
-    return movieData;
+    return { movieData, loading, error };
 };
 
 export default useReadCSV;

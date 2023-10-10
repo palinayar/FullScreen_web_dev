@@ -1,5 +1,5 @@
 import { useRecoilValue } from "recoil";
-import { searchQueryAtom } from "../../recoil/atoms/searchAtoms";
+import { searchQueryAtom } from "../../recoil/atoms/searchState";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./SearchPage.css";
 import { useState } from "react";

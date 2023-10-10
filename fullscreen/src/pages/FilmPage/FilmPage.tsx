@@ -5,6 +5,7 @@ import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Table from "react-bootstrap/Table";
 import "bootstrap/dist/css/bootstrap.min.css";
+import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
 
 interface FilmPageProps {
     csvData: Movie[];
@@ -48,7 +49,8 @@ const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
                     }}
                 >
                     <Row>
-                        <h2 style={{ textAlign: "start" }}>{movie.title}</h2>
+                        <h2 style={{ textAlign: "start" }}>{movie.title}</h2>{" "}
+                        <FavoriteButton movieId={movie.title} />
                     </Row>
                     <Row style={{ marginTop: 20, marginBottom: 30 }}>
                         <Table variant="dark" responsive>

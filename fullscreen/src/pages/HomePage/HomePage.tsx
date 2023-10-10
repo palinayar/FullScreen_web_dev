@@ -21,14 +21,27 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
             navigate("/error");
         }
     }, [movieData, setError, navigate, isFetching]);
+
     return (
         <article>
             <h2>Top rated movies</h2>
-            <ControlledCarousel movies={movieData} />
+            {isFetching ? (
+                <p>Loading movies...</p>
+            ) : (
+                <ControlledCarousel movies={movieData} />
+            )}
             <h2>New releases</h2>
-            <ControlledCarousel movies={movieData} />
+            {isFetching ? (
+                <p>Loading movies...</p>
+            ) : (
+                <ControlledCarousel movies={movieData} />
+            )}
             <h2>Staff picks</h2>
-            <ControlledCarousel movies={movieData} />
+            {isFetching ? (
+                <p>Loading movies...</p>
+            ) : (
+                <ControlledCarousel movies={movieData} />
+            )}
         </article>
     );
 };

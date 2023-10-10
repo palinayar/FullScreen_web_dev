@@ -8,7 +8,7 @@ import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
 //import { NavLink } from "react-router-dom";
 import { useRecoilState } from "recoil";
-import { searchQueryAtom } from "../../recoil/atoms/searchAtoms";
+import { searchQueryAtom } from "../../recoil/atoms/searchState";
 import { NavLink, useNavigate } from "react-router-dom";
 
 /* get the input from search and send it to SearchPage in folder pages */
@@ -41,14 +41,14 @@ const NavbarSearch = () => {
         // navbar should be dark, but bg-body-tertiary is light
         <Navbar expand="md" bg="dark" data-bs-theme="dark">
             <Container fluid>
-                <Navbar.Brand href="#" className="logo">
+                <Navbar.Brand as={NavLink} to="/" className="logo">
                     <div className="d-flex align-items-center">
                         <GiFilmProjector /> {/* Icon */}
                         <span className="ms-2">FullScreen</span> {/* Text */}
                     </div>
                 </Navbar.Brand>
                 <Nav className="me-auto">
-                    <Nav.Link href="#">
+                    <Nav.Link as={NavLink} to="/Favorites">
                         <div className="d-flex align-items-center">
                             <span className="ms-2">Favorites</span> {/* Text */}
                         </div>

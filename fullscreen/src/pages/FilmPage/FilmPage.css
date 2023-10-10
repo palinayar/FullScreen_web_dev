@@ -1,0 +1,47 @@
+.without-app-style {
+    padding: 60px;
+    margin: 0px;
+    text-align: start;
+}
+
+.content-row {
+    text-align: start;
+    padding-top: 10px;
+}
+
+.content-container {
+    padding-left: 40px;
+}
+
+.title-align {
+    color: whitesmoke;
+    align-content: start;
+    margin-left: 0px;
+    padding-top: 10px;
+}
+
+.image-style {
+    width: "100%";
+    height: "auto";
+}
+
+.text-color {
+    color: white;
+}
+
+.row {
+    display: -ms-flexbox;
+    display: flex;
+    justify-content: center;
+}
+
+.column {
+    -ms-flex: 50%;
+    flex: 0 1 auto;
+    margin: 30px;
+}
+
+.fav-button-column {
+    padding-top: 10px;
+    padding-left: 0px;
+}

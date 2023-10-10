@@ -5,6 +5,7 @@ import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Table from "react-bootstrap/Table";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./FilmPage.css";
 import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
 
 interface FilmPageProps {
@@ -24,62 +25,67 @@ const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
     }
 
     return (
-        <Container fluid>
-            <Row
-                style={{
-                    padding: 50,
-                    alignSelf: "center",
-                }}
-            >
-                <Col xs={4}>
-                    <Image
-                        src={movie.posterLink}
-                        alt="No picture found"
-                        thumbnail
-                        fluid
-                        style={{ width: "100%", height: "auto" }}
-                    />
-                </Col>
-                <Col
-                    xs={6}
-                    style={{
-                        alignItems: "start",
-                        margin: 30,
-                        color: "lightGray",
-                    }}
-                >
-                    <Row>
-                        <h2 style={{ textAlign: "start" }}>{movie.title}</h2>{" "}
-                        <FavoriteButton movieId={movie.title} />
-                    </Row>
-                    <Row style={{ marginTop: 20, marginBottom: 30 }}>
-                        <Table variant="dark" responsive>
-                            <tbody>
-                                <tr>
-                                    <td>Director:</td>
-                                    <td>{movie.director}</td>
-                                </tr>
-                                <tr>
-                                    <td>Release Year:</td>
-                                    <td>{movie.releaseYear}</td>
-                                </tr>
-                                <tr>
-                                    <td>Runtime:</td>
-                                    <td>{movie.runtime}</td>
-                                </tr>
-                                <tr>
-                                    <td>Rating:</td>
-                                    <td>{movie.rating} / 10</td>
-                                </tr>
-                            </tbody>
-                        </Table>
-                    </Row>
-                    <Row style={{ fontWeight: 300 }}>
-                        <p>{movie.summary}</p>
-                    </Row>
-                </Col>
-            </Row>
-        </Container>
+        <article className="without-app-style">
+            <Container fluid>
+                <Row className="content-row">
+                    <Col xs={4}>
+                        <Image
+                            src={movie.posterLink}
+                            alt="No picture found"
+                            thumbnail
+                            style={{ width: "100%", height: "auto" }}
+                        />
+                    </Col>
+                    <Col xs={6} className="content-container">
+                        <Row>
+                            <Col xs={11}>
+                                <h2 className="title-align">{movie.title}</h2>{" "}
+                            </Col>
+                            <Col xs={1} className="fav-button-column">
+                                <FavoriteButton movieId={movie.title} />
+                            </Col>
+                        </Row>
+                        <Row className="content-row">
+                            <Table variant="dark" responsive>
+                                <tbody className="text-color">
+                                    <tr>
+                                        <td>Director:</td>
+                                        <td>{movie.director}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Release Year:</td>
+                                        <td>{movie.releaseYear}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Runtime:</td>
+                                        <td>{movie.runtime}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rating:</td>
+                                        <td>{movie.rating} / 10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stars:</td>
+                                        <td>
+                                            {movie.star1}
+                                            <br />
+                                            {movie.star2}
+                                            <br />
+                                            {movie.star3}
+                                            <br />
+                                            {movie.star4}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </Table>
+                        </Row>
+                        <Row className="content-row">
+                            <p className="text-color">{movie.summary}</p>
+                        </Row>
+                    </Col>
+                </Row>
+            </Container>
+        </article>
     );
 };
 

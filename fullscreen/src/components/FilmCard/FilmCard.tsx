@@ -6,7 +6,7 @@ interface FilmCardProps {
 }
 
 const FilmCard = ({ movie }: FilmCardProps) => {
-    const to = { pathname: `/movies/${movie.title}`, state: { movie } };
+    const to = { pathname: `/movies/${movie.title}/${movie.releaseYear}` };
 
     return (
         <article className="film-card-wrapper">

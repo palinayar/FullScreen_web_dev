@@ -37,7 +37,7 @@ function App() {
                             element={<SearchPage movieData={movieData} />}
                         />
                         <Route
-                            path="/movies/:Series_Title"
+                            path="/movies/:Series_Title/:Released_Year"
                             element={<FilmPage csvData={movieData} />}
                         />
                         <Route

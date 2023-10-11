@@ -27,7 +27,7 @@ function App() {
                             path="/"
                             element={
                                 <HomePage
-                                    movieData={movieData.slice(0, 24)}
+                                    movieData={movieData}
                                     isFetching={loading}
                                 />
                             }

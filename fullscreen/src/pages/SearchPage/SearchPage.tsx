@@ -44,7 +44,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
     /* 
     Filter the data based on the searchString
     Possible search fields: title, releaseYear, certificate, runtime, director, actors
-    Not possible search fields: poster, rating, metascore, numOfVotes, gross
+    Use prettier-ignore to prevent prettier from removing parenthesis from movie.star4 in line 81
     */
     const searchResults = movieData.filter(
         (movie) =>
@@ -78,7 +78,9 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                     .toLowerCase()
                     .includes(searchString.toLowerCase())) ||
             (typeof movie.star4 === "string" &&
-               (movie.star4).toLowerCase().includes(searchString.toLowerCase())) // prettier-ignore
+               (movie.star4)
+                    .toLowerCase()
+                    .includes(searchString.toLowerCase())) // prettier-ignore
     );
 
     /* If there are no search results, display this message */

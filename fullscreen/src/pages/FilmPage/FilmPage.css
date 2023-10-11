@@ -45,3 +45,9 @@
     padding-top: 10px;
     padding-left: 0px;
 }
+
+.movie-not-found {
+    color: #d1cbd2;
+    padding-top: 100px;
+    text-align: center;
+}

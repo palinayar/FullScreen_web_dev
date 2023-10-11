@@ -35,14 +35,12 @@ const useReadCSV = () => {
                             genre: item.Genre,
                             rating: item.IMDB_Rating,
                             summary: item.Overview,
-                            metaScore: item.Meta_score,
                             director: item.Director,
                             star1: item.Star1,
                             star2: item.Star2,
                             star3: item.Star3,
                             star4: item.Star4,
                             numOfVotes: item.No_of_Votes,
-                            gross: item.Gross,
                         })
                     );
 

@@ -11,13 +11,15 @@ import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
 interface FilmPageProps {
     csvData: Movie[];
 }
-const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
+
+const FilmPage: React.FC<FilmPageProps> = ({ csvData }: FilmPageProps) => {
     // Get the right movie details by getting the movie title from the pathname
-    // NB: workaround until we can implement queeries with a database
+    // Workaround until we can implement queries with a database
     const pathnameParts = window.location.pathname.split("/");
-    const movieTitleArray =
-        pathnameParts[pathnameParts.length - 2].split("%20");
-    const movieTitle = movieTitleArray.join(" ");
+    const movieTitle = decodeURIComponent(
+        pathnameParts[pathnameParts.length - 2].replace(/\+/g, " ")
+    ).replace(/%3F/g, "?");
+
     const movieReleaseYear = parseInt(pathnameParts[pathnameParts.length - 1]);
 
     const movie = csvData.find(
@@ -26,7 +28,7 @@ const FilmPage: React.FC<FilmPageProps> = ({ csvData }) => {
     );
 
     if (!movie) {
-        return <div>Movie not found</div>;
+        return <h2 className="movie-not-found">Movie not found</h2>;
     }
 
     return (

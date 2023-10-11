@@ -6,7 +6,18 @@ interface FilmCardProps {
 }
 
 const FilmCard = ({ movie }: FilmCardProps) => {
-    const to = { pathname: `/movies/${movie.title}/${movie.releaseYear}` };
+    const formatMovieTitle = (title: string) => {
+        return title.replace("?", "%3F");
+    };
+
+    if (typeof movie.title === "number") {
+        movie.title = String(movie.title);
+    }
+    const to = {
+        pathname: `/movies/${formatMovieTitle(movie.title)}/${
+            movie.releaseYear
+        }`,
+    };
 
     return (
         <article className="film-card-wrapper">

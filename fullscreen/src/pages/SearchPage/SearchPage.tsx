@@ -119,7 +119,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
             );
         } else if (movieSort === "Year Old-New") {
             sortedMovies = results.sort((a, b) =>
-                a.releaseYear > b.releaseYear ? 1 : -1
+                a.releaseYear < b.releaseYear ? -1 : 1
             );
         } else if (movieSort === "Ranking High-Low") {
             sortedMovies = results.sort((a, b) =>

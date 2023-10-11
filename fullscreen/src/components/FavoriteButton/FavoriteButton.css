@@ -1,11 +1,9 @@
 .heart-button.favorite:hover {
-    /*color: white;*/
     background-color: rgb(115, 114, 114);
     outline: none;
 }
 
 .heart-button.not-favorite:hover {
-    /*color: red;*/
     background-color: rgb(115, 114, 114);
     outline: none;
 }

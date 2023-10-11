@@ -1,4 +1,5 @@
 import { useRecoilValue } from "recoil";
+
 import "./ErrorPage.css";
 import { errorState } from "../../recoil/atoms/errorState";
 

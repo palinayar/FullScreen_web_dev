@@ -15,7 +15,7 @@ const CreateProfile = () => {
     };
 
     return (
-        <div className="create-profile-wrapper">
+        <article className="create-profile-wrapper">
             <h3 className="create-profile-title">Create new profile</h3>
 
             <Form className="create-profile-form">
@@ -50,7 +50,7 @@ const CreateProfile = () => {
                     </Button>
                 </Form.Group>
             </Form>
-        </div>
+        </article>
     );
 };
 

@@ -1,4 +1,3 @@
-//import { useState } from "react";
 import "./NavbarSearch.css";
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
@@ -6,7 +5,6 @@ import Form from "react-bootstrap/Form";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
-//import { NavLink } from "react-router-dom";
 import { useRecoilState, useRecoilValue } from "recoil";
 import {
     displayCountAtom,
@@ -18,14 +16,8 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import SignInPopup from "../SignInPopup/SignInPopup";
 
-/* get the input from search and send it to SearchPage in folder pages */
-/*interface SearchProps {
-    search: string;
-    setSearch: (search: string) => void;
-}*/
-
 const NavbarSearch = () => {
-    /*Uses Recoil to store the search query, so that the value can be used by other components*/
+    // Uses Recoil to store the search query, so that the value can be used by other components
     const [searchString, setSearch] = useRecoilState(searchQueryAtom);
     const genreFilter = useRecoilValue(genreFilterAtom);
     const movieSort = useRecoilValue(movieSortAtom);
@@ -47,40 +39,35 @@ const NavbarSearch = () => {
         sessionStorage.setItem("search", searchString);
     }, [searchString]);
 
-    /* Used to change the URL, so that React Router knows what page to render*/
+    // Used to change the URL, so that React Router knows what page to render
     const navigate = useNavigate();
 
     const isSignedInValue = localStorage.getItem("isSignedIn");
     const isSignedIn = isSignedInValue ? JSON.parse(isSignedInValue) : false;
 
     /*
-    When the users hits enter, it will navigate to the search page. If the search bar is empty
-    the user will stay on the homepage, or be taken back there.
-    */
+     * When the users hits enter, it will navigate to the search page.
+     */
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
-        if (searchString.trim()) {
-            navigate("/search");
-        } else {
-            navigate("/");
-        }
+        navigate("/search");
     };
 
     return (
         <Navbar expand="md" data-bs-theme="dark">
             <Container fluid>
                 <Navbar.Brand as={NavLink} to="/" className="logo">
-                    <div className="d-flex align-items-center">
+                    <article className="d-flex align-items-center">
                         <GiFilmProjector />
                         <span className="ms-2">FullScreen</span>
-                    </div>
+                    </article>
                 </Navbar.Brand>
                 {isSignedIn && (
                     <Nav className="me-auto">
                         <Nav.Link as={NavLink} to="/Favorites">
-                            <div className="d-flex align-items-center">
+                            <article className="d-flex align-items-center">
                                 <span className="ms-2">Favorites</span>
-                            </div>
+                            </article>
                         </Nav.Link>
                     </Nav>
                 )}

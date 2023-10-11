@@ -38,8 +38,7 @@ const NavbarSearch = () => {
     };
 
     return (
-        // navbar should be dark, but bg-body-tertiary is light
-        <Navbar expand="md" bg="dark" data-bs-theme="dark">
+        <Navbar expand="md" data-bs-theme="dark">
             <Container fluid>
                 <Navbar.Brand as={NavLink} to="/" className="logo">
                     <div className="d-flex align-items-center">

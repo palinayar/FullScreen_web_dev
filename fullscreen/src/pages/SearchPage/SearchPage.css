@@ -12,6 +12,7 @@ p {
     text-align: left;
 }
 
+/* Gradient button is inspired from https://codepen.io/pirrera/pen/bqVeGx*/
 .gradiantBtn {
     flex: 1 1 auto;
     margin-bottom: 50px;
@@ -34,4 +35,23 @@ p {
 
 .gradiantBtn:hover {
     background-position: right center; /* change the direction of the change here */
+}
+
+.dropdown-header {
+    color: #bbbcbd;
+}
+
+.dropdownWrapper {
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 100px;
+    gap: 20px;
+}
+
+.filterSortWrap {
+    color: #bbbcbd;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 100px;
+    gap: 20px;
 }

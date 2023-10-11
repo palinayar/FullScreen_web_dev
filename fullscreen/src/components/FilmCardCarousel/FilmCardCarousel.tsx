@@ -44,7 +44,7 @@ const ControlledCarousel = ({ movies }: CarouselProps) => {
 
     for (let i = 0; i < movies.length; i += cardsPerView) {
         const carouselItem = (
-            <Carousel.Item key={i}>
+            <Carousel.Item key={i} className="film-carousel-item">
                 <FilmList movies={movies.slice(i, i + cardsPerView)} />
             </Carousel.Item>
         );

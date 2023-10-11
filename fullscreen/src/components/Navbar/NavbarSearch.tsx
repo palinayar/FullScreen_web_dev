@@ -6,9 +6,16 @@ import Form from "react-bootstrap/Form";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
-import { useRecoilState } from "recoil";
-import { searchQueryAtom } from "../../recoil/atoms/searchState";
+//import { NavLink } from "react-router-dom";
+import { useRecoilState, useRecoilValue } from "recoil";
+import {
+    displayCountAtom,
+    genreFilterAtom,
+    movieSortAtom,
+    searchQueryAtom,
+} from "../../recoil/atoms/searchState";
 import { NavLink, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import SignInPopup from "../SignInPopup/SignInPopup";
 
 /* get the input from search and send it to SearchPage in folder pages */
@@ -19,7 +26,26 @@ import SignInPopup from "../SignInPopup/SignInPopup";
 
 const NavbarSearch = () => {
     /*Uses Recoil to store the search query, so that the value can be used by other components*/
-    const [search, setSearch] = useRecoilState(searchQueryAtom);
+    const [searchString, setSearch] = useRecoilState(searchQueryAtom);
+    const genreFilter = useRecoilValue(genreFilterAtom);
+    const movieSort = useRecoilValue(movieSortAtom);
+    const displayCount = useRecoilValue(displayCountAtom);
+
+    useEffect(() => {
+        sessionStorage.setItem("filter", genreFilter);
+    }, [genreFilter]);
+
+    useEffect(() => {
+        sessionStorage.setItem("sort", movieSort);
+    }, [movieSort]);
+
+    useEffect(() => {
+        sessionStorage.setItem("displayCount", displayCount);
+    }, [displayCount]);
+
+    useEffect(() => {
+        sessionStorage.setItem("search", searchString);
+    }, [searchString]);
 
     /* Used to change the URL, so that React Router knows what page to render*/
     const navigate = useNavigate();
@@ -33,7 +59,7 @@ const NavbarSearch = () => {
     */
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
-        if (search.trim()) {
+        if (searchString.trim()) {
             navigate("/search");
         } else {
             navigate("/");
@@ -69,7 +95,7 @@ const NavbarSearch = () => {
                             placeholder="Search"
                             className="me-2"
                             aria-label="Search"
-                            value={search}
+                            value={searchString}
                             onChange={(e) => setSearch(e.target.value)}
                         />
                         <NavLink to={"/search/"}>

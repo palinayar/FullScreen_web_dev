@@ -19,6 +19,14 @@ const FilmCard = ({ movie }: FilmCardProps) => {
         }`,
     };
 
+    /* Get the length of the movie title */
+    const titleLength = movie.title.length;
+
+    /* Calculate font size based on title length, where smallest font size is 12 */
+    /* and for our longest title the smallest font size is 11 for styling purposes */
+    const fontSize =
+        titleLength > 67 ? 11 : Math.max(12, 18 - (titleLength - 10) * 0.5);
+
     return (
         <article className="film-card-wrapper">
             <article className="film-card">
@@ -32,7 +40,9 @@ const FilmCard = ({ movie }: FilmCardProps) => {
                         alt={movie.title}
                     />
                     <article className="movie-title-container">
-                        <p className="movie-title">{movie.title}</p>
+                        <p className="movie-title" style={{ fontSize }}>
+                            {movie.title}
+                        </p>
                     </article>
                 </NavLink>
             </article>

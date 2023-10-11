@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { errorState } from "../../recoil/atoms/errorState";
 import { useSetRecoilState } from "recoil";
 import { useEffect } from "react";
+import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 
 interface HomePageProps {
     movieData: Movie[];
@@ -119,23 +120,25 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
         a.releaseYear > b.releaseYear ? -1 : 1
     );
 
+    console.log(staffPicks);
+
     return (
         <article>
             <h2>Top rated movies</h2>
             {isFetching ? (
-                <p>Loading movies...</p>
+                <LoadingSpinner />
             ) : (
                 <ControlledCarousel movies={movieData.slice(0, 24)} />
             )}
             <h2>New releases</h2>
             {isFetching ? (
-                <p>Loading movies...</p>
+                <LoadingSpinner />
             ) : (
                 <ControlledCarousel movies={newReleases.slice(0, 24)} />
             )}
             <h2>Staff picks</h2>
             {isFetching ? (
-                <p>Loading movies...</p>
+                <LoadingSpinner />
             ) : (
                 <ControlledCarousel movies={staffPicks} />
             )}

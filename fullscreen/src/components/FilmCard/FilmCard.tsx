@@ -1,11 +1,19 @@
 import { NavLink } from "react-router-dom";
+import { Movie } from "../../types/MovieTypes";
 import "./FilmCard.css";
 
 interface FilmCardProps {
     movie: Movie;
 }
 
+/**
+ * FilmCard displays a clickable movie poster and title.
+ *
+ * Props:
+ * - movie: Contains `title`, `releaseYear`, and `posterLink` of a movie.
+ */
 const FilmCard = ({ movie }: FilmCardProps) => {
+    // Converts movie title to a URL-friendly string.
     const formatMovieTitle = (title: string) => {
         return title.replace("?", "%3F");
     };
@@ -13,17 +21,16 @@ const FilmCard = ({ movie }: FilmCardProps) => {
     if (typeof movie.title === "number") {
         movie.title = String(movie.title);
     }
+
+    // Path for navigation to the movie’s detail page.
     const to = {
         pathname: `/movies/${formatMovieTitle(movie.title)}/${
             movie.releaseYear
         }`,
     };
 
-    /* Get the length of the movie title */
+    // Adjusts font size based on title length for visual consistency.
     const titleLength = movie.title.length;
-
-    /* Calculate font size based on title length, where smallest font size is 12 */
-    /* and for our longest title the smallest font size is 11 for styling purposes */
     const fontSize =
         titleLength > 67 ? 11 : Math.max(12, 18 - (titleLength - 10) * 0.5);
 

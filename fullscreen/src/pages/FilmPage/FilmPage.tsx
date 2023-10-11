@@ -1,20 +1,36 @@
+// External imports
 import React from "react";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Table from "react-bootstrap/Table";
+
+// Internal imports
+import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
+import { Movie } from "../../types/MovieTypes";
+
+// CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./FilmPage.css";
-import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
 
 interface FilmPageProps {
     csvData: Movie[];
 }
 
+/**
+ * FilmPage component which displays detailed information about a specific movie.
+ *
+ * The movie is identified based on the title and release year extracted from the URL pathname.
+ *
+ * @param {Movie[]} csvData - Array containing movie data.
+ * @returns JSX.Element - Rendered component with movie details or a not found message.
+ */
 const FilmPage: React.FC<FilmPageProps> = ({ csvData }: FilmPageProps) => {
-    /* Get movie details by getting the movie title and release year from pathname */
-    /* Workaround until we can implement queries with a database */
+    /**
+     * Extract movie title and release year from the URL pathname.
+     * This is a workaround until database queries can be implemented.
+     */
     const pathnameParts = window.location.pathname.split("/");
     const movieTitle = decodeURIComponent(
         pathnameParts[pathnameParts.length - 2].replace(/\+/g, " ")
@@ -27,7 +43,6 @@ const FilmPage: React.FC<FilmPageProps> = ({ csvData }: FilmPageProps) => {
             movie.title === movieTitle && movie.releaseYear === movieReleaseYear
     );
 
-    /* If the movie is undefined or null, display this message */
     if (!movie) {
         return <h2 className="movie-not-found">Movie not found</h2>;
     }

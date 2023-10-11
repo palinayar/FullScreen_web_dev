@@ -1,4 +1,5 @@
 import FilmCard from "../FilmCard/FilmCard";
+import { Movie } from "../../types/MovieTypes";
 import "./FilmList.css";
 
 interface filmListProps {

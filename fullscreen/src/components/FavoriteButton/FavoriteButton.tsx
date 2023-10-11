@@ -1,16 +1,21 @@
 import { useState, useEffect } from "react";
 import { useRecoilState } from "recoil";
-import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
-import Button from "react-bootstrap/Button";
-import "./FavoriteButton.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart as solidHeart } from "@fortawesome/free-solid-svg-icons";
+import Button from "react-bootstrap/Button";
+
+import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
+import "./FavoriteButton.css";
 
 interface FavoriteButtonProps {
-    //Benytter oss av string til vi henter det fra en database som gir oss en unik id
     movieId: string;
 }
 
+/**
+ * FavoriteButton Component
+ *
+ * A button that allows users to mark a movie as favorite.
+ */
 const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
     const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
         favoriteMovieIdsState
@@ -23,6 +28,9 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
         setIsFavorite(favoriteMovieIds.includes(movieId));
     }, [favoriteMovieIds, movieId]);
 
+    /**
+     * Toggle a movie's favorite status and update global state.
+     */
     const toggleFavorite = () => {
         setIsFavorite(!isFavorite);
         if (isFavorite) {

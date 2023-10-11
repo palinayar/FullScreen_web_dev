@@ -16,11 +16,11 @@
 }
 
 .carousel-control-prev {
-    left: 50px; /* Increase negative value to decrease space */
+    left: 50px;
 }
 
 .carousel-control-next {
-    right: 50px; /* Increase negative value to decrease space */
+    right: 50px;
 }
 
 .film-carousel-item {

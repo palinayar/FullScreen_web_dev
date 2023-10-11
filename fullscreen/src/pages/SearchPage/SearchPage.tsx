@@ -1,51 +1,46 @@
+// External Imports
+import React, { MouseEvent } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+
+// Internal Imports
+import FilmList from "../../components/FilmList/FilmList";
+import {
+    checkFilter,
+    searchMoviesByString,
+} from "../../utilities/searchAndFilter";
+import { sortOptions, genres } from "../../utilities/staticCode";
 import {
     displayCountAtom,
     genreFilterAtom,
     movieSortAtom,
     searchQueryAtom,
 } from "../../recoil/atoms/searchState";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import { Movie } from "../../types/MovieTypes";
+
+// CSS/Style Imports
 import "./SearchPage.css";
-import React from "react";
-import FilmList from "../../components/FilmList/FilmList";
-import { MouseEvent } from "react";
-import {
-    checkFilter,
-    searchMoviesByString,
-} from "../../utilities/searchAndFilter";
-import { sortOptions, genres } from "../../utilities/staticCode";
 
 interface SearchPageProps {
     movieData: Movie[];
 }
 
 const SearchPage = ({ movieData }: SearchPageProps) => {
-    /*
-    The value will change in realtime, meaning that the searchString will be updated
-    everytime the user types a new character.
-    */
+    // Use Recoil to manage global state for search and filter/sort options.
     const searchString = useRecoilValue(searchQueryAtom);
-
-    /* Limit the inital number of search results to max 12 */
     const [displayCount, setDisplayCount] = useRecoilState(displayCountAtom);
     const [movieGenreFilter, setGenreFilter] = useRecoilState(genreFilterAtom);
     const [movieSort, setSort] = useRecoilState(movieSortAtom);
 
-    /* 
-    Filter the data based on the searchString
-    Possible search fields: title, releaseYear, certificate, runtime, director, actors
-    Use prettier-ignore to prevent prettier from removing parenthesis from movie.star4 in line 81
-    */
     const searchResults = searchMoviesByString(movieData, searchString);
 
-    /* If there are no search results, display this message */
+    // Display a message if no movies match the search criteria.
     if (searchResults.length === 0) {
         return (
             <>
                 <article>
                     <h2>Search Results</h2>
-                    <p className="numMovies">
+                    <p className="num-movies">
                         Number of movies matching your search:{" "}
                         {searchResults.length}
                     </p>
@@ -60,37 +55,30 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
         );
     }
 
-    /* The final search results, after filtering and sorting */
+    // Further filter and sort the initial search results based on user-selected filters and sort options.
     const finalResults = checkFilter(
         searchResults,
         movieGenreFilter,
         movieSort
     );
 
-    /*  Limit the number of search results to max 12 */
+    // Limit the displayed results to the specified count, which can be updated to show more results.
     const limitedFinalResults = finalResults.slice(0, parseInt(displayCount));
 
-    /*   Load more search results when user clicks on "Load More Movies" */
+    // Handler to load more movies into the view by increasing the display count.
     const loadMoreMovies = () => {
         setDisplayCount(String(parseInt(displayCount) + 6));
     };
 
-    /*  Set the filter and sort based on what the user clicks on */
+    // Handler to update the genre filter state when a user selects a genre.
     const handleFilterClick = (e: MouseEvent<HTMLElement>) => {
         setGenreFilter(e.currentTarget.id);
     };
 
+    // Handler to update the sort option state when a user selects a sort method.
     const handleSortClick = (e: MouseEvent<HTMLElement>) => {
         setSort(e.currentTarget.id);
     };
-
-    /* Store filter state and sort state in sessionstorage
-    sessionStorage.setItem("filter", movieFilter);
-    sessionStorage.setItem("sort", movieSort);
-    sessionStorage.setItem("search", searchString);
-    sessionStorage.setItem("displayCount", String(displayCount));*/
-
-    /*  Display the final results from filtering, sorting and search*/
 
     return (
         <>
@@ -107,11 +95,11 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                     `}
                 </style>
                 <h2>Search Results</h2>
-                <p className="numMovies">
+                <p className="num-movies">
                     Number of matching movies: {finalResults.length}
                 </p>
-                <div className="dropdownWrapper">
-                    <div className="dropdown" data-bs-theme="dark">
+                <article className="dropdown-wrapper">
+                    <article className="dropdown" data-bs-theme="dark">
                         <button
                             className="btn btn-secondary dropdown-toggle"
                             type="button"
@@ -122,7 +110,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                         >
                             Filter
                         </button>
-                        <div
+                        <article
                             className="dropdown-menu"
                             aria-labelledby="dropdownMenuButton"
                         >
@@ -137,9 +125,9 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                                     {genre}
                                 </button>
                             ))}
-                        </div>
-                    </div>
-                    <div className="dropdown" data-bs-theme="dark">
+                        </article>
+                    </article>
+                    <article className="dropdown" data-bs-theme="dark">
                         <button
                             className="btn btn-secondary dropdown-toggle"
                             type="button"
@@ -176,16 +164,16 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                                 )
                             )}
                         </article>
-                    </div>
-                </div>
-                <div className="filterSortWrap">
+                    </article>
+                </article>
+                <article className="filter-sort-wrap">
                     <article className="filterSortText">
                         Filter: {movieGenreFilter}
                     </article>
                     <article className="filterSortText">
                         Sort by: {movieSort}
                     </article>
-                </div>
+                </article>
                 <FilmList movies={limitedFinalResults} />
                 {limitedFinalResults.length < finalResults.length && (
                     <button

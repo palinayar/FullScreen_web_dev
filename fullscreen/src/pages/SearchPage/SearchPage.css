@@ -6,7 +6,7 @@ p {
     color: #dab0df;
 }
 
-.numMovies {
+.num-movies {
     color: #b3aeae;
     margin-left: 100px;
     text-align: left;
@@ -34,21 +34,21 @@ p {
 }
 
 .gradiantBtn:hover {
-    background-position: right center; /* change the direction of the change here */
+    background-position: right center;
 }
 
 .dropdown-header {
     color: #bbbcbd;
 }
 
-.dropdownWrapper {
+.dropdown-wrapper {
     display: flex;
     justify-content: flex-start;
     padding-left: 100px;
     gap: 20px;
 }
 
-.filterSortWrap {
+.filter-sort-wrap {
     color: #bbbcbd;
     display: flex;
     justify-content: flex-end;

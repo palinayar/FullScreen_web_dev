@@ -6,7 +6,7 @@ const ErrorPage = () => {
     const errorMessage = useRecoilValue(errorState);
 
     return (
-        <div className="error-page">
+        <article className="error-page">
             <h1>Oops!</h1>
             <h2>Something went wrong.</h2>
             <p>
@@ -15,7 +15,7 @@ const ErrorPage = () => {
             <a href="/" className="error-button">
                 Go Home
             </a>
-        </div>
+        </article>
     );
 };
 

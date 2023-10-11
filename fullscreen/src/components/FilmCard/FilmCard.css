@@ -9,22 +9,31 @@
 }
 
 .film-card {
-    margin-top: 10px;
     width: 170px;
-    height: 250px;
+    height: 330px;
     background-color: #782581;
-}
-
-.movie-poster {
-    width: 70%;
-    height: auto;
     border-radius: 5px;
 }
 
+.movie-poster {
+    width: 100%;
+    height: 78%;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.movie-title-container {
+    background-color: transparent;
+    padding: 10px;
+    text-align: center;
+}
+
 .movie-title {
-    color: #d1cbd2;
+    color: whitesmoke;
     font-weight: 600;
     background-color: #782581;
+    margin: 0px;
+    align-self: center;
 }
 
 .film-card-container {

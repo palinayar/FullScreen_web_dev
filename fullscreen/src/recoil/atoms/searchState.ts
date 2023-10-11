@@ -2,5 +2,20 @@ import { atom } from "recoil";
 
 export const searchQueryAtom = atom({
     key: "searchQuery",
-    default: "",
+    default: sessionStorage.getItem("search") || "",
+});
+
+export const genreFilterAtom = atom({
+    key: "movieGenreFilter",
+    default: sessionStorage.getItem("filter") || "none",
+});
+
+export const movieSortAtom = atom({
+    key: "movieSort",
+    default: sessionStorage.getItem("sort") || "Ranking High-Low",
+});
+
+export const displayCountAtom = atom({
+    key: "displayCount",
+    default: sessionStorage.getItem("displayCount") || "12",
 });

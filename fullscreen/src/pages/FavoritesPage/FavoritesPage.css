@@ -1,6 +1,26 @@
 h2 {
     color: #b3aeae;
     /* justify-content: flex-start; */
-    margin-left: 100px;
+    margin-left: 85px;
+    margin-top: 20px;
     text-align: left;
+    padding: 0%;
+}
+
+.numMovies {
+    color: #b3aeae;
+    /* justify-content: flex-start; */
+    margin-left: 100px;
+    margin-top: 3px;
+}
+
+@media screen and (max-width: 768px) {
+    h2 {
+        margin-left: 5px;
+        text-align: center;
+    }
+    .numMovies {
+        margin-left: 5px;
+        text-align: center;
+    }
 }

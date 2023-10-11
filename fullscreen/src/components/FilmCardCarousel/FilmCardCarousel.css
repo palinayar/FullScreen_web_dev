@@ -22,3 +22,7 @@
 .carousel-control-next {
     right: 50px; /* Increase negative value to decrease space */
 }
+
+.film-carousel-item {
+    background-color: #212529;
+}

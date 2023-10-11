@@ -6,10 +6,10 @@ import Form from "react-bootstrap/Form";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
-//import { NavLink } from "react-router-dom";
 import { useRecoilState } from "recoil";
 import { searchQueryAtom } from "../../recoil/atoms/searchState";
 import { NavLink, useNavigate } from "react-router-dom";
+import SignInPopup from "../SignInPopup/SignInPopup";
 
 /* get the input from search and send it to SearchPage in folder pages */
 /*interface SearchProps {
@@ -23,6 +23,9 @@ const NavbarSearch = () => {
 
     /* Used to change the URL, so that React Router knows what page to render*/
     const navigate = useNavigate();
+
+    const isSignedInValue = localStorage.getItem("isSignedIn");
+    const isSignedIn = isSignedInValue ? JSON.parse(isSignedInValue) : false;
 
     /*
     When the users hits enter, it will navigate to the search page. If the search bar is empty
@@ -42,17 +45,19 @@ const NavbarSearch = () => {
             <Container fluid>
                 <Navbar.Brand as={NavLink} to="/" className="logo">
                     <div className="d-flex align-items-center">
-                        <GiFilmProjector /> {/* Icon */}
-                        <span className="ms-2">FullScreen</span> {/* Text */}
+                        <GiFilmProjector />
+                        <span className="ms-2">FullScreen</span>
                     </div>
                 </Navbar.Brand>
-                <Nav className="me-auto">
-                    <Nav.Link as={NavLink} to="/Favorites">
-                        <div className="d-flex align-items-center">
-                            <span className="ms-2">Favorites</span> {/* Text */}
-                        </div>
-                    </Nav.Link>
-                </Nav>
+                {isSignedIn && (
+                    <Nav className="me-auto">
+                        <Nav.Link as={NavLink} to="/Favorites">
+                            <div className="d-flex align-items-center">
+                                <span className="ms-2">Favorites</span>
+                            </div>
+                        </Nav.Link>
+                    </Nav>
+                )}
                 <Navbar.Toggle aria-controls="navbarScroll" />
                 <Navbar.Collapse id="navbarScroll">
                     <Form
@@ -72,6 +77,7 @@ const NavbarSearch = () => {
                         </NavLink>
                     </Form>
                 </Navbar.Collapse>
+                <SignInPopup />
             </Container>
         </Navbar>
     );

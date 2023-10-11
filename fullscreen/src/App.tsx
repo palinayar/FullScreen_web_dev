@@ -11,6 +11,7 @@ import { RecoilRoot } from "recoil";
 import FilmPage from "./pages/FilmPage/FilmPage";
 import FavoritesPage from "./pages/FavoritesPage/FavoritesPage";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
+import CreateProfile from "./pages/CreateProfile/CreateProfile";
 
 function App() {
     //Henter data fra csvParser.tsx
@@ -43,6 +44,10 @@ function App() {
                         <Route
                             path="/favorites"
                             element={<FavoritesPage movieData={movieData} />}
+                        />
+                        <Route
+                            path="/create-profile"
+                            element={<CreateProfile />}
                         />
                         <Route path="/error" element={<ErrorPage />} />
                     </Routes>

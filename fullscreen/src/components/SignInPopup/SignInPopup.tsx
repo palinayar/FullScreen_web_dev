@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import Form from "react-bootstrap/Form";
+import Navbar from "react-bootstrap/Navbar";
 import { NavLink } from "react-router-dom";
 import "./SingInPopup.css";
 
@@ -64,13 +65,15 @@ const SignInPopup = () => {
 
     return (
         <>
-            <Button
-                className="gradiantBtn sign-in-btn"
-                variant="primary"
-                onClick={handleSignInButtonClick}
-            >
-                {buttonText}
-            </Button>
+            {/* <Navbar.Collapse id="navbarScroll">
+                <Button
+                    className="gradiantBtn sign-in-btn"
+                    variant="primary"
+                    onClick={handleSignInButtonClick}
+                >
+                    {buttonText}
+                </Button>
+            </Navbar.Collapse> */}
 
             <Modal className="sign-in-modal" show={show} onHide={handleClose}>
                 <Modal.Header>

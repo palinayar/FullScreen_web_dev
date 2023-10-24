@@ -1,5 +1,7 @@
-h2 {
-    padding-bottom: 0px;
+.search-h2 {
+    color: #b3aeae;
+    padding-top: 60px;
+    padding-bottom: 10px;
 }
 
 p {
@@ -8,8 +10,7 @@ p {
 
 .num-movies {
     color: #b3aeae;
-    margin-left: 100px;
-    text-align: left;
+    margin-bottom: 25px;
 }
 
 /* Gradient button is inspired from https://codepen.io/pirrera/pen/bqVeGx*/
@@ -44,7 +45,8 @@ p {
 .dropdown-wrapper {
     display: flex;
     justify-content: flex-start;
-    padding-left: 100px;
+    margin-bottom: 25px;
+    /* padding-left: 100px; */
     gap: 20px;
 }
 
@@ -52,6 +54,36 @@ p {
     color: #bbbcbd;
     display: flex;
     justify-content: flex-end;
-    padding-right: 100px;
     gap: 20px;
+}
+
+.center-responsive {
+    display: flex;
+    justify-content: center;
+}
+
+/* Desktop screen */
+@media (min-width: 767px) {
+    .search-h2 {
+        margin-left: 100px;
+        text-align: left;
+        padding-bottom: 20px;
+    }
+
+    .num-movies {
+        margin-left: 100px;
+        text-align: left;
+    }
+
+    .filter-sort-wrap {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 100px;
+    }
+
+    .dropdown-wrapper {
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 100px;
+    }
 }

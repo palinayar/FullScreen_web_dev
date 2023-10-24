@@ -42,8 +42,8 @@ const NavbarSearch = () => {
     // Used to change the URL, so that React Router knows what page to render
     const navigate = useNavigate();
 
-    const isSignedInValue = localStorage.getItem("isSignedIn");
-    const isSignedIn = isSignedInValue ? JSON.parse(isSignedInValue) : false;
+    /* const isSignedInValue = localStorage.getItem("isSignedIn");
+    const isSignedIn = isSignedInValue ? JSON.parse(isSignedInValue) : false; */
 
     /*
      * When the users hits enter, it will navigate to the search page.
@@ -54,7 +54,11 @@ const NavbarSearch = () => {
     };
 
     return (
-        <Navbar expand="md" data-bs-theme="dark">
+        <Navbar
+            expand="md"
+            data-bs-theme="dark"
+            className="sticky-top style-navbar"
+        >
             <Container fluid>
                 <Navbar.Brand as={NavLink} to="/" className="logo">
                     <article className="d-flex align-items-center">
@@ -62,15 +66,13 @@ const NavbarSearch = () => {
                         <span className="ms-2">FullScreen</span>
                     </article>
                 </Navbar.Brand>
-                {isSignedIn && (
-                    <Nav className="me-auto">
-                        <Nav.Link as={NavLink} to="/Favorites">
-                            <article className="d-flex align-items-center">
-                                <span className="ms-2">Favorites</span>
-                            </article>
-                        </Nav.Link>
-                    </Nav>
-                )}
+                <Nav className="me-auto">
+                    <Nav.Link as={NavLink} to="/Favorites">
+                        <article className="d-flex align-items-center">
+                            <span className="ms-2">Favorites</span>
+                        </article>
+                    </Nav.Link>
+                </Nav>
                 <Navbar.Toggle aria-controls="navbarScroll" />
                 <Navbar.Collapse id="navbarScroll">
                     <Form

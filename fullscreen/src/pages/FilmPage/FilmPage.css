@@ -65,6 +65,10 @@
     color: white;
 }
 
+.table > :not(caption) > * > * {
+    background-color: #332835;
+}
+
 .row {
     display: flex;
     justify-content: center;

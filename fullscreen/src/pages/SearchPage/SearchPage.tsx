@@ -39,7 +39,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
         return (
             <>
                 <article>
-                    <h2>Search Results</h2>
+                    <h2 className="search-h2">Search Results</h2>
                     <p className="num-movies">
                         Number of movies matching your search:{" "}
                         {searchResults.length}
@@ -48,7 +48,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                         There are no movies matching your search "{searchString}
                         " .<br></br>
                         The available search-fields are title, release year,
-                        certificate, runtime, genre, director and gross.
+                        runtime, director and actors.
                     </p>
                 </article>
             </>
@@ -94,11 +94,11 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                         } 
                     `}
                 </style>
-                <h2>Search Results</h2>
+                <h2 className="search-h2">Search Results</h2>
                 <p className="num-movies">
                     Number of matching movies: {finalResults.length}
                 </p>
-                <article className="dropdown-wrapper">
+                <article className="dropdown-wrapper center-responsive">
                     <article className="dropdown" data-bs-theme="dark">
                         <button
                             className="btn btn-secondary dropdown-toggle"
@@ -127,7 +127,10 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                             ))}
                         </article>
                     </article>
-                    <article className="dropdown" data-bs-theme="dark">
+                    <article
+                        className="dropdown center-responsive"
+                        data-bs-theme="dark"
+                    >
                         <button
                             className="btn btn-secondary dropdown-toggle"
                             type="button"
@@ -166,7 +169,7 @@ const SearchPage = ({ movieData }: SearchPageProps) => {
                         </article>
                     </article>
                 </article>
-                <article className="filter-sort-wrap">
+                <article className="filter-sort-wrap center-responsive">
                     <article className="filterSortText">
                         Filter: {movieGenreFilter}
                     </article>

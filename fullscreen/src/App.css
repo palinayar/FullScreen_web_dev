@@ -1,5 +1,7 @@
 :root:not(.without-app-style) {
-    max-width: 1280px;
+    /* max-width: 1280px; */
     margin: 0 auto;
     text-align: center;
+    min-height: 100%;
+    position: relative;
 }

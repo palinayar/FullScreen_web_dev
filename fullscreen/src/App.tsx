@@ -17,6 +17,7 @@ import useReadCSV from "./parse/csvParser";
 
 // CSS imports
 import "./App.css";
+import Footer from "./components/Footer/footer";
 
 function App() {
     const { movieData, loading } = useReadCSV();
@@ -54,6 +55,10 @@ function App() {
                         />
                         <Route path="/error" element={<ErrorPage />} />
                     </Routes>
+                    <br></br>
+                    <br></br>
+                    <br></br>
+                    <Footer></Footer>
                 </Router>
             </RecoilRoot>
         </>

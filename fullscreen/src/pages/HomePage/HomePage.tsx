@@ -55,19 +55,19 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
      */
     return (
         <article>
-            <h2>Top rated movies</h2>
+            <h2 className="home-page-h2">Top rated movies</h2>
             {isFetching ? (
                 <LoadingSpinner />
             ) : (
                 <ControlledCarousel movies={movieData.slice(0, 24)} />
             )}
-            <h2>New releases</h2>
+            <h2 className="home-page-h2">New releases</h2>
             {isFetching ? (
                 <LoadingSpinner />
             ) : (
                 <ControlledCarousel movies={newReleases.slice(0, 24)} />
             )}
-            <h2>Staff picks</h2>
+            <h2 className="home-page-h2">Staff picks</h2>
             {isFetching ? (
                 <LoadingSpinner />
             ) : (

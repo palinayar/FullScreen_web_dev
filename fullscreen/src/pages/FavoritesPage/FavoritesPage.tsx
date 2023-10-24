@@ -40,35 +40,35 @@ const FavoritePage = ({ movieData }: FavoritePageProps) => {
         setFavoriteMovies(favorites);
     }, [favoriteMovieIds, movieData]);
 
-    if (isSignedInValue !== null && JSON.parse(isSignedInValue)) {
-        return (
-            <article>
-                <style type="text/css">
-                    {`
+    /* if (isSignedInValue !== null && JSON.parse(isSignedInValue)) { */
+    return (
+        <article>
+            <style type="text/css">
+                {`
                             .film-card-wrapper {
                                 margin-bottom: 15px;
                                 margin-left: 15px;
                                 items-align: right;
                             }
                         `}
-                </style>
-                <h2>Favorite Movies</h2>
-                {favoriteMovies.length === 0 ? (
-                    <p>No favorite movies selected.</p>
-                ) : (
-                    <>
-                        <p className="favorite-num-movies">
-                            Number of favorite movies: {favoriteMovies.length}
-                        </p>
-                        <FilmList movies={favoriteMovies} />
-                    </>
-                )}
-            </article>
-        );
-    } else {
+            </style>
+            <h2 className="fav-h2">Favorite Movies</h2>
+            {favoriteMovies.length === 0 ? (
+                <p>No favorite movies selected.</p>
+            ) : (
+                <>
+                    <p className="favorite-num-movies">
+                        Number of favorite movies: {favoriteMovies.length}
+                    </p>
+                    <FilmList movies={favoriteMovies} />
+                </>
+            )}
+        </article>
+    );
+    /*   } else {
         // If user is not signed in, redirect to home page
         navigate("/");
-    }
+    } */
 };
 
 export default FavoritePage;

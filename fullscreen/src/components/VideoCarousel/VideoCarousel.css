@@ -1,0 +1,9 @@
+.carousel {
+    background-color: transparent;
+}
+
+.carousel-control-next,
+.carousel-control-prev {
+    height: 2rem;
+    margin: auto;
+}

@@ -5,3 +5,46 @@
     padding-top: 60px;
     padding-bottom: 40px;
 }
+
+.header-text {
+    color: whitesmoke;
+    text-align: center;
+    font-weight: 500;
+    font-size: xxx-large;
+}
+
+.intro-text {
+    text-align: left;
+}
+
+.row-of-columns {
+    text-align: center;
+    padding: 20px;
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: center;
+        margin: auto;
+        padding: 20px;
+        column-width: auto;
+    }
+}
+
+.col-8 {
+    flex: 0 0 auto;
+    width: 100%;
+    @media (min-width: 920px) {
+        width: 65%;
+    }
+}
+
+.text-col {
+    padding: 20px;
+    @media (max-width: 920px) {
+        padding: 40px;
+    }
+}
+
+.title-col {
+    padding-top: 60px;
+    text-align: center;
+}

@@ -2,6 +2,8 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSetRecoilState } from "recoil";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
 
 // Internal Imports
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
@@ -10,6 +12,7 @@ import { errorState } from "../../recoil/atoms/errorState";
 import { getStaffPicks } from "../../utilities/movies";
 import { Movie } from "../../types/MovieTypes";
 import { staffMovieRecs } from "../../utilities/staticCode";
+import VideoCarousel from "../../components/VideoCarousel/VideoCarousel";
 
 // CSS/Style Imports
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -55,6 +58,27 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
      */
     return (
         <article>
+            <div>
+                <Col className="title-col">
+                    <text className="header-text">Welcome to Fullscreen!</text>
+                </Col>
+                <Row className="row-of-columns">
+                    <Col className="col-8" xs={8}>
+                        <VideoCarousel />
+                    </Col>
+                    <Col className="text-col">
+                        <p className="intro-text">
+                            Welcome to our movie recommendation platform!
+                            Discover a world of cinema through the top 1000
+                            movies from IMDb. Explore top-rated movies, the
+                            latest releases, and hidden gems handpicked by our
+                            team. Dive into our powerful search options, filter
+                            by genre, and sort by your preferences. Let's embark
+                            on a cinematic journey together!
+                        </p>
+                    </Col>
+                </Row>
+            </div>
             <h2 className="home-page-h2">Top rated movies</h2>
             {isFetching ? (
                 <LoadingSpinner />

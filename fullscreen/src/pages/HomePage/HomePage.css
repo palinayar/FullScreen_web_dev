@@ -31,7 +31,7 @@
     text-align: left;
     color: #d7d1d1;
     font-size: 1.4rem;
-    @media (max-width: 1172px) {
+    @media (max-width: 1230px) {
         font-size: 1.2rem;
         @media (max-width: 1042px) {
             font-size: 1.05rem;
@@ -43,8 +43,9 @@
 }
 
 .row-of-columns {
+    width: 100%;
+    padding: 2rem;
     text-align: center;
-    padding: 20px;
     @media (max-width: 900px) {
         flex-direction: column;
         align-items: center;
@@ -63,7 +64,7 @@
 }
 
 .text-col {
-    padding: 0 0.5rem 0 0.5rem;
+    padding-left: 0.5rem;
     margin: auto;
     @media (max-width: 920px) {
         padding: 1rem;

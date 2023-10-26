@@ -8,6 +8,7 @@
 }
 
 .film-card {
+    position: relative;
     width: 10rem;
     height: 100%;
     border-radius: 5px;
@@ -32,4 +33,19 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
+}
+
+.fav-button {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    scale: 0.75;
+    background-color: #cc4adaa4;
+    border-radius: 0.3rem;
+    border-width: 1rem;
+    border-color: #cc4adaa4;
+}
+
+.fav-button:hover {
+    opacity: 0.5;
 }

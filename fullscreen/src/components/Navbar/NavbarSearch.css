@@ -9,8 +9,18 @@
 
 .alignSearch {
     margin: auto;
-    margin-top: 0.5rem;
     width: 80%;
+    @media (max-width: 768px) {
+        margin-top: 0.5rem;
+        padding-right: 0.5rem;
+        width: 100%;
+    }
+}
+
+.navbar-toggler {
+    @media (max-width: 768px) {
+        margin-right: 0.5rem;
+    }
 }
 
 .style-navbar {

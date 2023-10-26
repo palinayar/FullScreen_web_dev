@@ -1,7 +1,3 @@
-/* .carousel {
-    background-color: #332835;
-} */
-
 .carousel-control-prev,
 .carousel-control-next {
     width: auto;
@@ -16,13 +12,25 @@
 }
 
 .carousel-control-prev {
-    left: 50px;
+    left: 1rem;
+    @media (max-width: 700px) {
+        left: 0.7rem;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
 }
 
 .carousel-control-next {
-    right: 50px;
+    right: 1rem;
+    @media (max-width: 700px) {
+        right: 0.7rem;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
 }
 
-.film-carousel-item {
-    background-color: #332835;
+.carousel-indicators {
+    @media (max-width: 700px) {
+        margin-bottom: 0;
+    }
 }

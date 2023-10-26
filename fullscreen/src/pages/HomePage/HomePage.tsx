@@ -60,7 +60,7 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
         <article>
             <div>
                 <Col className="title-col">
-                    <text className="header-text">Welcome to Fullscreen!</text>
+                    <h1 className="header-text">Welcome to Fullscreen!</h1>
                 </Col>
                 <Row className="row-of-columns">
                     <Col className="col-8" xs={8}>

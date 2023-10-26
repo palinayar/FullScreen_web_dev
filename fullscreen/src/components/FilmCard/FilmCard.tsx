@@ -29,11 +29,6 @@ const FilmCard = ({ movie }: FilmCardProps) => {
         }`,
     };
 
-    // Adjusts font size based on title length for visual consistency.
-    const titleLength = movie.title.length;
-    const fontSize =
-        titleLength > 67 ? 11 : Math.max(12, 18 - (titleLength - 10) * 0.5);
-
     return (
         <article className="film-card-wrapper">
             <article className="film-card">
@@ -46,11 +41,6 @@ const FilmCard = ({ movie }: FilmCardProps) => {
                         src={movie.posterLink}
                         alt={movie.title}
                     />
-                    <article className="movie-title-container">
-                        <p className="movie-title" style={{ fontSize }}>
-                            {movie.title}
-                        </p>
-                    </article>
                 </NavLink>
             </article>
         </article>

@@ -26,14 +26,14 @@ const ControlledCarousel = ({ movies }: CarouselProps) => {
          */
         const updateCardsPerView = () => {
             const windowWidth = window.innerWidth;
-            if (windowWidth < 550) {
-                setCardsPerView(1);
-            } else if (windowWidth <= 768) {
-                setCardsPerView(2);
-            } else if (windowWidth < 1000) {
+            if (windowWidth < 840) {
                 setCardsPerView(3);
-            } else {
+            } else if (windowWidth <= 1045) {
                 setCardsPerView(4);
+            } else if (windowWidth < 1220) {
+                setCardsPerView(5);
+            } else {
+                setCardsPerView(6);
             }
         };
 

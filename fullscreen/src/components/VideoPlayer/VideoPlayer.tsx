@@ -13,7 +13,7 @@ import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons/faVolumeHigh";
  */
 const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const [isMuted, setIsMuted] = useState(false);
+    const [isMuted, setIsMuted] = useState(true);
 
     /**
      * Toggles play and pause of the video when the container is clicked.
@@ -67,12 +67,10 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
                 >
                     <FontAwesomeIcon
                         icon={isMuted ? faVolumeXmark : faVolumeHigh}
-                        size="xl"
+                        className="icon-size"
                     />
                 </button>
-                <text className="video-title">
-                    Staff picks: {getTitle(src)}
-                </text>
+                <p className="video-title">Staff picks: {getTitle(src)}</p>
             </div>
         </div>
     );

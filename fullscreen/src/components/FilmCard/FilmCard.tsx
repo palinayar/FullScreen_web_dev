@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { Movie } from "../../types/MovieTypes";
 import "./FilmCard.css";
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
 interface FilmCardProps {
     movie: Movie;
@@ -32,6 +33,9 @@ const FilmCard = ({ movie }: FilmCardProps) => {
     return (
         <article className="film-card-wrapper">
             <article className="film-card">
+                <figure className="fav-button">
+                    <FavoriteButton movieId={movie.title}></FavoriteButton>
+                </figure>
                 <NavLink
                     to={to}
                     style={{ textDecoration: "none", color: "#782581" }}

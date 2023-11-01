@@ -20,11 +20,18 @@ export const typeDefs = gql`
         Star4: String
         No_of_Votes: Int
     }
+
     type Query {
         getMovies: [Movie]
         getMovie(id: ID!): Movie
         searchMovieByTitle(title: String!): Movie
-        searchMoviesBySubstring(substring: String!): Movie
+        searchMoviesBySubstring(
+            substring: String!
+            sortParam: [String]!
+            genre: String!
+            displayCount: Int!
+        ): [Movie]
+        searchMoviesByTitles(titles: [String]!): [Movie]
     }
     type Mutation {
         addMovie(
@@ -70,24 +77,47 @@ export const resolvers = {
     Query: {
         getMovies: async () => {
             const collection = dbConnection.collection("movies");
-            return collection.find({}).toArray();
+            return await collection.find({}).toArray();
         },
         getMovie: async (_, { id }) => {
             const collection = dbConnection.collection("movies");
             const query = { _id: new Types.ObjectId(id) };
-            return collection.findOne(query);
+            return await collection.findOne(query);
         },
         searchMovieByTitle: async (_, { title }) => {
             const collection = dbConnection.collection("movies");
-            const query = { Series_Title: title };
-            return collection.findOne(query);
+            const query = { Series_Title: { $regex: title, $options: "i" } };
+            return await collection.findOne(query);
         },
-        searchMoviesBySubstring: async (_, { substring }) => {
+        searchMoviesBySubstring: async (
+            _,
+            { substring, sortParam, genre, displayCount }
+        ) => {
+            const collection = dbConnection.collection("movies");
+
+            if (genre == "none") {
+                genre = "";
+            }
+
+            const result = await collection
+                .find({
+                    Series_Title: { $regex: new RegExp(substring, "i") },
+                    Genre: { $regex: new RegExp(genre, "i") },
+                })
+                .sort([sortParam])
+                .limit(displayCount)
+                .toArray();
+
+            return result;
+        },
+        searchMoviesByTitles: async (_, { titles }) => {
             const collection = dbConnection.collection("movies");
             const query = {
-                Series_Title: { $regex: substring, $options: "i" },
+                Series_Title: {
+                    $in: titles.map((title) => new RegExp(title, "i")),
+                },
             };
-            return collection.find(query).toArray();
+            return await collection.find(query).toArray();
         },
     },
     Mutation: {

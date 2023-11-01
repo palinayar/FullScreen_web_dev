@@ -1,5 +1,4 @@
 // External Imports
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSetRecoilState } from "recoil";
 import Row from "react-bootstrap/Row";
@@ -9,19 +8,20 @@ import Col from "react-bootstrap/Col";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 import ControlledCarousel from "../../components/FilmCardCarousel/FilmCardCarousel";
 import { errorState } from "../../recoil/atoms/errorState";
-import { getStaffPicks } from "../../utilities/movies";
-import { Movie } from "../../types/MovieTypes";
-import { staffMovieRecs } from "../../utilities/staticCode";
+import {
+    mapSortOptionToSortArray,
+    staffMovieRecs,
+} from "../../utilities/staticCode";
 import VideoCarousel from "../../components/VideoCarousel/VideoCarousel";
 
 // CSS/Style Imports
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./HomePage.css";
-
-interface HomePageProps {
-    movieData: Movie[];
-    isFetching: boolean;
-}
+import { useQuery } from "@apollo/client";
+import {
+    GET_MOVIES_MATCHING_TITLES,
+    GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
+} from "../../graphql/movies/movieQueries";
 
 /**
  * HomePage component that displays different sections of movies:
@@ -29,26 +29,64 @@ interface HomePageProps {
  * - New releases
  * - Staff picks
  *
- * @param {Movie[]} movieData - Array containing movie data.
- * @param {boolean} isFetching - Boolean indicating whether data is still being fetched.
  * @returns JSX.Element - The rendered component.
  */
-const HomePage = ({ movieData, isFetching }: HomePageProps) => {
+const HomePage = () => {
     const navigate = useNavigate();
     const setError = useSetRecoilState(errorState);
 
-    useEffect(() => {
-        // If data fetching is complete and there is no movie data, navigate to error page
-        if (!isFetching && movieData.length === 0) {
-            setError("Cannot load movies");
-            navigate("/error");
-        }
-    }, [movieData, setError, navigate, isFetching]);
+    const {
+        data: topRatedMoviesData,
+        loading: loading1,
+        error: error1,
+    } = useQuery(GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING, {
+        variables: {
+            substring: "",
+            sortParam: mapSortOptionToSortArray("Ranking High-Low"),
+            genre: "",
+            displayCount: 24,
+        },
+    });
 
-    const sortTheseMovies = [...movieData];
-    const newReleases = sortTheseMovies.sort((a, b) =>
-        a.releaseYear > b.releaseYear ? -1 : 1
-    );
+    const {
+        data: newReleasesData,
+        loading: loading2,
+        error: error2,
+    } = useQuery(GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING, {
+        variables: {
+            substring: "",
+            sortParam: mapSortOptionToSortArray("Year New-Old"),
+            genre: "",
+            displayCount: 24,
+        },
+    });
+
+    const {
+        data: staffPicksData,
+        loading: loading3,
+        error: error3,
+    } = useQuery(GET_MOVIES_MATCHING_TITLES, {
+        variables: {
+            titles: staffMovieRecs,
+        },
+    });
+
+    // Show error message(s) from querying the database should they happen
+    if (error1 || error2 || error3) {
+        let errorMessage = "An error occurred: ";
+
+        if (error1) {
+            errorMessage += error1;
+        } else if (error2) {
+            errorMessage += error2;
+        } else if (error3) {
+            errorMessage += error3;
+        }
+
+        console.log(errorMessage);
+        setError("Home page movies could not load.");
+        navigate("/error");
+    }
 
     /**
      * Render the HomePage component:
@@ -56,6 +94,7 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
      * - If the data is still being fetched, display a loading spinner.
      * - Once data is fetched, display a carousel of movies for each section.
      */
+
     return (
         <article>
             <div>
@@ -80,23 +119,27 @@ const HomePage = ({ movieData, isFetching }: HomePageProps) => {
                 </Row>
             </div>
             <h2 className="home-page-h2">Top rated movies</h2>
-            {isFetching ? (
-                <LoadingSpinner />
-            ) : (
-                <ControlledCarousel movies={movieData.slice(0, 24)} />
-            )}
-            <h2 className="home-page-h2">New releases</h2>
-            {isFetching ? (
-                <LoadingSpinner />
-            ) : (
-                <ControlledCarousel movies={newReleases.slice(0, 24)} />
-            )}
-            <h2 className="home-page-h2">Staff picks</h2>
-            {isFetching ? (
+            {loading1 ? (
                 <LoadingSpinner />
             ) : (
                 <ControlledCarousel
-                    movies={getStaffPicks(movieData, staffMovieRecs)}
+                    movies={topRatedMoviesData.searchMoviesBySubstring}
+                />
+            )}
+            <h2 className="home-page-h2">New releases</h2>
+            {loading2 ? (
+                <LoadingSpinner />
+            ) : (
+                <ControlledCarousel
+                    movies={newReleasesData.searchMoviesBySubstring}
+                />
+            )}
+            <h2 className="home-page-h2">Staff picks</h2>
+            {loading3 ? (
+                <LoadingSpinner />
+            ) : (
+                <ControlledCarousel
+                    movies={staffPicksData.searchMoviesByTitles}
                 />
             )}
         </article>

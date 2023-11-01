@@ -70,11 +70,6 @@ p {
         padding-bottom: 20px;
     }
 
-    .num-movies {
-        margin-left: 100px;
-        text-align: left;
-    }
-
     .filter-sort-wrap {
         display: flex;
         justify-content: flex-end;

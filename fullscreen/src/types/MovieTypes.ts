@@ -16,10 +16,10 @@ export type Movie = {
 };
 
 export type RawMovieData = {
+    _id: string;
     Poster_Link: string;
     Series_Title: string;
     Released_Year: number;
-    Certificate: string;
     Runtime: string;
     Genre: string;
     IMDB_Rating: number;
@@ -31,5 +31,4 @@ export type RawMovieData = {
     Star3: number;
     Star4: number;
     No_of_Votes: number;
-    Gross: number;
 };

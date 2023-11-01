@@ -16,6 +16,15 @@ export const genres = [
     "Western",
 ];
 
+export const sortArr = [
+    ["IMDB_Rating", "asc"],
+    ["Series_Title", "asc"],
+    ["Released_Year", "asc"],
+    ["IMDB_Rating", "desc"],
+    ["Series_Title", "desc"],
+    ["Released_Year", "desc"],
+];
+
 export const sortOptions = {
     Year: [
         { id: "Year New-Old", label: "Sort by New to Old" },
@@ -29,6 +38,25 @@ export const sortOptions = {
         { id: "A-Z", label: "Sort by A - Z" },
         { id: "Z-A", label: "Sort by Z - A" },
     ],
+};
+
+export const mapSortOptionToSortArray = (sortOptionId: string) => {
+    switch (sortOptionId) {
+        case "Ranking High-Low":
+            return sortArr[3];
+        case "Ranking Low-High":
+            return sortArr[0];
+        case "Year New-Old":
+            return sortArr[5];
+        case "Year Old-New":
+            return sortArr[2];
+        case "A-Z":
+            return sortArr[1];
+        case "Z-A":
+            return sortArr[4];
+        default:
+            return null; // Handle unknown options
+    }
 };
 
 export const staffMovieRecs = [

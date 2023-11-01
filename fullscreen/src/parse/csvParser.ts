@@ -37,11 +37,11 @@ const useReadCSV = () => {
                         later on    
                     */
                         (parsedResult.data as unknown as RawMovieData[]).map(
-                            (item: RawMovieData) => ({
+                            (item) => ({
                                 posterLink: item.Poster_Link,
                                 title: item.Series_Title,
                                 releaseYear: item.Released_Year,
-                                certificate: item.Certificate,
+                                certificate: "C",
                                 runtime: item.Runtime,
                                 genre: item.Genre,
                                 rating: item.IMDB_Rating,
@@ -53,7 +53,6 @@ const useReadCSV = () => {
                                 star3: item.Star3.toString(),
                                 star4: item.Star4.toString(),
                                 numOfVotes: item.No_of_Votes,
-                                gross: item.Gross,
                             })
                         );
 

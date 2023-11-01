@@ -63,40 +63,54 @@ export const GET_ALL_MOVIES = gql`
     }
 `;
 
-// Not completed, will complete in different branch
+export const GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING = gql`
+    query FindSubstringMovies(
+        $substring: String!
+        $sortParam: [String]!
+        $genre: String!
+        $displayCount: Int!
+    ) {
+        searchMoviesBySubstring(
+            substring: $substring
+            sortParam: $sortParam
+            genre: $genre
+            displayCount: $displayCount
+        ) {
+            _id
+            Poster_Link
+            Series_Title
+            Released_Year
+            Runtime
+            Genre
+            IMDB_Rating
+            Overview
+            Director
+            Star1
+            Star2
+            Star3
+            Star4
+            No_of_Votes
+        }
+    }
+`;
 
-// const GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING = gql`
-//     query FindSubstringMovies($substring: String!) {
-//         searchMoviesBySubstring(substring: $substring) {
-//             _id
-//             Poster_Link
-//             Series_Title
-//             Released_Year
-//             Runtime
-//             Genre
-//             IMDB_Rating
-//             Overview
-//             Director
-//             Star1
-//             Star2
-//             Star3
-//             Star4
-//             No_of_Votes
-//         }
-//     }
-// `;
-
-// client
-//     .query({
-//         query: GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
-//         variables: {
-//             substring: "an", // Replace with your desired substring
-//         },
-//     })
-//     .then((result) => {
-//         const movies = result.data.searchMoviesBySubstring;
-//         console.log("Movies containing 'an':", movies);
-//     })
-//     .catch((error) => {
-//         console.error("Error querying for movies:", error);
-//     });
+export const GET_MOVIES_MATCHING_TITLES = gql`
+    query SearchMoviesByTitles($titles: [String]!) {
+        searchMoviesByTitles(titles: $titles) {
+            _id
+            Poster_Link
+            Series_Title
+            Released_Year
+            Runtime
+            Genre
+            IMDB_Rating
+            Overview
+            Director
+            Star1
+            Star2
+            Star3
+            Star4
+            No_of_Votes
+        }
+    }
+`;

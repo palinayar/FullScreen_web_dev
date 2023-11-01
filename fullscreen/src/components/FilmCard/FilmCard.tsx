@@ -1,40 +1,27 @@
 import { NavLink } from "react-router-dom";
-import { Movie } from "../../types/MovieTypes";
+import { RawMovieData } from "../../types/MovieTypes";
 import "./FilmCard.css";
 import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
 interface FilmCardProps {
-    movie: Movie;
+    movie: RawMovieData;
 }
 
 /**
  * FilmCard displays a clickable movie poster and title.
  *
- * Props:
- * - movie: Contains `title`, `releaseYear`, and `posterLink` of a movie.
- */
+ **/
 const FilmCard = ({ movie }: FilmCardProps) => {
-    // Converts movie title to a URL-friendly string.
-    const formatMovieTitle = (title: string) => {
-        return title.replace("?", "%3F");
-    };
-
-    if (typeof movie.title === "number") {
-        movie.title = String(movie.title);
-    }
-
     // Path for navigation to the movie’s detail page.
     const to = {
-        pathname: `/movies/${formatMovieTitle(movie.title)}/${
-            movie.releaseYear
-        }`,
+        pathname: `/movies/${movie._id}`,
     };
 
     return (
         <article className="film-card-wrapper">
             <article className="film-card">
                 <figure className="fav-button">
-                    <FavoriteButton movieId={movie.title}></FavoriteButton>
+                    <FavoriteButton movieId={movie._id}></FavoriteButton>
                 </figure>
                 <NavLink
                     to={to}
@@ -42,8 +29,8 @@ const FilmCard = ({ movie }: FilmCardProps) => {
                 >
                     <img
                         className="movie-poster"
-                        src={movie.posterLink}
-                        alt={movie.title}
+                        src={movie.Poster_Link}
+                        alt={movie.Series_Title}
                     />
                 </NavLink>
             </article>

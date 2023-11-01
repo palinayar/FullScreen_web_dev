@@ -20,7 +20,7 @@ import "./App.css";
 import Footer from "./components/Footer/footer";
 
 function App() {
-    const { movieData, loading } = useReadCSV();
+    const { movieData } = useReadCSV();
 
     return (
         <>
@@ -28,23 +28,9 @@ function App() {
                 <Router>
                     <NavbarSearch />
                     <Routes>
-                        <Route
-                            path="/"
-                            element={
-                                <HomePage
-                                    movieData={movieData}
-                                    isFetching={loading}
-                                />
-                            }
-                        />
-                        <Route
-                            path="/search"
-                            element={<SearchPage movieData={movieData} />}
-                        />
-                        <Route
-                            path="/movies/:Series_Title/:Released_Year"
-                            element={<FilmPage csvData={movieData} />}
-                        />
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/search" element={<SearchPage />} />
+                        <Route path="/movies/:id" element={<FilmPage />} />
                         <Route
                             path="/favorites"
                             element={<FavoritesPage movieData={movieData} />}

@@ -7,7 +7,7 @@ export const searchQueryAtom = atom({
 
 export const genreFilterAtom = atom({
     key: "movieGenreFilter",
-    default: sessionStorage.getItem("filter") || "none",
+    default: sessionStorage.getItem("filter") || "None",
 });
 
 export const movieSortAtom = atom({
@@ -17,5 +17,5 @@ export const movieSortAtom = atom({
 
 export const displayCountAtom = atom({
     key: "displayCount",
-    default: sessionStorage.getItem("displayCount") || "12",
+    default: sessionStorage.getItem("displayCount") || "16",
 });

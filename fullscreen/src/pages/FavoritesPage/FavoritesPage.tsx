@@ -1,7 +1,6 @@
 // External imports
 import { useEffect, useState } from "react";
 import { useRecoilValue } from "recoil";
-import { useNavigate } from "react-router";
 
 // Internal imports
 import FilmList from "../../components/FilmList/FilmList";
@@ -29,8 +28,6 @@ interface FavoritePageProps {
 const FavoritePage = ({ movieData }: FavoritePageProps) => {
     // Using Recoil to retrieve array of favorite movie ids from global state
     const favoriteMovieIds = useRecoilValue(favoriteMovieIdsState);
-    const isSignedInValue = localStorage.getItem("isSignedIn");
-    const navigate = useNavigate();
     const [favoriteMovies, setFavoriteMovies] = useState<Movie[]>([]);
 
     useEffect(() => {
@@ -40,9 +37,8 @@ const FavoritePage = ({ movieData }: FavoritePageProps) => {
         setFavoriteMovies(favorites);
     }, [favoriteMovieIds, movieData]);
 
-    /* if (isSignedInValue !== null && JSON.parse(isSignedInValue)) { */
     return (
-        <article>
+        <>
             <style type="text/css">
                 {`
                             .film-card-wrapper {
@@ -52,23 +48,23 @@ const FavoritePage = ({ movieData }: FavoritePageProps) => {
                             }
                         `}
             </style>
-            <h2 className="fav-h2">Favorite Movies</h2>
-            {favoriteMovies.length === 0 ? (
-                <p>No favorite movies selected.</p>
-            ) : (
-                <>
-                    <p className="favorite-num-movies">
-                        Number of favorite movies: {favoriteMovies.length}
-                    </p>
-                    <FilmList movies={favoriteMovies} />
-                </>
-            )}
-        </article>
+            <header id="main" role="banner">
+                <h1 className="fav-h1">Favorite Movies</h1>
+            </header>
+            <main>
+                {favoriteMovies.length === 0 ? (
+                    <p>No favorite movies selected.</p>
+                ) : (
+                    <>
+                        <p className="favorite-num-movies">
+                            Number of favorite movies: {favoriteMovies.length}
+                        </p>
+                        <FilmList movies={favoriteMovies} />
+                    </>
+                )}
+            </main>
+        </>
     );
-    /*   } else {
-        // If user is not signed in, redirect to home page
-        navigate("/");
-    } */
 };
 
 export default FavoritePage;

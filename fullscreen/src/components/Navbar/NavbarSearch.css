@@ -26,3 +26,12 @@
 .style-navbar {
     background-color: #191818;
 }
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+.grey {
+    color: rgb(171, 171, 171);
+}

@@ -4,7 +4,6 @@ import { RecoilRoot } from "recoil";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 // Component imports
-import CreateProfile from "./pages/CreateProfile/CreateProfile";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import FavoritesPage from "./pages/FavoritesPage/FavoritesPage";
 import FilmPage from "./pages/FilmPage/FilmPage";
@@ -26,6 +25,9 @@ function App() {
         <>
             <RecoilRoot>
                 <Router>
+                    <a href="#main" className="skip">
+                        Skip to main content
+                    </a>
                     <NavbarSearch />
                     <Routes>
                         <Route path="/" element={<HomePage />} />
@@ -35,16 +37,12 @@ function App() {
                             path="/favorites"
                             element={<FavoritesPage movieData={movieData} />}
                         />
-                        <Route
-                            path="/create-profile"
-                            element={<CreateProfile />}
-                        />
                         <Route path="/error" element={<ErrorPage />} />
                     </Routes>
                     <br></br>
                     <br></br>
                     <br></br>
-                    <Footer></Footer>
+                    <Footer aria-label="footer"></Footer>
                 </Router>
             </RecoilRoot>
         </>

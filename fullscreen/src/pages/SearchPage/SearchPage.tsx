@@ -69,22 +69,26 @@ const SearchPage = () => {
     if (data.length === 0) {
         return (
             <>
-                <article>
-                    <h2 className="search-h2">Search Results</h2>
-                    <p>
-                        There are no movies matching your search "{searchString}
-                        " .<br></br>
-                        The available search-fields are title, release year,
-                        runtime, director and actors.
-                    </p>
-                </article>
+                <header role="banner">
+                    <h1 className="search-h1">Search Results</h1>
+                </header>
+                <main>
+                    <section className="movies-result">
+                        <p>
+                            There are no movies matching your search "
+                            {searchString}" .<br></br>
+                            The available search-fields are title, release year,
+                            runtime, director and actors.
+                        </p>
+                    </section>
+                </main>
             </>
         );
     }
 
     // Handler to load more movies into the view by increasing the display count.
     const loadMoreMovies = () => {
-        setDisplayCount(String(parseInt(displayCount) + 6));
+        setDisplayCount(String(parseInt(displayCount) + 8));
     };
 
     // Handler to update the genre filter state when a user selects a genre.
@@ -101,21 +105,29 @@ const SearchPage = () => {
         const movieData = data.searchMoviesBySubstring;
         return (
             <>
-                <article>
-                    <style type="text/css">
-                        {`
-                            .film-card-wrapper {
-                                margin-bottom: 15px;
-                                
-                            }
-                            .film-card-container{
-                                gap: 15px; 
-                            } 
-                        `}
-                    </style>
-                    <h2 className="search-h2">Search Results</h2>
-                    <article className="dropdown-wrapper center-responsive">
-                        <article className="dropdown" data-bs-theme="dark">
+                <style type="text/css">
+                    {`
+                        .film-card-wrapper {
+                            margin-bottom: 15px;
+                            
+                        }
+                        .film-card-container{
+                            gap: 15px; 
+                        } 
+                    `}
+                </style>
+                <header>
+                    <h1 className="search-h1">Search Results</h1>
+                </header>
+
+                <main>
+                    <section className="dropdown-wrapper center-responsive">
+                        {/* Filter dropdowns */}
+                        <section
+                            aria-label="Filter"
+                            className="dropdown"
+                            data-bs-theme="dark"
+                        >
                             <button
                                 className="btn btn-secondary dropdown-toggle"
                                 type="button"
@@ -126,7 +138,7 @@ const SearchPage = () => {
                             >
                                 Filter
                             </button>
-                            <article
+                            <section
                                 className="dropdown-menu"
                                 aria-labelledby="dropdownMenuButton"
                             >
@@ -141,9 +153,11 @@ const SearchPage = () => {
                                         {genre}
                                     </button>
                                 ))}
-                            </article>
-                        </article>
-                        <article
+                            </section>
+                        </section>
+                        {/* Sort dropdowns */}
+                        <section
+                            aria-label="Sort"
                             className="dropdown center-responsive"
                             data-bs-theme="dark"
                         >
@@ -157,7 +171,7 @@ const SearchPage = () => {
                             >
                                 Sort
                             </button>
-                            <article
+                            <section
                                 className="dropdown-menu"
                                 aria-labelledby="dropdownMenuButton"
                             >
@@ -182,18 +196,19 @@ const SearchPage = () => {
                                         </React.Fragment>
                                     )
                                 )}
-                            </article>
-                        </article>
-                    </article>
-                    <article className="filter-sort-wrap center-responsive">
-                        <article className="filterSortText">
+                            </section>
+                        </section>
+                    </section>
+                    <section className="filter-sort-wrap center-responsive">
+                        <section className="filterSortText">
                             Filter: {movieGenreFilter}
-                        </article>
-                        <article className="filterSortText">
+                        </section>
+                        <section className="filterSortText">
                             Sort by: {movieSort}
-                        </article>
-                    </article>
+                        </section>
+                    </section>
                     <FilmList movies={movieData} />
+
                     <button
                         type="button"
                         className="gradiantBtn"
@@ -201,7 +216,7 @@ const SearchPage = () => {
                     >
                         Load more movies
                     </button>
-                </article>
+                </main>
             </>
         );
     }

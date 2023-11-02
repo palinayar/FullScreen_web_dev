@@ -10,8 +10,8 @@ On our homepage, you can find movie recommendations. The movies are listed by to
 **Search:**
 Elevate your movie exploration by searching for films in a variety of ways. You can search by movie title, director's name, or even the actors featured in the film. Additionally, you have the option to filter your search results by genre. For added convenience, you can sort your search results alphabetically, by ranking, or by release year.
 
-**User profile and favorites:**
-Enhance your experience by either signing in with your existing profile or making new one. Once you're logged in, you'll have the ability to mark your favorite films, which can be easily accessed on your personalized favorites page. This ensures that you can quickly revisit and enjoy your favorite movies whenever you return to the platform.
+**Favorites:**
+The browser you are using will remebmer all the favorites movies for you! Go ahead and mark your favorite movies, which can be easily accessed on your personalized favorites page. This ensures that you can quickly revisit and enjoy your favorite movies whenever you return to the platform.
 
 **Film page:**
 Explore the film page, where you can dive into in-depth details about a specific movie. Here, you'll find information on the director, release year, runtime, rating, starring actors, and a concise summary, providing you with a comprehensive overview of the movie.

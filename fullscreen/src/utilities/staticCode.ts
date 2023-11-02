@@ -1,5 +1,5 @@
 export const genres = [
-    "none",
+    "None",
     "Action",
     "Adventure",
     "Animation",

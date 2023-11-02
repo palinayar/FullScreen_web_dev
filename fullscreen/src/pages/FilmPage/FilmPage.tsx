@@ -37,7 +37,7 @@ const FilmPage: React.FC = () => {
     });
 
     if (error) {
-        return <h2 className="movie-not-found">Movie not found</h2>;
+        return <h1 className="movie-not-found">Movie not found</h1>;
     }
 
     if (loading) {
@@ -50,13 +50,13 @@ const FilmPage: React.FC = () => {
         const movie: RawMovieData = data.getMovie;
 
         return (
-            <article className="without-app-style">
+            <main id="main" className="without-app-style">
                 <Container fluid>
                     <Row className="content-row">
                         <Col xs={4}>
                             <Image
                                 src={movie.Poster_Link}
-                                alt="No picture found"
+                                alt={"Poster for movie ${movie.Series_Title}"}
                                 thumbnail
                                 style={{ width: "100%", height: "auto" }}
                             />
@@ -64,9 +64,9 @@ const FilmPage: React.FC = () => {
                         <Col xs={6} className="content-container">
                             <Row>
                                 <Col xs={11}>
-                                    <h2 className="title-align">
+                                    <h1 className="title-align">
                                         {movie.Series_Title}
-                                    </h2>{" "}
+                                    </h1>{" "}
                                 </Col>
                                 <Col xs={1} className="fav-button-column">
                                     <FavoriteButton
@@ -114,7 +114,7 @@ const FilmPage: React.FC = () => {
                         </Col>
                     </Row>
                 </Container>
-            </article>
+            </main>
         );
     }
 };

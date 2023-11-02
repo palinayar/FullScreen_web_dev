@@ -43,7 +43,7 @@ export const searchMoviesByString = (movies: Movie[], searchString: string) => {
  * @returns An array of movies that match the genre.
  */
 const filterMoviesByGenre = (movies: Movie[], genre: string) => {
-    if (genre === "none") {
+    if (genre === "None") {
         return movies;
     } else
         return movies.filter(
@@ -96,8 +96,8 @@ export function checkFilter(
     movieGenreFilter: string,
     movieSort: string
 ) {
-    const hasNoFilter = movieGenreFilter === "none";
-    const hasNoSort = movieSort === "none";
+    const hasNoFilter = movieGenreFilter === "None";
+    const hasNoSort = movieSort === "None";
 
     if (hasNoFilter && hasNoSort) {
         return searchResults;

@@ -96,8 +96,8 @@ const HomePage = () => {
      */
 
     return (
-        <article>
-            <div>
+        <>
+            <header role="banner" id="main">
                 <Col className="title-col">
                     <h1 className="header-text">Welcome to Fullscreen!</h1>
                 </Col>
@@ -117,32 +117,34 @@ const HomePage = () => {
                         </p>
                     </Col>
                 </Row>
-            </div>
-            <h2 className="home-page-h2">Top rated movies</h2>
-            {loading1 ? (
-                <LoadingSpinner />
-            ) : (
-                <ControlledCarousel
-                    movies={topRatedMoviesData.searchMoviesBySubstring}
-                />
-            )}
-            <h2 className="home-page-h2">New releases</h2>
-            {loading2 ? (
-                <LoadingSpinner />
-            ) : (
-                <ControlledCarousel
-                    movies={newReleasesData.searchMoviesBySubstring}
-                />
-            )}
-            <h2 className="home-page-h2">Staff picks</h2>
-            {loading3 ? (
-                <LoadingSpinner />
-            ) : (
-                <ControlledCarousel
-                    movies={staffPicksData.searchMoviesByTitles}
-                />
-            )}
-        </article>
+            </header>
+            <main>
+                <h2 className="home-page-h2">Top rated movies</h2>
+                {loading1 ? (
+                    <LoadingSpinner />
+                ) : (
+                    <ControlledCarousel
+                        movies={topRatedMoviesData.searchMoviesBySubstring}
+                    />
+                )}
+                <h2 className="home-page-h2">New releases</h2>
+                {loading2 ? (
+                    <LoadingSpinner />
+                ) : (
+                    <ControlledCarousel
+                        movies={newReleasesData.searchMoviesBySubstring}
+                    />
+                )}
+                <h2 className="home-page-h2">Staff picks</h2>
+                {loading3 ? (
+                    <LoadingSpinner />
+                ) : (
+                    <ControlledCarousel
+                        movies={staffPicksData.searchMoviesByTitles}
+                    />
+                )}
+            </main>
+        </>
     );
 };
 

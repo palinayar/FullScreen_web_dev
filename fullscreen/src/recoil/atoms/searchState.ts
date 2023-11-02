@@ -14,8 +14,3 @@ export const movieSortAtom = atom({
     key: "movieSort",
     default: sessionStorage.getItem("sort") || "Ranking High-Low",
 });
-
-export const displayCountAtom = atom({
-    key: "displayCount",
-    default: sessionStorage.getItem("displayCount") || "16",
-});

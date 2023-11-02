@@ -7,7 +7,6 @@ import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
 import { useRecoilState, useRecoilValue } from "recoil";
 import {
-    displayCountAtom,
     genreFilterAtom,
     movieSortAtom,
     searchQueryAtom,
@@ -20,7 +19,6 @@ const NavbarSearch = () => {
     const [searchString, setSearch] = useRecoilState(searchQueryAtom);
     const genreFilter = useRecoilValue(genreFilterAtom);
     const movieSort = useRecoilValue(movieSortAtom);
-    const displayCount = useRecoilValue(displayCountAtom);
 
     useEffect(() => {
         sessionStorage.setItem("filter", genreFilter);
@@ -29,10 +27,6 @@ const NavbarSearch = () => {
     useEffect(() => {
         sessionStorage.setItem("sort", movieSort);
     }, [movieSort]);
-
-    useEffect(() => {
-        sessionStorage.setItem("displayCount", displayCount);
-    }, [displayCount]);
 
     useEffect(() => {
         sessionStorage.setItem("search", searchString);
@@ -62,15 +56,15 @@ const NavbarSearch = () => {
                 <Navbar.Brand as={NavLink} to="/" className="logo">
                     <section className="d-flex align-items-center">
                         <GiFilmProjector aria-hidden="true" />
-                        <a aria-label="Home page" className="white ms-2">
+                        <div aria-label="Home page" className="white ms-2">
                             FullScreen
-                        </a>
+                        </div>
                     </section>
                 </Navbar.Brand>
                 <Nav className="me-auto">
                     <Nav.Link as={NavLink} to="/Favorites">
                         <section className="d-flex align-items-center">
-                            <a className="grey ms-2">Favorites</a>
+                            <div className="grey ms-2">Favorites</div>
                         </section>
                     </Nav.Link>
                 </Nav>

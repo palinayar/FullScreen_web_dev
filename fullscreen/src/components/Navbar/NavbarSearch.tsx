@@ -76,7 +76,7 @@ const NavbarSearch = () => {
                     >
                         <Form.Control
                             type="search"
-                            placeholder="Search"
+                            placeholder="Search for title, actor, director or release year"
                             className="me-2"
                             aria-label="Search"
                             value={searchString}

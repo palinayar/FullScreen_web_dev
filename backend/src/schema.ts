@@ -101,8 +101,44 @@ export const resolvers = {
 
             const result = await collection
                 .find({
-                    Series_Title: { $regex: new RegExp(substring, "i") },
-                    Genre: { $regex: new RegExp(genre, "i") },
+                    $and: [
+                        {
+                            $or: [
+                                {
+                                    Series_Title: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                {
+                                    Star1: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                {
+                                    Star2: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                {
+                                    Star3: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                {
+                                    Star4: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                {
+                                    Director: {
+                                        $regex: new RegExp(substring, "i"),
+                                    },
+                                },
+                                { Released_Year: parseInt(substring) },
+                            ],
+                        },
+                        { Genre: { $regex: new RegExp(genre, "i") } },
+                    ],
                 })
                 .sort([sortParam])
                 .limit(displayCount)
@@ -110,6 +146,7 @@ export const resolvers = {
 
             return result;
         },
+
         searchMoviesByTitles: async (_, { titles }) => {
             const collection = dbConnection.collection("movies");
             const query = {

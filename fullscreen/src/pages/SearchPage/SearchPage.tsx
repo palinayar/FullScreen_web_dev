@@ -1,5 +1,5 @@
 // External Imports
-import React, { MouseEvent, useEffect } from "react";
+import React, { MouseEvent, useEffect, useState } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
@@ -11,7 +11,6 @@ import {
     mapSortOptionToSortArray,
 } from "../../utilities/staticCode";
 import {
-    displayCountAtom,
     genreFilterAtom,
     movieSortAtom,
     searchQueryAtom,
@@ -26,9 +25,12 @@ import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 const SearchPage = () => {
     // Use Recoil to manage global state for search and filter/sort options.
     const searchString = useRecoilValue(searchQueryAtom);
-    const [displayCount, setDisplayCount] = useRecoilState(displayCountAtom);
     const [movieGenreFilter, setGenreFilter] = useRecoilState(genreFilterAtom);
     const [movieSort, setSort] = useRecoilState(movieSortAtom);
+
+    const [displayCount, setDisplayCount] = useState(16);
+    const [prevDataLength, setPrevDataLength] = useState(0);
+    const [moreMovies, setMoreMovies] = useState(true);
 
     const { data, loading, error, refetch } = useQuery(
         GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
@@ -47,9 +49,23 @@ const SearchPage = () => {
             substring: searchString,
             sortParam: mapSortOptionToSortArray(movieSort),
             genre: movieGenreFilter,
-            displayCount: parseInt(displayCount),
+            displayCount: displayCount,
         });
     }, [searchString, displayCount, movieGenreFilter, movieSort]);
+
+    useEffect(() => {
+        if (data) {
+            const newDataLen = data.searchMoviesBySubstring.length;
+            setMoreMovies(newDataLen !== prevDataLength);
+            setPrevDataLength(newDataLen);
+        }
+    }, [data]);
+
+    useEffect(() => {
+        setMoreMovies(true);
+        setPrevDataLength(0);
+        setDisplayCount(16);
+    }, [searchString]);
 
     if (error) {
         return (
@@ -65,30 +81,10 @@ const SearchPage = () => {
             </main>
         );
     }
-    // Display a message if no movies match the search criteria.
-    if (data.length === 0) {
-        return (
-            <>
-                <header role="banner">
-                    <h1 className="search-h1">Search Results</h1>
-                </header>
-                <main>
-                    <section className="movies-result">
-                        <p>
-                            There are no movies matching your search "
-                            {searchString}" .<br></br>
-                            The available search-fields are title, release year,
-                            runtime, director and actors.
-                        </p>
-                    </section>
-                </main>
-            </>
-        );
-    }
 
     // Handler to load more movies into the view by increasing the display count.
     const loadMoreMovies = () => {
-        setDisplayCount(String(parseInt(displayCount) + 8));
+        setDisplayCount(displayCount + 8);
     };
 
     // Handler to update the genre filter state when a user selects a genre.
@@ -103,6 +99,27 @@ const SearchPage = () => {
 
     if (data) {
         const movieData = data.searchMoviesBySubstring;
+
+        // Display a message if no movies match the search criteria.
+        if (movieData.length === 0) {
+            return (
+                <>
+                    <header role="banner">
+                        <h1 className="search-h1">Search Results</h1>
+                    </header>
+                    <main>
+                        <section className="movies-result">
+                            <p>
+                                There are no movies matching your search "
+                                {searchString}" .<br></br>
+                                The available search-fields are title, release
+                                year, runtime, director and actors.
+                            </p>
+                        </section>
+                    </main>
+                </>
+            );
+        }
         return (
             <>
                 <style type="text/css">
@@ -208,14 +225,15 @@ const SearchPage = () => {
                         </section>
                     </section>
                     <FilmList movies={movieData} />
-
-                    <button
-                        type="button"
-                        className="gradiantBtn"
-                        onClick={loadMoreMovies}
-                    >
-                        Load more movies
-                    </button>
+                    {moreMovies && (
+                        <button
+                            type="button"
+                            className="gradiantBtn"
+                            onClick={loadMoreMovies}
+                        >
+                            Load more movies
+                        </button>
+                    )}
                 </main>
             </>
         );

@@ -14,7 +14,6 @@ import {
 } from "../../recoil/atoms/searchState";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import SignInPopup from "../SignInPopup/SignInPopup";
 
 const NavbarSearch = () => {
     // Uses Recoil to store the search query, so that the value can be used by other components
@@ -61,16 +60,18 @@ const NavbarSearch = () => {
         >
             <Container fluid>
                 <Navbar.Brand as={NavLink} to="/" className="logo">
-                    <article className="d-flex align-items-center">
-                        <GiFilmProjector />
-                        <span className="ms-2">FullScreen</span>
-                    </article>
+                    <section className="d-flex align-items-center">
+                        <GiFilmProjector aria-hidden="true" />
+                        <a aria-label="Home page" className="white ms-2">
+                            FullScreen
+                        </a>
+                    </section>
                 </Navbar.Brand>
                 <Nav className="me-auto">
                     <Nav.Link as={NavLink} to="/Favorites">
-                        <article className="d-flex align-items-center">
-                            <span className="ms-2">Favorites</span>
-                        </article>
+                        <section className="d-flex align-items-center">
+                            <a className="grey ms-2">Favorites</a>
+                        </section>
                     </Nav.Link>
                 </Nav>
                 <Navbar.Toggle aria-controls="navbarScroll" />
@@ -92,7 +93,6 @@ const NavbarSearch = () => {
                         </NavLink>
                     </Form>
                 </Navbar.Collapse>
-                <SignInPopup />
             </Container>
         </Navbar>
     );

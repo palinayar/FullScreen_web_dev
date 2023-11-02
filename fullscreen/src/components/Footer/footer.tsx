@@ -15,10 +15,14 @@ const Footer = () => {
                                 
                     `}
             </style>
-            <footer className="bottom bg-dark text-center text-white">
-                <div className="black text-center p-3">
+            <footer
+                role="contentinfo"
+                aria-label="footer"
+                className="bottom bg-dark text-center text-white"
+            >
+                <section className="black text-center p-3">
                     © 2023 Copyright: FullScreen | All Rights Reserved
-                </div>
+                </section>
             </footer>
         </>
     );

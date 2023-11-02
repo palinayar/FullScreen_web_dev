@@ -95,7 +95,7 @@ export const resolvers = {
         ) => {
             const collection = dbConnection.collection("movies");
 
-            if (genre == "none") {
+            if (genre == "None") {
                 genre = "";
             }
 

@@ -1,4 +1,4 @@
-.fav-h2 {
+.fav-h1 {
     color: #b3aeae;
     margin-left: 100px;
     margin-top: 20px;
@@ -15,7 +15,7 @@
 
 /* Mobile screen */
 @media screen and (max-width: 768px) {
-    .fav-h2 {
+    .fav-h1 {
         margin-left: 5px;
         text-align: center;
     }

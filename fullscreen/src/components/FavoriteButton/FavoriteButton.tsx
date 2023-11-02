@@ -49,6 +49,7 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
                 isFavorite ? "favorite" : "not-favorite"
             }`}
             variant="outline-secondary"
+            aria-label="FavoriteButton"
         >
             <FontAwesomeIcon className="icon" icon={solidHeart} />
         </Button>

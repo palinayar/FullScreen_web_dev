@@ -63,6 +63,7 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
                 </video>
                 <button
                     className="mute-btn"
+                    aria-label="mute button"
                     onClick={(e) => handleMuteUnmute(e)}
                 >
                     <FontAwesomeIcon

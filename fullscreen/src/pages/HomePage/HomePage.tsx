@@ -1,5 +1,6 @@
 // External Imports
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { useSetRecoilState } from "recoil";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
@@ -71,22 +72,16 @@ const HomePage = () => {
         },
     });
 
+    const isLoading = loading1 || loading2 || loading3;
+    const error = error1 || error2 || error3;
     // Show error message(s) from querying the database should they happen
-    if (error1 || error2 || error3) {
-        let errorMessage = "An error occurred: ";
-
-        if (error1) {
-            errorMessage += error1;
-        } else if (error2) {
-            errorMessage += error2;
-        } else if (error3) {
-            errorMessage += error3;
+    useEffect(() => {
+        if (error) {
+            console.log("An error occurred:", error);
+            setError("Home page movies could not load.");
+            navigate("/error");
         }
-
-        console.log(errorMessage);
-        setError("Home page movies could not load.");
-        navigate("/error");
-    }
+    }, [error, setError, navigate]);
 
     /**
      * Render the HomePage component:
@@ -120,7 +115,7 @@ const HomePage = () => {
             </header>
             <main>
                 <h2 className="home-page-h2">Top rated movies</h2>
-                {loading1 ? (
+                {isLoading ? (
                     <LoadingSpinner />
                 ) : (
                     <ControlledCarousel
@@ -128,7 +123,7 @@ const HomePage = () => {
                     />
                 )}
                 <h2 className="home-page-h2">New releases</h2>
-                {loading2 ? (
+                {isLoading ? (
                     <LoadingSpinner />
                 ) : (
                     <ControlledCarousel
@@ -136,7 +131,7 @@ const HomePage = () => {
                     />
                 )}
                 <h2 className="home-page-h2">Staff picks</h2>
-                {loading3 ? (
+                {isLoading ? (
                     <LoadingSpinner />
                 ) : (
                     <ControlledCarousel

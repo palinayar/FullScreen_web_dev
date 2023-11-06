@@ -26,9 +26,9 @@ export type RawMovieData = {
     Overview: string;
     Meta_score: number;
     Director: string;
-    Star1: number;
-    Star2: number;
-    Star3: number;
-    Star4: number;
+    Star1: string;
+    Star2: string;
+    Star3: string;
+    Star4: string;
     No_of_Votes: number;
 };

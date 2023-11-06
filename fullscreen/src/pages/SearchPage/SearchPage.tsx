@@ -1,6 +1,6 @@
 // External Imports
 import React, { MouseEvent, useEffect, useState } from "react";
-import { useRecoilState, useRecoilValue } from "recoil";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 // Internal Imports
@@ -15,22 +15,26 @@ import {
     movieSortAtom,
     searchQueryAtom,
 } from "../../recoil/atoms/searchState";
+import { errorState } from "../../recoil/atoms/errorState";
 
 // CSS/Style Imports
 import "./SearchPage.css";
 import { useQuery } from "@apollo/client";
 import { GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING } from "../../graphql/movies/movieQueries";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
+import { useNavigate } from "react-router-dom";
 
 const SearchPage = () => {
     // Use Recoil to manage global state for search and filter/sort options.
     const searchString = useRecoilValue(searchQueryAtom);
     const [movieGenreFilter, setGenreFilter] = useRecoilState(genreFilterAtom);
     const [movieSort, setSort] = useRecoilState(movieSortAtom);
+    const setError = useSetRecoilState(errorState);
 
     const [displayCount, setDisplayCount] = useState(16);
-    const [prevDataLength, setPrevDataLength] = useState(0);
     const [moreMovies, setMoreMovies] = useState(true);
+
+    const navigate = useNavigate();
 
     const { data, loading, error, refetch } = useQuery(
         GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
@@ -39,7 +43,7 @@ const SearchPage = () => {
                 substring: searchString,
                 sortParam: mapSortOptionToSortArray(movieSort),
                 genre: movieGenreFilter,
-                displayCount: displayCount,
+                displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
             },
         }
     );
@@ -49,31 +53,35 @@ const SearchPage = () => {
             substring: searchString,
             sortParam: mapSortOptionToSortArray(movieSort),
             genre: movieGenreFilter,
-            displayCount: displayCount,
+            displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
         });
     }, [searchString, displayCount, movieGenreFilter, movieSort]);
 
     useEffect(() => {
         if (data) {
-            const newDataLen = data.searchMoviesBySubstring.length;
-            setMoreMovies(newDataLen !== prevDataLength);
-            setPrevDataLength(newDataLen);
+            const dataLen = data.searchMoviesBySubstring.length;
+
+            // Checks if there are more movies by seeing
+            // if the prefetched data for the next movies contains at least one new movie
+            if (dataLen < displayCount + 1) {
+                setMoreMovies(false);
+            }
+            console.log(data);
         }
     }, [data]);
 
+    // Reset displayCount and if there are more movies when a new search is made
     useEffect(() => {
         setMoreMovies(true);
-        setPrevDataLength(0);
         setDisplayCount(16);
     }, [searchString]);
 
     if (error) {
-        return (
-            <main>
-                <h2>{`An error occured: ${error}`}</h2>
-            </main>
-        );
+        console.log(error);
+        setError("Search page movies could not load.");
+        navigate("/error");
     }
+
     if (loading) {
         return (
             <main>

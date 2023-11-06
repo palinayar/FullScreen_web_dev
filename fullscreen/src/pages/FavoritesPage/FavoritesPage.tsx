@@ -11,10 +11,6 @@ import { Movie } from "../../types/MovieTypes";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./FavoritesPage.css";
 
-interface FavoritePageProps {
-    movieData: Movie[];
-}
-
 /**
  * FavoritePage component which displays a list of the user's favorite movies.
  *
@@ -25,17 +21,17 @@ interface FavoritePageProps {
  * @param {Movie[]} movieData - Array containing movie data.
  * @returns JSX.Element | void - Rendered component with favorite movies or redirects user.
  */
-const FavoritePage = ({ movieData }: FavoritePageProps) => {
+const FavoritePage = () => {
     // Using Recoil to retrieve array of favorite movie ids from global state
     const favoriteMovieIds = useRecoilValue(favoriteMovieIdsState);
     const [favoriteMovies, setFavoriteMovies] = useState<Movie[]>([]);
 
-    useEffect(() => {
-        const favorites = movieData.filter((movie) =>
-            favoriteMovieIds.includes(movie.title)
-        );
-        setFavoriteMovies(favorites);
-    }, [favoriteMovieIds, movieData]);
+    // useEffect(() => {
+    //     const favorites = movieData.filter((movie) =>
+    //         favoriteMovieIds.includes(movie.title)
+    //     );
+    //     setFavoriteMovies(favorites);
+    // }, [favoriteMovieIds, movieData]);
 
     return (
         <>
@@ -51,7 +47,7 @@ const FavoritePage = ({ movieData }: FavoritePageProps) => {
             <header id="main" role="banner">
                 <h1 className="fav-h1">Favorite Movies</h1>
             </header>
-            <main>
+            {/* <main>
                 {favoriteMovies.length === 0 ? (
                     <p>No favorite movies selected.</p>
                 ) : (
@@ -62,7 +58,7 @@ const FavoritePage = ({ movieData }: FavoritePageProps) => {
                         <FilmList movies={favoriteMovies} />
                     </>
                 )}
-            </main>
+            </main> */}
         </>
     );
 };

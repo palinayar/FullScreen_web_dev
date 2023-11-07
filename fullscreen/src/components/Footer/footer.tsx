@@ -19,6 +19,7 @@ const Footer = () => {
                 role="contentinfo"
                 aria-label="footer"
                 className="bottom bg-dark text-center text-white"
+                data-test="footer"
             >
                 <section className="black text-center p-3">
                     © 2023 Copyright: FullScreen | All Rights Reserved

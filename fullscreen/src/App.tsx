@@ -42,9 +42,11 @@ function App() {
     return (
         <>
             <Router>
-                <a href="#main" className="skip">
-                    Skip to main content
-                </a>
+                <section role="complementary">
+                    <a href="#main" className="skip">
+                        Skip to main content
+                    </a>
+                </section>
                 <NavbarSearch />
                 <Routes>
                     <Route path="/" element={<HomePage />} />

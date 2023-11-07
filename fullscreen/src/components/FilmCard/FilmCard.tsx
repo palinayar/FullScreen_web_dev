@@ -18,8 +18,8 @@ const FilmCard = ({ movie }: FilmCardProps) => {
     };
 
     return (
-        <article className="film-card-wrapper">
-            <article className="film-card">
+        <section className="film-card-wrapper" data-test="movie-card">
+            <section className="film-card">
                 <figure className="fav-button">
                     <FavoriteButton movieId={movie._id}></FavoriteButton>
                 </figure>
@@ -33,8 +33,8 @@ const FilmCard = ({ movie }: FilmCardProps) => {
                         alt={movie.Series_Title}
                     />
                 </NavLink>
-            </article>
-        </article>
+            </section>
+        </section>
     );
 };
 

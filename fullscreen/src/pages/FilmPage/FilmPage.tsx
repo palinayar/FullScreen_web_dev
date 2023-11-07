@@ -69,9 +69,7 @@ const FilmPage: React.FC = () => {
                                     </h1>{" "}
                                 </Col>
                                 <Col xs={1} className="fav-button-column">
-                                    <FavoriteButton
-                                        movieId={movie.Series_Title}
-                                    />
+                                    <FavoriteButton movieId={movie._id} />
                                 </Col>
                             </Row>
                             <Row className="content-row">

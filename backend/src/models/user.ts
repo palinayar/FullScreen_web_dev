@@ -47,6 +47,7 @@ userSchema.pre("save", async function (next) {
             // Assign the created FavoriteList's ID to the user's favoriteListId field
             this.favoriteListId = favoriteList._id;
         } catch (error) {
+            console.error("Error creating favorite list:", error);
             next(error); // Pass error on if there's a failure
         }
     }

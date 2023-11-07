@@ -85,3 +85,9 @@ export const staffMovieRecs = [
     "spotlight",
     "thor: ragnarok",
 ];
+
+export const testUser = {
+    name: "Test User",
+    email: "test@user.com",
+    age: 25,
+};

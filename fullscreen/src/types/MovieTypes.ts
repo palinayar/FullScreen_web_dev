@@ -32,3 +32,17 @@ export type RawMovieData = {
     Star4: string;
     No_of_Votes: number;
 };
+
+export type UserInput = {
+    name: string;
+    email: string;
+    age: number;
+};
+
+export type User = {
+    _id: string;
+    name: string;
+    email: string;
+    age: number;
+    favoriteListId: string;
+};

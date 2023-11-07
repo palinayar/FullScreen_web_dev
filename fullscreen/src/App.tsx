@@ -54,6 +54,7 @@ function App() {
                     <Route path="/movies/:id" element={<FilmPage />} />
                     <Route path="/favorites" element={<FavoritesPage />} />
                     <Route path="/error" element={<ErrorPage />} />
+                    <Route path="*" element={<HomePage />} />
                 </Routes>
                 <br></br>
                 <br></br>

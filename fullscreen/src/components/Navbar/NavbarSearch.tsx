@@ -51,9 +51,15 @@ const NavbarSearch = () => {
             expand="md"
             data-bs-theme="dark"
             className="sticky-top style-navbar"
+            data-test="search-bar"
         >
             <Container fluid>
-                <Navbar.Brand as={NavLink} to="/" className="logo">
+                <Navbar.Brand
+                    as={NavLink}
+                    to="/"
+                    className="logo"
+                    data-test="home-page-button"
+                >
                     <section className="d-flex align-items-center">
                         <GiFilmProjector aria-hidden="true" />
                         <div aria-label="Home page" className="white ms-2">
@@ -62,7 +68,11 @@ const NavbarSearch = () => {
                     </section>
                 </Navbar.Brand>
                 <Nav className="me-auto">
-                    <Nav.Link as={NavLink} to="/Favorites">
+                    <Nav.Link
+                        as={NavLink}
+                        to="/Favorites"
+                        data-test="favorite-page-button"
+                    >
                         <section className="d-flex align-items-center">
                             <div className="grey ms-2">Favorites</div>
                         </section>
@@ -78,11 +88,12 @@ const NavbarSearch = () => {
                             type="search"
                             placeholder="Search for title, actor, director or release year"
                             className="me-2"
+                            data-test="search-input"
                             aria-label="Search"
                             value={searchString}
                             onChange={(e) => setSearch(e.target.value)}
                         />
-                        <NavLink to={"/search/"}>
+                        <NavLink to={"/search/"} data-test="search-button">
                             <Button variant="outline-success">Search</Button>
                         </NavLink>
                     </Form>

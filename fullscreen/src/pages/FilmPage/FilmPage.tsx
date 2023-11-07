@@ -52,7 +52,7 @@ const FilmPage: React.FC = () => {
         return (
             <main id="main" className="without-app-style">
                 <Container fluid>
-                    <Row className="content-row">
+                    <Row className="content-row" data-test="content-info">
                         <Col xs={4}>
                             <Image
                                 src={movie.Poster_Link}

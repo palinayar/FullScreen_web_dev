@@ -94,7 +94,9 @@ const HomePage = () => {
         <>
             <header role="banner" id="main">
                 <Col className="title-col">
-                    <h1 className="header-text">Welcome to Fullscreen!</h1>
+                    <h1 data-test="home-heading" className="header-text">
+                        Welcome to FullScreen!
+                    </h1>
                 </Col>
                 <Row className="row-of-columns">
                     <Col className="col-8" xs={8}>
@@ -114,7 +116,9 @@ const HomePage = () => {
                 </Row>
             </header>
             <main>
-                <h2 className="home-page-h2">Top rated movies</h2>
+                <h2 data-test="carousel-headings" className="home-page-h2">
+                    Top Rated Movies
+                </h2>
                 {isLoading ? (
                     <LoadingSpinner />
                 ) : (
@@ -122,7 +126,9 @@ const HomePage = () => {
                         movies={topRatedMoviesData.searchMoviesBySubstring}
                     />
                 )}
-                <h2 className="home-page-h2">New releases</h2>
+                <h2 data-test="carousel-headings" className="home-page-h2">
+                    New Releases
+                </h2>
                 {isLoading ? (
                     <LoadingSpinner />
                 ) : (
@@ -130,7 +136,9 @@ const HomePage = () => {
                         movies={newReleasesData.searchMoviesBySubstring}
                     />
                 )}
-                <h2 className="home-page-h2">Staff picks</h2>
+                <h2 data-test="carousel-headings" className="home-page-h2">
+                    Staff Picks
+                </h2>
                 {isLoading ? (
                     <LoadingSpinner />
                 ) : (

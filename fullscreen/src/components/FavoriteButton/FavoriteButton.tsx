@@ -45,6 +45,7 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
     return (
         <Button
             onClick={toggleFavorite}
+            data-test="favorite-button"
             className={`heart-button ${
                 isFavorite ? "favorite" : "not-favorite"
             }`}

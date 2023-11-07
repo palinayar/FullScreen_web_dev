@@ -117,11 +117,11 @@ const SearchPage = () => {
                     </header>
                     <main>
                         <section className="movies-result">
-                            <p>
+                            <p data-test="no-results">
                                 There are no movies matching your search "
-                                {searchString}" .<br></br>
-                                The available search-fields are title, release
-                                year, runtime, director and actors.
+                                {searchString}".<br></br> The available
+                                search-fields are title, release year, director
+                                and actors.
                             </p>
                         </section>
                     </main>
@@ -141,7 +141,7 @@ const SearchPage = () => {
                         } 
                     `}
                 </style>
-                <header>
+                <header role="banner">
                     <h1 className="search-h1">Search Results</h1>
                 </header>
 
@@ -235,6 +235,7 @@ const SearchPage = () => {
                     <FilmList movies={movieData} />
                     {moreMovies && (
                         <button
+                            data-test="load-more-button"
                             type="button"
                             className="gradiantBtn"
                             onClick={loadMoreMovies}

@@ -1,15 +1,16 @@
 // External imports
-import { useEffect, useState } from "react";
 import { useRecoilValue } from "recoil";
 
 // Internal imports
 import FilmList from "../../components/FilmList/FilmList";
-import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
-import { Movie } from "../../types/MovieTypes";
+import { RawMovieData } from "../../types/MovieTypes";
+import { GET_FAVORITE_MOVIES } from "../../graphql/favorites/favoritesQueries";
+import { userState } from "../../recoil/atoms/userState";
 
 // CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./FavoritesPage.css";
+import { useQuery } from "@apollo/client";
 
 /**
  * FavoritePage component which displays a list of the user's favorite movies.
@@ -18,36 +19,40 @@ import "./FavoritesPage.css";
  * and renders either a message indicating that there are no favorite movies, or a FilmList
  * of all favorited movies.
  *
- * @param {Movie[]} movieData - Array containing movie data.
- * @returns JSX.Element | void - Rendered component with favorite movies or redirects user.
+ * @returns JSX.Element | void - Rendered component with favorite movies or message indicating no favorite movies
  */
-const FavoritePage = () => {
-    // Using Recoil to retrieve array of favorite movie ids from global state
-    const favoriteMovieIds = useRecoilValue(favoriteMovieIdsState);
-    const [favoriteMovies, setFavoriteMovies] = useState<Movie[]>([]);
 
-    // useEffect(() => {
-    //     const favorites = movieData.filter((movie) =>
-    //         favoriteMovieIds.includes(movie.title)
-    //     );
-    //     setFavoriteMovies(favorites);
-    // }, [favoriteMovieIds, movieData]);
+const FavoritePage = () => {
+    // Using Recoil to retrieve the user's ID from global state
+    const userIdString = useRecoilValue(userState);
+
+    const userId = userIdString ? JSON.parse(userIdString) : null;
+
+    // Apollo Client's useQuery hook to fetch favorite movies
+    const { data, loading, error } = useQuery(GET_FAVORITE_MOVIES, {
+        variables: { userId: userId },
+    });
+
+    console.log("Favorite movies data", data);
+
+    // If there's no data yet, return a loading state
+    if (loading) return <p>Loading...</p>;
+    // If there was an error fetching the data, return an error state
+    if (error) {
+        console.log("Error fetching favorite movies", error);
+        return <p>An error occurred while fetching favorite movies.</p>;
+    }
+
+    // If data is loaded, extract the favorite movies
+    const favoriteMovies: RawMovieData[] = data.user.favoriteList.movies;
+    console.log("Favorite movies", favoriteMovies);
 
     return (
         <>
-            <style type="text/css">
-                {`
-                            .film-card-wrapper {
-                                margin-bottom: 15px;
-                                margin-left: 15px;
-                                items-align: right;
-                            }
-                        `}
-            </style>
             <header id="main" role="banner">
                 <h1 className="fav-h1">Favorite Movies</h1>
             </header>
-            {/* <main>
+            <main>
                 {favoriteMovies.length === 0 ? (
                     <p>No favorite movies selected.</p>
                 ) : (
@@ -58,7 +63,7 @@ const FavoritePage = () => {
                         <FilmList movies={favoriteMovies} />
                     </>
                 )}
-            </main> */}
+            </main>
         </>
     );
 };

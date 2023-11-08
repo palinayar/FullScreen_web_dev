@@ -90,6 +90,10 @@ There is no point in starting the Frontend (FullScreen folder) if the backend ha
 
 If none of the options above solves your issue, have a look in your browser’s console. Any other technical error messages are only displayed in the console.
 
+### "The requested URL was not found on this server"
+
+If you get this message, check that the URL in your address bar includes "/project2/".
+
 ## Technology stack
 
 ### Frontend
@@ -184,7 +188,7 @@ In the _src_ folder under _models_ you can also find the models used in the quer
 
 ## Accessibility
 
-The FullScreen application prioritizes accessibility by sticking to the Accessibility Guidelines outlined by [W3Schools](https://www.w3schools.com/accessibility/). A fundamental aspect of our approach is to ensure that all HTML tags are appropriately equipped with role names and landmarks. Careful choosing of HTML elements makes it easier for assistive technologies like screen readers to smoothly interact with the elements on our website. In addition, we have strived to use relative units when sizing elements, so that the application also supports text resizing. Moreover, our application is optimized for keyboard navigation, incorporating essential elements such as Visual Focus and Skip Links. By adhering to these guidelines, we not only enhance the user experience for individuals with disabilities but also ensure that they can fully utilize the FullScreen application.
+The FullScreen application prioritizes accessibility by sticking to the Accessibility Guidelines outlined by [W3Schools](https://www.w3schools.com/accessibility/). A fundamental aspect of our approach is to ensure that all HTML tags are appropriately equipped with role names and landmarks. Careful choosing of HTML elements makes it easier for assistive technologies like screen readers to smoothly interact with the elements on our website. In addition, we have strived to use relative units when sizing elements, so that the application also supports text resizing. Moreover, our application is optimized for keyboard navigation, incorporating essential elements such as [Visual Focus](https://www.w3schools.com/accessibility/accessibility_visual_focus.php) and [Skip Links](https://www.w3schools.com/accessibility/accessibility_skip_links.php). By adhering to these guidelines, we not only enhance the user experience for individuals with disabilities but also ensure that they can fully utilize the FullScreen application.
 
 Additionally, we have employed axeDevTools, a google chrome extension, to conduct accessibility scans of our web pages, ensuring that they meet accessibility standards without any issues. Furthermore, we have achieved a perfect accessibility rating of 100% using the Lighthouse testing tool.
 

@@ -1,25 +1,35 @@
+// External imports
 import { NavLink } from "react-router-dom";
-import { RawMovieData } from "../../types/MovieTypes";
-import "./FilmCard.css";
+import { Movie } from "../../types/MovieTypes";
+
+// Internal imports
 import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
-interface FilmCardProps {
-    movie: RawMovieData;
+// CSS imports
+import "./MovieCard.css";
+
+interface MovieCardProps {
+    movie: Movie;
 }
 
 /**
- * FilmCard displays a clickable movie poster and title.
- *
+ * MovieCard displays a clickable movie poster and title.
  **/
-const FilmCard = ({ movie }: FilmCardProps) => {
+const MovieCard = ({ movie }: MovieCardProps) => {
     // Path for navigation to the movie’s detail page.
     const to = {
         pathname: `/movies/${movie._id}`,
     };
 
     return (
-        <section className="film-card-wrapper" data-test="movie-card">
-            <section className="film-card">
+        <section
+            className="movie-card-wrapper"
+            data-test="movie-card"
+            data-toggle="tooltip"
+            data-placement="top"
+            title={movie.Series_Title}
+        >
+            <section className="movie-card">
                 <figure className="fav-button">
                     <FavoriteButton movieId={movie._id}></FavoriteButton>
                 </figure>
@@ -38,4 +48,4 @@ const FilmCard = ({ movie }: FilmCardProps) => {
     );
 };
 
-export default FilmCard;
+export default MovieCard;

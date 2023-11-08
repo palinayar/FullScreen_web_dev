@@ -1,5 +1,8 @@
+// External imports
 import mongoose from "mongoose";
 import { Schema, Model } from "mongoose";
+
+// Internal imports
 import { FavoriteListModel } from "./favorites";
 
 interface IUser {

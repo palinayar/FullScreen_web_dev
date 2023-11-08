@@ -4,25 +4,25 @@ import { useEffect } from "react";
 import { useSetRecoilState } from "recoil";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
+import { useQuery } from "@apollo/client";
 
 // Internal Imports
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
-import ControlledCarousel from "../../components/FilmCardCarousel/FilmCardCarousel";
+import ControlledCarousel from "../../components/MovieCardCarousel/MovieCardCarousel";
 import { errorState } from "../../recoil/atoms/errorState";
 import {
     mapSortOptionToSortArray,
     staffMovieRecs,
 } from "../../utilities/staticCode";
 import VideoCarousel from "../../components/VideoCarousel/VideoCarousel";
-
-// CSS/Style Imports
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./HomePage.css";
-import { useQuery } from "@apollo/client";
 import {
     GET_MOVIES_MATCHING_TITLES,
     GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
 } from "../../graphql/movies/movieQueries";
+
+// CSS/Style Imports
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./HomePage.css";
 
 /**
  * HomePage component that displays different sections of movies:
@@ -78,7 +78,7 @@ const HomePage = () => {
     useEffect(() => {
         if (error) {
             console.log("An error occurred:", error);
-            setError("Home page movies could not load.");
+            setError("Home page could not load.");
             navigate("/error");
         }
     }, [error, setError, navigate]);

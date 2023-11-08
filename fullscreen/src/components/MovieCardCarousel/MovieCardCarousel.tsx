@@ -1,12 +1,17 @@
+// External imports
 import { useState, useEffect } from "react";
+
+// Internal imports
 import Carousel from "react-bootstrap/Carousel";
-import FilmList from "../FilmList/FilmList";
-import { RawMovieData } from "../../types/MovieTypes";
+import MovieList from "../MovieList/MovieList";
+import { Movie } from "../../types/MovieTypes";
+
+// CSS imports
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./FilmCardCarousel.css";
+import "./MovieCardCarousel.css";
 
 interface CarouselProps {
-    movies: RawMovieData[];
+    movies: Movie[];
 }
 
 /**
@@ -14,7 +19,7 @@ interface CarouselProps {
  * The number of movie cards displayed adapts to the screen width, providing an optimized
  * viewing experience across various device sizes.
  *
- * @param {RawMovieData[]} movies - Array of movie objects to be displayed in the carousel.
+ * @param {Movie[]} movies - Array of movie objects to be displayed in the carousel.
  */
 const ControlledCarousel = ({ movies }: CarouselProps) => {
     const [index, setIndex] = useState(0);
@@ -56,8 +61,8 @@ const ControlledCarousel = ({ movies }: CarouselProps) => {
     const items = [];
     for (let i = 0; i < movies.length; i += cardsPerView) {
         items.push(
-            <Carousel.Item key={i} className="film-carousel-item">
-                <FilmList movies={movies.slice(i, i + cardsPerView)} />
+            <Carousel.Item key={i}>
+                <MovieList movies={movies.slice(i, i + cardsPerView)} />
             </Carousel.Item>
         );
     }

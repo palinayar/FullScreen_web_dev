@@ -17,12 +17,4 @@ describe("Movie", () => {
     it("should display information in table", () => {
         cy.get("[data-test='content-info']").should("exist");
     });
-
-    //little hard to find the fav-button
-    /*   it("favorite button should be clickable", () => {
-        cy.get(".heart-button not-favorite").should("exist");
-        cy.get("[data-test='favorite-button']").click();
-        cy.get(".heart-button favorite").should("not.exist");
-        cy.get(".heart-button not-favorite").should("exist");
-    }); */
 });

@@ -1,3 +1,10 @@
+/**
+ * Footer component representing the bottom section of the webpage.
+ * Displays copyright information and site branding.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered Footer component.
+ */
 const Footer = () => {
     return (
         <>

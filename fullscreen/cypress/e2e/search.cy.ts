@@ -15,7 +15,7 @@ describe("Search", () => {
         cy.get("[data-test='search-button'").click();
         cy.get("[data-test='no-results'").should(
             "contain",
-            `There are no movies matching your search "qwerty". The available search-fields are title, release year, director and actors.`
+            `There are no movies matching your search "qwerty". The available search-fields are title, release year, director and actors. You can also try to change the filter, which is currently set to "None".`
         );
     });
 
@@ -33,6 +33,4 @@ describe("Search", () => {
         cy.get("[data-test='load-more-button'").click();
         cy.get("[data-test='movie-card'").should("have.length", 24);
     });
-
-    //filter and sort...
 });

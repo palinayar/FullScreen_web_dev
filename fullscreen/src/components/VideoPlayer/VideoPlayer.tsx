@@ -1,8 +1,11 @@
+// External imports
 import React, { useRef, useState } from "react";
-import "./VideoPlayer.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVolumeXmark } from "@fortawesome/free-solid-svg-icons/faVolumeXmark";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons/faVolumeHigh";
+
+// CSS imports
+import "./VideoPlayer.css";
 
 /**
  * Component for displaying a video player with play/pause and mute/unmute functionality.
@@ -48,8 +51,8 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
     }
 
     return (
-        <div className="video-container">
-            <div className="video-player">
+        <section className="video-container">
+            <section className="video-player">
                 <video
                     onClick={handlePlayPause}
                     ref={videoRef}
@@ -72,8 +75,8 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
                     />
                 </button>
                 <p className="video-title">Staff picks: {getTitle(src)}</p>
-            </div>
-        </div>
+            </section>
+        </section>
     );
 };
 

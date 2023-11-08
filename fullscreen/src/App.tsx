@@ -11,7 +11,7 @@ import { useEffect } from "react";
 // Component imports
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import FavoritesPage from "./pages/FavoritesPage/FavoritesPage";
-import FilmPage from "./pages/FilmPage/FilmPage";
+import MoviePage from "./pages/MoviePage/MoviePage";
 import HomePage from "./pages/HomePage/HomePage";
 import NavbarSearch from "./components/Navbar/NavbarSearch";
 import SearchPage from "./pages/SearchPage/SearchPage";
@@ -21,7 +21,7 @@ import { testUser } from "./utilities/staticCode";
 // CSS imports
 import "./App.css";
 import Footer from "./components/Footer/footer";
-import { RawMovieData } from "./types/MovieTypes";
+import { Movie } from "./types/MovieTypes";
 
 function App() {
     let userId = null;
@@ -69,7 +69,7 @@ function App() {
     useEffect(() => {
         if (!loading && !userLoading && !userError && !error && data) {
             if (data.user.favoriteList) {
-                const movies: RawMovieData[] = data.user.favoriteList.movies;
+                const movies: Movie[] = data.user.favoriteList.movies;
                 const movieIds = movies.map((movie: { _id: any }) => movie._id);
                 setFavoriteMovieIds(movieIds);
             }
@@ -88,7 +88,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/search" element={<SearchPage />} />
-                    <Route path="/movies/:id" element={<FilmPage />} />
+                    <Route path="/movies/:id" element={<MoviePage />} />
                     <Route path="/favorites" element={<FavoritesPage />} />
                     <Route path="/error" element={<ErrorPage />} />
                     <Route path="*" element={<HomePage />} />

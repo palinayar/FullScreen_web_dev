@@ -2,9 +2,11 @@
 import React, { MouseEvent, useEffect, useState } from "react";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import { useNavigate } from "react-router-dom";
+import { useQuery } from "@apollo/client";
 
 // Internal Imports
-import FilmList from "../../components/FilmList/FilmList";
+import MovieList from "../../components/MovieList/MovieList";
 import {
     sortOptions,
     genres,
@@ -16,14 +18,22 @@ import {
     searchQueryAtom,
 } from "../../recoil/atoms/searchState";
 import { errorState } from "../../recoil/atoms/errorState";
-
-// CSS/Style Imports
-import "./SearchPage.css";
-import { useQuery } from "@apollo/client";
 import { GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING } from "../../graphql/movies/movieQueries";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
-import { useNavigate } from "react-router-dom";
 
+// CSS Imports
+import "./SearchPage.css";
+
+/**
+ * SearchPage Component
+ *
+ * A page component that displays search results based on user input and allows
+ * filtering and sorting options. It utilizes Recoil for managing global state
+ * related to search, genre filtering, and sorting preferences.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered SearchPage component.
+ */
 const SearchPage = () => {
     // Use Recoil to manage global state for search and filter/sort options.
     const searchString = useRecoilValue(searchQueryAtom);
@@ -55,7 +65,7 @@ const SearchPage = () => {
             genre: movieGenreFilter,
             displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
         });
-    }, [searchString, displayCount, movieGenreFilter, movieSort]);
+    }, [searchString, displayCount, movieGenreFilter, movieSort, refetch]);
 
     useEffect(() => {
         if (data) {
@@ -66,9 +76,8 @@ const SearchPage = () => {
             if (dataLen < displayCount + 1) {
                 setMoreMovies(false);
             }
-            console.log(data);
         }
-    }, [data]);
+    }, [data, displayCount]);
 
     // Reset displayCount and if there are more movies when a new search is made
     useEffect(() => {
@@ -78,7 +87,7 @@ const SearchPage = () => {
 
     if (error) {
         console.log(error);
-        setError("Search page movies could not load.");
+        setError("Search page could not load.");
         navigate("/error");
     }
 
@@ -116,12 +125,53 @@ const SearchPage = () => {
                         <h1 className="search-h1">Search Results</h1>
                     </header>
                     <main>
+                        <section className="dropdown-wrapper center-responsive">
+                            <section
+                                aria-label="Filter"
+                                className="dropdown"
+                                data-bs-theme="dark"
+                            >
+                                <button
+                                    className="btn btn-secondary dropdown-toggle"
+                                    type="button"
+                                    id="dropdownMenuButton"
+                                    data-bs-toggle="dropdown"
+                                    aria-haspopup="true"
+                                    aria-expanded="false"
+                                >
+                                    Filter
+                                </button>
+                                <section
+                                    className="dropdown-menu"
+                                    aria-labelledby="dropdownMenuButton"
+                                >
+                                    <h6 className="dropdown-header">Genre</h6>
+                                    {genres.map((genre) => (
+                                        <button
+                                            key={genre}
+                                            className="dropdown-item"
+                                            id={genre}
+                                            onClick={handleFilterClick}
+                                        >
+                                            {genre}
+                                        </button>
+                                    ))}
+                                </section>
+                            </section>
+                        </section>
+                        <section className="filter-sort-wrap center-responsive">
+                            <section className="filterSortText">
+                                Filter: {movieGenreFilter}
+                            </section>
+                        </section>
                         <section className="movies-result">
                             <p data-test="no-results">
                                 There are no movies matching your search "
                                 {searchString}".<br></br> The available
                                 search-fields are title, release year, director
-                                and actors.
+                                and actors.<br></br> You can also try to change
+                                the filter, which is currently set to "
+                                {movieGenreFilter}".
                             </p>
                         </section>
                     </main>
@@ -132,11 +182,11 @@ const SearchPage = () => {
             <>
                 <style type="text/css">
                     {`
-                        .film-card-wrapper {
+                        .movie-card-wrapper {
                             margin-bottom: 15px;
                             
                         }
-                        .film-card-container{
+                        .movie-card-container{
                             gap: 15px; 
                         } 
                     `}
@@ -232,12 +282,13 @@ const SearchPage = () => {
                             Sort by: {movieSort}
                         </section>
                     </section>
-                    <FilmList movies={movieData} />
+
+                    <MovieList movies={movieData.slice(0, displayCount)} />
                     {moreMovies && (
                         <button
                             data-test="load-more-button"
                             type="button"
-                            className="gradiantBtn"
+                            className="gradiant-btn"
                             onClick={loadMoreMovies}
                         >
                             Load more movies

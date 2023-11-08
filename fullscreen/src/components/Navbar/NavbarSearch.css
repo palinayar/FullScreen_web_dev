@@ -7,10 +7,10 @@
     border-color: #cb4ada;
 }
 
-.alignSearch {
+.align-search {
     margin: auto;
     width: 80%;
-    @media (max-width: 768px) {
+    @media (max-width: 48rem) {
         margin-top: 0.5rem;
         padding-right: 0.5rem;
         width: 100%;
@@ -18,7 +18,7 @@
 }
 
 .navbar-toggler {
-    @media (max-width: 768px) {
+    @media (max-width: 48rem) {
         margin-right: 0.5rem;
     }
 }

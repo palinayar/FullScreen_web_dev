@@ -23,10 +23,7 @@ import { useQuery } from "@apollo/client";
  */
 
 const FavoritePage = () => {
-    // Using Recoil to retrieve the user's ID from global state
-    const userIdString = useRecoilValue(userState);
-
-    const userId = userIdString ? JSON.parse(userIdString) : null;
+    const userId = useRecoilValue(userState);
 
     // Apollo Client's useQuery hook to fetch favorite movies
     const { data, loading, error } = useQuery(GET_FAVORITE_MOVIES, {

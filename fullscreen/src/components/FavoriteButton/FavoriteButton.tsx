@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart as solidHeart } from "@fortawesome/free-solid-svg-icons";
@@ -9,7 +9,6 @@ import {
     REMOVE_MOVIE_FROM_FAVORITE_LIST,
 } from "../../graphql/favorites/favoritesQueries";
 import { RawMovieData } from "../../types/MovieTypes";
-
 import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
 import { userState } from "../../recoil/atoms/userState";
 import "./FavoriteButton.css";
@@ -18,33 +17,34 @@ interface FavoriteButtonProps {
     movieId: string;
 }
 
-/**
- * FavoriteButton Component
- *
- * A button that allows users to mark a movie as favorite.
- */
 const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
-    const userIdString = useRecoilValue(userState);
-
-    console.log("userIdString", userIdString);
-    const userId = userIdString ? JSON.parse(userIdString) : null;
-
+    const userId = useRecoilValue(userState);
     const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
         favoriteMovieIdsState
     );
+    // Local state to track if the movie is a favorite
+    const [isFavorite, setIsFavorite] = useState(
+        favoriteMovieIds.includes(movieId)
+    );
 
+    // Update isFavorite whenever favoriteMovieIds changes
+    useEffect(() => {
+        setIsFavorite(favoriteMovieIds.includes(movieId));
+    }, [favoriteMovieIds, movieId]);
+
+    // Mutation to add movie to favorites
     const [addMovieToFavorites] = useMutation(ADD_MOVIE_TO_FAVORITE_LIST, {
         variables: { movieId, userId },
         onError: (error) => {
             console.log("Error on add mutation", error);
         },
         onCompleted: (data) => {
-            // Update Recoil state with the new list of favorite movies
             const movies: RawMovieData[] = data.addMovieToFavoriteList.movies;
             setFavoriteMovieIds(movies.map((movie) => movie._id));
         },
     });
 
+    // Mutation to remove movie from favorites
     const [removeMovieFromFavorites] = useMutation(
         REMOVE_MOVIE_FROM_FAVORITE_LIST,
         {
@@ -53,21 +53,12 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
                 console.log("Error on remove mutation", error);
             },
             onCompleted: (data) => {
-                // Update Recoil state with the new list of favorite movies
                 const movies: RawMovieData[] =
                     data.removeMovieFromFavoriteList.movies;
                 setFavoriteMovieIds(movies.map((movie) => movie._id));
             },
         }
     );
-
-    const [isFavorite, setIsFavorite] = useState(
-        favoriteMovieIds.includes(movieId)
-    );
-
-    useEffect(() => {
-        setIsFavorite(favoriteMovieIds.includes(movieId));
-    }, [favoriteMovieIds, movieId]);
 
     const toggleFavorite = () => {
         if (isFavorite) {

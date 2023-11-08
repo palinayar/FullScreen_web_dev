@@ -34,10 +34,6 @@ const NavbarSearch = () => {
 
     // Used to change the URL, so that React Router knows what page to render
     const navigate = useNavigate();
-
-    /* const isSignedInValue = localStorage.getItem("isSignedIn");
-    const isSignedIn = isSignedInValue ? JSON.parse(isSignedInValue) : false; */
-
     /*
      * When the users hits enter, it will navigate to the search page.
      */

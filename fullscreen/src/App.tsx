@@ -24,60 +24,57 @@ import Footer from "./components/Footer/footer";
 import { RawMovieData } from "./types/MovieTypes";
 
 function App() {
-    const [userId, setUser] = useRecoilState(userState);
-    const parsedUserId = userId ? JSON.parse(userId) : null;
+    let userId = null;
+    const [user, setUser] = useRecoilState(userState);
+    const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
+        favoriteMovieIdsState
+    );
+
+    if (!user) {
+        const userInStorage = localStorage.getItem("userId");
+        userId = userInStorage ? JSON.parse(userInStorage) : null;
+        setUser(userId);
+    } else {
+        userId = user;
+    }
 
     const [createUser, { loading: userLoading, error: userError }] =
         useMutation(CREATE_USER);
 
-    const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
-        favoriteMovieIdsState
-    );
-    const doQuery = favoriteMovieIds.length > 0;
+    if (!userId && !userLoading && !userError) {
+        createUser({ variables: { input: testUser } })
+            .then((response) => {
+                if (response.data && response.data.createUser) {
+                    console.log("Created new user:", response.data.createUser);
+                    const newUserId = response.data.createUser._id;
+                    setUser(newUserId);
+                    localStorage.setItem("userId", JSON.stringify(newUserId));
+                } else {
+                    console.log("No data returned from createUser mutation");
+                }
+            })
+            .catch((mutationError) => {
+                console.error(
+                    "Cannot create user due to error:",
+                    mutationError
+                );
+            });
+    }
 
-    useEffect(() => {
-        if (!userId && !userLoading && !userError) {
-            createUser({ variables: { input: testUser } })
-                .then((response) => {
-                    if (response.data && response.data.createUser) {
-                        console.log(
-                            "Created new user:",
-                            response.data.createUser
-                        );
-                        const newUserId = response.data.createUser._id;
-                        setUser(newUserId);
-                    } else {
-                        console.log(
-                            "No data returned from createUser mutation"
-                        );
-                    }
-                })
-                .catch((mutationError) => {
-                    console.error(
-                        "Cannot create user due to error:",
-                        mutationError
-                    );
-                });
-        }
-    }, [createUser, setUser, userId, userLoading, userError]);
-
-    const {
-        data,
-        loading: favLoading,
-        error: favError,
-    } = useQuery(GET_FAVORITE_MOVIES, {
-        skip: !doQuery && parsedUserId === null,
-        variables: { userId: parsedUserId },
+    const { data, loading, error } = useQuery(GET_FAVORITE_MOVIES, {
+        variables: { userId },
+        skip: userId === "",
     });
 
     useEffect(() => {
-        if (data && !favLoading && !favError) {
-            const favoriteMovies: RawMovieData[] =
-                data.user.favoriteList.movies;
-            const favoriteMovieIds = favoriteMovies.map((movie) => movie._id);
-            setFavoriteMovieIds(favoriteMovieIds);
+        if (!loading && !userLoading && !userError && !error && data) {
+            if (data.user.favoriteList) {
+                const movies: RawMovieData[] = data.user.favoriteList.movies;
+                const movieIds = movies.map((movie: { _id: any }) => movie._id);
+                setFavoriteMovieIds(movieIds);
+            }
         }
-    }, [favLoading, favError, data, setFavoriteMovieIds]);
+    }, [userId, data, loading, error]);
 
     return (
         <>

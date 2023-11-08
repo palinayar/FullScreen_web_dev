@@ -41,7 +41,7 @@ const FavoritePage = () => {
     }
 
     // If data is loaded, extract the favorite movies
-    const favoriteMovies: RawMovieData[] = data.user.favoriteList.movies;
+    const favoriteMovies: Movie[] = data.user.favoriteList.movies;
     console.log("Favorite movies", favoriteMovies);
 
     return (

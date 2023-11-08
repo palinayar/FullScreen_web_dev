@@ -1,5 +1,8 @@
+// External imports
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
+
+// Internal imports
 import { typeDefs, resolvers } from "./schema";
 import db from "./db/conn";
 

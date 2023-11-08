@@ -1,21 +1,4 @@
 export type Movie = {
-    posterLink: string;
-    title: string;
-    releaseYear: number;
-    certificate: string;
-    runtime: string;
-    genre: string;
-    rating: number;
-    summary: string;
-    director: string;
-    star1: string;
-    star2: string;
-    star3: string;
-    star4: string;
-    numOfVotes: number;
-};
-
-export type RawMovieData = {
     _id: string;
     Poster_Link: string;
     Series_Title: string;

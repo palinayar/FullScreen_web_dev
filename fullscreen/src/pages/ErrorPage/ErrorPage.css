@@ -1,11 +1,13 @@
 .error-page {
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     color: #efe1e3;
-    padding: 20px;
+}
+
+.header {
+    margin-top: 7rem;
 }
 
 .error-page h1 {
@@ -14,21 +16,21 @@
 
 .error-page h2 {
     font-size: 2rem;
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
 }
 
 .error-page p {
     font-size: 1.25rem;
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
 }
 
 .error-button {
     font-size: 1rem;
     color: #7e337b;
     background-color: #f8d7da;
-    padding: 10px 20px;
-    border: 1px solid #f5c6cb;
-    border-radius: 5px;
+    padding: 0.625rem 1.25rem;
+    border: 0.063rem solid #f5c6cb;
+    border-radius: 0.3rem;
     text-decoration: none;
     transition: background-color 0.3s, color 0.3s;
 }

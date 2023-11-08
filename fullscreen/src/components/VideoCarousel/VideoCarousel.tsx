@@ -1,4 +1,7 @@
+// External imports
 import { Carousel } from "react-bootstrap";
+
+// Internal imports
 import videoFile1 from "../../assets/videos/LegoBatman.mp4";
 import videoFile2 from "../../assets/videos/ForrestGump.mp4";
 import videoFile3 from "../../assets/videos/AvengersInfinityWar.mp4";
@@ -7,8 +10,18 @@ import videoFile5 from "../../assets/videos/AboutTime.mp4";
 import videoFile6 from "../../assets/videos/RainMan.mp4";
 import videoFile7 from "../../assets/videos/LittleMissSunshine.mp4";
 import VideoPlayer from "../VideoPlayer/VideoPlayer";
+
+// CSS imports
 import "./VideoCarousel.css";
 
+/**
+ * VideoCarousel Component
+ *
+ * A carousel component that displays movie trailers using a VideoPlayer.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered VideoCarousel component.
+ */
 const VideoCarousel = () => {
     const movieTrailers = [
         videoFile1,

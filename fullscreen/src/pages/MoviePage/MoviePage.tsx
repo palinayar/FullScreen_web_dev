@@ -9,22 +9,22 @@ import { useQuery } from "@apollo/client";
 
 // Internal imports
 import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
-import { RawMovieData } from "../../types/MovieTypes";
+import { Movie } from "../../types/MovieTypes";
 import { GET_MOVIE_BY_ID } from "../../graphql/movies/movieQueries";
+import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 
 // CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./FilmPage.css";
-import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
+import "./MoviePage.css";
 
 /**
- * FilmPage component which displays detailed information about a specific movie.
+ * MoviePage which displays detailed information about a specific movie.
  *
  * The movie is identified based on the title and release year extracted from the URL pathname.
  *
- * @returns JSX.Element - Rendered component with movie details or a not found message.
+ * @returns JSX.Element - Rendered page with movie details or a not found message.
  */
-const FilmPage: React.FC = () => {
+const MoviePage: React.FC = () => {
     //Extract movie id from the URL pathname.
     const pathnameParts = window.location.pathname.split("/");
     const idIndex = pathnameParts.indexOf("movies");
@@ -47,7 +47,7 @@ const FilmPage: React.FC = () => {
     }
 
     if (data) {
-        const movie: RawMovieData = data.getMovie;
+        const movie: Movie = data.getMovie;
 
         return (
             <main id="main" className="without-app-style">
@@ -117,4 +117,4 @@ const FilmPage: React.FC = () => {
     }
 };
 
-export default FilmPage;
+export default MoviePage;

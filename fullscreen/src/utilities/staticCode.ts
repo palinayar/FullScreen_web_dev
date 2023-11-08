@@ -40,6 +40,12 @@ export const sortOptions = {
     ],
 };
 
+/**
+ * Finds the corresponding string from sortArr to be used in Mongoose queries
+ *
+ * @param sortOptionId option ID string from sortOptions const above
+ * @returns corresponding string from sortArray
+ */
 export const mapSortOptionToSortArray = (sortOptionId: string) => {
     switch (sortOptionId) {
         case "Ranking High-Low":

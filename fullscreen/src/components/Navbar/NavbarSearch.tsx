@@ -1,4 +1,6 @@
-import "./NavbarSearch.css";
+// External imports
+import { NavLink, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
 import Form from "react-bootstrap/Form";
@@ -6,14 +8,25 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { GiFilmProjector } from "react-icons/gi";
 import { useRecoilState, useRecoilValue } from "recoil";
+
+// Internal imports
 import {
     genreFilterAtom,
     movieSortAtom,
     searchQueryAtom,
 } from "../../recoil/atoms/searchState";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
 
+// CSS imports
+import "./NavbarSearch.css";
+
+/**
+ * NavbarSearch Component
+ *
+ * A navigation bar with search functionality for the application.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered NavbarSearch component.
+ */
 const NavbarSearch = () => {
     // Uses Recoil to store the search query, so that the value can be used by other components
     const [searchString, setSearch] = useRecoilState(searchQueryAtom);
@@ -34,7 +47,8 @@ const NavbarSearch = () => {
 
     // Used to change the URL, so that React Router knows what page to render
     const navigate = useNavigate();
-    /*
+
+    /**
      * When the users hits enter, it will navigate to the search page.
      */
     const handleSearch = (e: React.FormEvent) => {
@@ -77,7 +91,7 @@ const NavbarSearch = () => {
                 <Navbar.Toggle aria-controls="navbarScroll" />
                 <Navbar.Collapse id="navbarScroll">
                     <Form
-                        className="d-flex alignSearch"
+                        className="d-flex align-search"
                         onSubmit={handleSearch}
                     >
                         <Form.Control

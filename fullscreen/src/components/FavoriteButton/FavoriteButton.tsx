@@ -1,22 +1,37 @@
-import React, { useState, useEffect } from "react";
+// External imports
+import { useState, useEffect } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
+import { useMutation } from "@apollo/client";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart as solidHeart } from "@fortawesome/free-solid-svg-icons";
 import Button from "react-bootstrap/Button";
-import { useMutation } from "@apollo/client";
+
+// Internal imports
+import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
+import { userState } from "../../recoil/atoms/userState";
 import {
     ADD_MOVIE_TO_FAVORITE_LIST,
     REMOVE_MOVIE_FROM_FAVORITE_LIST,
 } from "../../graphql/favorites/favoritesQueries";
-import { RawMovieData } from "../../types/MovieTypes";
-import { favoriteMovieIdsState } from "../../recoil/atoms/favoriteState";
-import { userState } from "../../recoil/atoms/userState";
+import { Movie } from "../../types/MovieTypes";
+
+// CSS/Style Imports
 import "./FavoriteButton.css";
 
 interface FavoriteButtonProps {
     movieId: string;
 }
 
+/**
+ * FavoriteButton Component
+ *
+ * A button that allows users to mark a movie as favorite.
+ *
+ * @component
+ * @param {Object} props - The props for the component.
+ * @param {string} props.movieId - The unique identifier of the movie associated with the button.
+ * @returns {JSX.Element} The rendered FavoriteButton component.
+ */
 const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
     const userId = useRecoilValue(userState);
     const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
@@ -39,7 +54,8 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
             console.log("Error on add mutation", error);
         },
         onCompleted: (data) => {
-            const movies: RawMovieData[] = data.addMovieToFavoriteList.movies;
+            // Update Recoil state with the new list of favorite movies
+            const movies: Movie[] = data.addMovieToFavoriteList.movies;
             setFavoriteMovieIds(movies.map((movie) => movie._id));
         },
     });
@@ -53,8 +69,7 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
                 console.log("Error on remove mutation", error);
             },
             onCompleted: (data) => {
-                const movies: RawMovieData[] =
-                    data.removeMovieFromFavoriteList.movies;
+                const movies: Movie[] = data.removeMovieFromFavoriteList.movies;
                 setFavoriteMovieIds(movies.map((movie) => movie._id));
             },
         }

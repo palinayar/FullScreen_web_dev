@@ -1,22 +1,37 @@
+// External Imports
 import { useRecoilValue } from "recoil";
 
-import "./ErrorPage.css";
+// Internal Imports
 import { errorState } from "../../recoil/atoms/errorState";
 
+// CSS Imports
+import "./ErrorPage.css";
+
+/**
+ * ErrorPage Component
+ *
+ * A page component that is displayed when an error occurs in the application.
+ * Provides a user-friendly message indicating that something went wrong.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered ErrorPage component.
+ */
 const ErrorPage = () => {
     const errorMessage = useRecoilValue(errorState);
 
     return (
-        <article className="error-page">
-            <h1>Oops!</h1>
-            <h2>Something went wrong.</h2>
-            <p>
-                {errorMessage || "We can't find the page you're looking for."}
-            </p>
-            <a href="/" className="error-button">
-                Go Home
-            </a>
-        </article>
+        <>
+            <header role="banner" className="error-page header">
+                <h1>Oops!</h1>
+            </header>
+            <main className="error-page">
+                <h2>Something went wrong.</h2>
+                <p>
+                    {errorMessage ||
+                        "We can't find the page you're looking for."}
+                </p>
+            </main>
+        </>
     );
 };
 

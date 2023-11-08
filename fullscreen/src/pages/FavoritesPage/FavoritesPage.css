@@ -1,26 +1,26 @@
 .fav-h1 {
     color: #b3aeae;
-    margin-left: 100px;
-    margin-top: 20px;
+    margin-left: 6.25rem;
+    margin-top: 1.25rem;
     text-align: left;
-    padding-top: 20px;
+    padding-top: 1.25rem;
 }
 
 .favorite-num-movies {
     color: #b3aeae;
-    margin-left: 100px;
-    margin-top: 3px;
+    margin-left: 6.25rem;
+    margin-top: 0.188rem;
     text-align: left;
 }
 
 /* Mobile screen */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 48rem) {
     .fav-h1 {
-        margin-left: 5px;
+        margin-left: 0.3rem;
         text-align: center;
     }
     .favorite-num-movies {
-        margin-left: 5px;
+        margin-left: 0.3rem;
         text-align: center;
     }
 }

@@ -6,14 +6,14 @@
 
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     color: white;
 }
 
 .carousel-control-prev {
     left: 1rem;
-    @media (max-width: 700px) {
+    @media (max-width: 43.75rem) {
         left: 0.7rem;
         width: 1.5rem;
         height: 1.5rem;
@@ -22,7 +22,7 @@
 
 .carousel-control-next {
     right: 1rem;
-    @media (max-width: 700px) {
+    @media (max-width: 43.75rem) {
         right: 0.7rem;
         width: 1.5rem;
         height: 1.5rem;
@@ -30,7 +30,7 @@
 }
 
 .carousel-indicators {
-    @media (max-width: 700px) {
+    @media (max-width: 43.75rem) {
         margin-bottom: 0;
     }
 }

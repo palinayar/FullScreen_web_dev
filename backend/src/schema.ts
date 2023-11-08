@@ -1,7 +1,10 @@
+// External imports
+import { gql } from "graphql-tag";
+
+// Internal imports
 import { MovieModel, IMovie } from "./models/movie";
 import { UserModel } from "./models/user";
 import { FavoriteListModel } from "./models/favorites";
-import { gql } from "graphql-tag";
 
 export const typeDefs = gql`
     type Movie {
@@ -99,18 +102,47 @@ export const typeDefs = gql`
 
 export const resolvers = {
     Query: {
+        /**
+         * Finds and returns all movies in the database
+         *
+         * @returns JavaScipt object containing a list of Movie objects
+         */
         getMovies: async (): Promise<Array<IMovie>> => {
             return await MovieModel.find({}).lean();
         },
-        getMovie: async (_, { id }): Promise<IMovie | null> => {
+
+        /**
+         * Find and return movie with given ID
+         *
+         * @param id database ID of a movie
+         * @returns JavaScipt object containing a Movie object with id matching id parameter
+         */
+        getMovie: async (_: any, { id }: any): Promise<IMovie | null> => {
             return await MovieModel.findById(id).lean();
         },
+
+        /**
+         * Finds and returns a movie with a given title
+         *
+         * @param title title of movie to find
+         * @returns JavaScipt object containing a Movie object with title matching the title parameter
+         */
         searchMovieByTitle: async (_, { title }): Promise<IMovie | null> => {
             return await MovieModel.findOne({
                 Series_Title: { $regex: title, $options: "i" },
             }).lean();
         },
 
+        /**
+         * Find and return all movies with director, actor, release year, or title containing
+         * substring, and containing genre, sorted
+         *
+         * @param substring string to search matches for
+         * @param sortParam type of sort for matches
+         * @param genre genre to filter matches by
+         * @param displayCount number of movies to be retreived
+         * @returns JavaScipt object containing a list of Movie objects matching the given parameters
+         */
         searchMoviesBySubstring: async (
             _,
             { substring, sortParam, genre, displayCount }
@@ -149,13 +181,19 @@ export const resolvers = {
             return result;
         },
 
+        /**
+         * Finds and returns movies in the database with titles requested
+         *
+         * @param titles List of strings (case insensitively) matching movies in the database
+         * @returns JavaScipt object containing a list of Movie objects corresponding to the titles
+         */
         searchMoviesByTitles: async (
             _,
             { titles }
         ): Promise<Array<IMovie> | null> => {
             const query = {
                 Series_Title: {
-                    $in: titles.map((title) => new RegExp(title, "i")),
+                    $in: titles.map((title: string) => new RegExp(title, "i")),
                 },
             };
             return await MovieModel.find(query).lean();

@@ -294,7 +294,6 @@ export const resolvers = {
             try {
                 const user = await UserModel.findById(userId);
                 const favoriteListId = user.favoriteListId;
-                console.log(favoriteListId);
                 const favoriteList = await FavoriteListModel.findById(
                     favoriteListId
                 );
@@ -320,7 +319,6 @@ export const resolvers = {
                 if (favoriteList && favoriteList.movies.includes(movieId)) {
                     const index = favoriteList.movies.indexOf(movieId);
                     const removedMovie = favoriteList.movies.splice(index, 1);
-                    console.log(removedMovie);
                     await favoriteList.save();
                 }
                 return favoriteList;

@@ -45,7 +45,6 @@ function App() {
         createUser({ variables: { input: testUser } })
             .then((response) => {
                 if (response.data && response.data.createUser) {
-                    console.log("Created new user:", response.data.createUser);
                     const newUserId = response.data.createUser._id;
                     setUser(newUserId);
                     localStorage.setItem("userId", JSON.stringify(newUserId));
@@ -70,7 +69,9 @@ function App() {
         if (!loading && !userLoading && !userError && !error && data) {
             if (data.user.favoriteList) {
                 const movies: Movie[] = data.user.favoriteList.movies;
-                const movieIds = movies.map((movie: { _id: any }) => movie._id);
+                const movieIds = movies.map(
+                    (movie: { _id: string }) => movie._id
+                );
                 setFavoriteMovieIds(movieIds);
             }
         }

@@ -30,8 +30,6 @@ const FavoritePage = () => {
         variables: { userId: userId },
     });
 
-    console.log("Favorite movies data", data);
-
     // If there's no data yet, return a loading state
     if (loading) return <p>Loading...</p>;
     // If there was an error fetching the data, return an error state
@@ -42,7 +40,6 @@ const FavoritePage = () => {
 
     // If data is loaded, extract the favorite movies
     const favoriteMovies: Movie[] = data.user.favoriteList.movies;
-    console.log("Favorite movies", favoriteMovies);
 
     return (
         <>

@@ -67,7 +67,7 @@ export const GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING = gql`
     query FindSubstringMovies(
         $substring: String!
         $sortParam: [String]!
-        $genre: String!
+        $genre: [String]!
         $displayCount: Int!
     ) {
         searchMoviesBySubstring(
@@ -91,6 +91,12 @@ export const GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING = gql`
             Star4
             No_of_Votes
         }
+    }
+`;
+
+export const GET_GENRES_BY_SEARCH_PARAMS = gql`
+    query GetMatchingGenres($substring: String!) {
+        getMatchingGenres(substring: $substring)
     }
 `;
 

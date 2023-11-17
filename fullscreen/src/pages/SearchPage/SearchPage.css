@@ -58,6 +58,11 @@ p {
     background-color: #5d5d5d;
 }
 
+.dropdown-item.selected {
+    color: #1c1a1a;
+    background-color: #ce63da;
+}
+
 .filter-sort-wrap {
     color: #bbbcbd;
     display: flex;

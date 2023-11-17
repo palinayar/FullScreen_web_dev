@@ -23,11 +23,52 @@ export const searchQueryAtom = atom({
  * @atom
  * @constant {object} genreFilterAtom
  * @property {string} key - The unique key identifying this atom in the Recoil state tree.
- * @property {string} default - The default value for the genre filter (retrieved from sessionStorage or set to "None" if not available).
+ * @property {array} default - The default value for the genre filter (retrieved from sessionStorage or set to an empty array if not available).
  */
 export const genreFilterAtom = atom({
     key: "movieGenreFilter",
-    default: sessionStorage.getItem("filter") || "None",
+    default: (() => {
+        const storedValue = sessionStorage.getItem("movieGenreFilter");
+        return storedValue ? JSON.parse(storedValue) : [];
+    })(),
+    effects_UNSTABLE: [
+        ({ onSet }) => {
+            onSet((newValue) => {
+                sessionStorage.setItem(
+                    "movieGenreFilter",
+                    JSON.stringify(newValue)
+                );
+            });
+        },
+    ],
+});
+
+/**
+ * selectableGenresAtom Atom
+ *
+ * A Recoil atom that manages the global state for the selectable movie genres in the application.
+ *
+ * @atom
+ * @constant {object} selectableGenresAtom
+ * @property {string} key - The unique key identifying this atom in the Recoil state tree.
+ * @property {array} default - The default value for the genre filter (retrieved from sessionStorage or set to an empty array if not available).
+ */
+export const selectableGenresAtom = atom({
+    key: "selectableMovieGenres",
+    default: (() => {
+        const storedValue = sessionStorage.getItem("selectableMovieGenres");
+        return storedValue ? JSON.parse(storedValue) : [];
+    })(),
+    effects_UNSTABLE: [
+        ({ onSet }) => {
+            onSet((newValue) => {
+                sessionStorage.setItem(
+                    "selectableMovieGenres",
+                    JSON.stringify(newValue)
+                );
+            });
+        },
+    ],
 });
 
 /**

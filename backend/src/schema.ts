@@ -45,9 +45,10 @@ export const typeDefs = gql`
         searchMoviesBySubstring(
             substring: String!
             sortParam: [String]!
-            genre: String!
+            genre: [String]!
             displayCount: Int!
         ): [Movie]
+        getMatchingGenres(substring: String!): [String]
         searchMoviesByTitles(titles: [String]!): [Movie]
         user(userId: ID!): User
         favoriteList(userId: ID!): FavoriteList
@@ -139,7 +140,7 @@ export const resolvers = {
          *
          * @param substring string to search matches for
          * @param sortParam type of sort for matches
-         * @param genre genre to filter matches by
+         * @param genre array of genres to filter matches by
          * @param displayCount number of movies to be retreived
          * @returns JavaScipt object containing a list of Movie objects matching the given parameters
          */
@@ -147,10 +148,6 @@ export const resolvers = {
             _,
             { substring, sortParam, genre, displayCount }
         ): Promise<Array<IMovie> | null> => {
-            if (genre == "None") {
-                genre = "";
-            }
-
             const regex = new RegExp(substring, "i");
             const orConditions = [
                 { Series_Title: { $regex: regex } },
@@ -168,17 +165,77 @@ export const resolvers = {
                 } as any);
             }
 
-            const result = await MovieModel.find({
-                $and: [
-                    { $or: orConditions },
-                    { Genre: { $regex: new RegExp(genre, "i") } },
-                ],
-            })
+            const queryConditions =
+                genre.length > 0
+                    ? {
+                          $and: [
+                              { $or: orConditions },
+                              {
+                                  Genre: {
+                                      $in: genre.map(
+                                          (genre: string) =>
+                                              new RegExp(genre, "i")
+                                      ),
+                                  },
+                              },
+                          ],
+                      }
+                    : { $or: orConditions }; // Skip genre filtering if genre is empty
+
+            const result = await MovieModel.find(queryConditions)
                 .sort([sortParam])
                 .limit(displayCount)
                 .lean();
 
             return result;
+        },
+
+        /**
+         * Find and return unique genres of movies with director, actor, release year, or title containing
+         * substring
+         *
+         * @param substring string to search matches for
+         * @returns Array of unique genres matching the given parameters
+         */
+        getMatchingGenres: async (_, { substring }): Promise<string[]> => {
+            const regex = new RegExp(substring, "i");
+            const orConditions = [
+                { Series_Title: { $regex: regex } },
+                { Star1: { $regex: regex } },
+                { Star2: { $regex: regex } },
+                { Star3: { $regex: regex } },
+                { Star4: { $regex: regex } },
+                { Director: { $regex: regex } },
+            ];
+
+            // Check if substring is not empty and is numeric
+            if (substring && !isNaN(substring)) {
+                orConditions.push({
+                    Released_Year: parseInt(substring, 10),
+                } as any);
+            }
+
+            const queryConditions = { $or: orConditions };
+
+            const result = await MovieModel.find(queryConditions).lean();
+
+            // Extract unique genres from the result
+            const genres = Array.from(
+                new Set(
+                    result.reduce((acc, movie) => {
+                        if (movie.Genre && movie.Genre.length > 0) {
+                            // Split each genre string into individual genres
+                            const individualGenres = movie.Genre.split(",").map(
+                                (genre) => genre.trim()
+                            );
+                            acc = acc.concat(individualGenres);
+                        }
+                        return acc;
+                    }, [])
+                )
+            );
+
+            return genres;
         },
 
         /**

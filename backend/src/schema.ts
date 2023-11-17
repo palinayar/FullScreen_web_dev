@@ -3,8 +3,8 @@ import { gql } from "graphql-tag";
 
 // Internal imports
 import { MovieModel, IMovie } from "./models/movie";
-import { UserModel } from "./models/user";
-import { FavoriteListModel } from "./models/favorites";
+import { IUser, UserModel } from "./models/user";
+import { FavoriteListModel, IFavoriteList } from "./models/favorites";
 
 export const typeDefs = gql`
     type Movie {
@@ -256,98 +256,172 @@ export const resolvers = {
             return await MovieModel.find(query).lean();
         },
 
-        user: async (_, { userId }) => {
+        /**
+         * Retrieves user information based on the provided user ID
+         *
+         * @param userId Unique identifier of the user
+         * @returns IUser object containing user information
+         */
+        user: async (_, { userId }): Promise<IUser | string> => {
             try {
-                if (!userId) {
-                    console.log("No user ID provided");
-                    throw new Error("No user ID provided");
-                }
+                if (!userId) throw new Error("No user ID provided");
 
                 const user = await UserModel.findById(userId).lean();
-
+                if (!user) throw new Error(`User not found with ID: ${userId}`);
                 return user;
             } catch (error) {
-                console.error(
-                    `Error fetching user with ID: ${userId}; Error:`,
-                    error
-                );
+                console.error("Error fetching user:", error);
+                return error.message;
             }
         },
     },
 
     User: {
-        favoriteList: async (parent) => {
-            if (!parent.favoriteListId) {
-                console.log(
-                    `Favorite list ID not found for user... ID: ${parent.favoriteListId}`
-                );
-            }
+        /**
+         * Retrieves the favorite movie list of a user
+         *
+         * @param parent Object containing the favoriteListId of the user
+         * @returns IFavoriteList object containing the favorite list of the user
+         */
+        favoriteList: async (parent): Promise<IFavoriteList | string> => {
             try {
+                if (!parent.favoriteListId) {
+                    throw new Error(
+                        `Favorite list ID not found for user with ID: ${parent._id}`
+                    );
+                }
                 const favoriteList = await FavoriteListModel.findById(
                     parent.favoriteListId
                 )
                     .populate("movies")
                     .lean();
                 if (!favoriteList) {
-                    console.log(
+                    throw new Error(
                         `Favorite list not found with ID: ${parent.favoriteListId}`
                     );
                 }
                 return favoriteList;
             } catch (error) {
-                console.error(
-                    `Error fetching favorite list with ID: ${parent.favoriteListId}; Error:`,
-                    error
-                );
+                console.error("Error fetching favorite list:", error);
+                return error.message;
             }
         },
     },
 
     Mutation: {
-        addMovie: (_, args): Promise<IMovie> => {
-            const movie = new MovieModel(args);
-            return movie.save();
-        },
-        updateMovie: async (_, args): Promise<IMovie> => {
-            if (!args.id) return null;
-
-            const updatedMovie = await MovieModel.findOneAndUpdate(
-                { _id: args.id },
-                { $set: args },
-                { new: true }
-            ).lean();
-
-            if (!updatedMovie) {
-                throw new Error("Movie not found or update failed");
+        /**
+         * Adds a new movie to the database
+         *
+         * @param args Movie details to be added
+         * @returns IMovie of the newly created movie
+         */
+        addMovie: async (_, args): Promise<IMovie | string> => {
+            try {
+                const movie = new MovieModel(args);
+                return await movie.save();
+            } catch (error) {
+                console.error("Error adding movie:", error);
+                return error.message;
             }
-
-            return updatedMovie;
         },
-        deleteMovie: async (_, { id }): Promise<boolean> => {
-            const deletedMovie = await MovieModel.findByIdAndDelete(id);
-            if (!deletedMovie) {
-                throw new Error("No movie found with this ID");
+
+        /**
+         * Updates an existing movie based on its ID
+         *
+         * @param args Object containing movie ID and updated information
+         * @returns IMovie object of the updated movie
+         */
+        updateMovie: async (_, args): Promise<IMovie | string> => {
+            try {
+                if (!args.id) throw new Error("No movie ID provided");
+
+                const updatedMovie = await MovieModel.findOneAndUpdate(
+                    { _id: args.id },
+                    { $set: args },
+                    { new: true }
+                ).lean();
+
+                if (!updatedMovie)
+                    throw new Error("Movie not found or update failed");
+                return updatedMovie;
+            } catch (error) {
+                console.error("Error updating movie:", error);
+                return error.message;
             }
-            return true; // If the movie was deleted, return true
-        },
-        createUser: async (_, { input }) => {
-            // Create a new user
-            const user = new UserModel(input);
-            const savedUser = await user.save();
-            return savedUser;
         },
 
-        updateUser: async (_, { id, input }) => {
-            const updatedUser = await UserModel.findByIdAndUpdate(id, input, {
-                new: true,
-            }).lean();
-            if (!updatedUser) {
-                throw new Error("No user found with this ID");
+        /**
+         * Deletes a movie from the database based on its ID
+         *
+         * @param id ID of the movie to be deleted
+         * @returns Boolean indicating success or failure of deletion
+         */
+
+        deleteMovie: async (_, { id }): Promise<boolean | string> => {
+            try {
+                const deletedMovie = await MovieModel.findByIdAndDelete(id);
+                if (!deletedMovie)
+                    throw new Error("No movie found with this ID");
+                return true;
+            } catch (error) {
+                console.error("Error deleting movie:", error);
+                return error.message;
             }
-            return updatedUser;
         },
 
-        addMovieToFavoriteList: async (_, { userId, movieId }) => {
+        /**
+         * Creates a new user
+         *
+         * @param input User details to be added
+         * @returns IUser object of the newly created user
+         */
+        createUser: async (_, { input }): Promise<IUser | string> => {
+            try {
+                const user = new UserModel(input);
+                return await user.save();
+            } catch (error) {
+                console.error("Error creating user:", error);
+                return "Failed to create user";
+            }
+        },
+
+        /**
+         * Updates an existing user based on their ID
+         *
+         * @param id ID of the user to be updated
+         * @param input Object containing updated user information
+         * @returns IUser object of the updated user
+         */
+        updateUser: async (_, { id, input }): Promise<IUser | string> => {
+            try {
+                if (!id) throw new Error("No user ID provided");
+
+                const updatedUser = await UserModel.findByIdAndUpdate(
+                    id,
+                    input,
+                    {
+                        new: true,
+                    }
+                ).lean();
+                if (!updatedUser) throw new Error("No user found with this ID");
+                return updatedUser;
+            } catch (error) {
+                console.error("Error updating user:", error);
+                return error.message;
+            }
+        },
+
+        /**
+         * Adds a movie to a user's favorite list
+         *
+         * @param userId ID of the user
+         * @param movieId ID of the movie to be added
+         * @returns IFacoriteList object of the updated favorite list
+         */
+        addMovieToFavoriteList: async (
+            _,
+            { userId, movieId }
+        ): Promise<IFavoriteList> => {
             try {
                 const user = await UserModel.findById(userId);
                 const favoriteListId = user.favoriteListId;
@@ -362,10 +436,21 @@ export const resolvers = {
                 return favoriteList;
             } catch (error) {
                 console.error("Error adding movie to favorite list:", error);
-                throw new Error("Error adding movie to favorite list");
+                return error.message;
             }
         },
-        removeMovieFromFavoriteList: async (_, { userId, movieId }) => {
+
+        /**
+         * Removes a movie from a user's favorite list
+         *
+         * @param userId ID of the user
+         * @param movieId ID of the movie to be removed
+         * @returns IFacoriteList object of the updated favorite list
+         */
+        removeMovieFromFavoriteList: async (
+            _,
+            { userId, movieId }
+        ): Promise<IFavoriteList> => {
             try {
                 const user = await UserModel.findById(userId);
                 const favoriteListId = user.favoriteListId;
@@ -376,6 +461,7 @@ export const resolvers = {
                 if (favoriteList && favoriteList.movies.includes(movieId)) {
                     const index = favoriteList.movies.indexOf(movieId);
                     const removedMovie = favoriteList.movies.splice(index, 1);
+                    console.log("Removed the movie:", removedMovie);
                     await favoriteList.save();
                 }
                 return favoriteList;
@@ -384,7 +470,7 @@ export const resolvers = {
                     "Error removing movie from favorite list:",
                     error
                 );
-                throw new Error("Error removing movie from favorite list");
+                return error.message;
             }
         },
     },

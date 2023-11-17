@@ -73,6 +73,7 @@ function App() {
                     (movie: { _id: string }) => movie._id
                 );
                 setFavoriteMovieIds(movieIds);
+                console.log("Got favorite movies:", favoriteMovieIds);
             }
         }
     }, [userId, data, loading, error]);

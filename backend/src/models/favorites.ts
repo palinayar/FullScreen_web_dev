@@ -1,16 +1,12 @@
-import mongoose from "mongoose";
-import { Schema, Model } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
-export interface IFavoriteList {
-    _id: Schema.Types.ObjectId;
-    movies: Schema.Types.ObjectId[];
+interface IFavoriteList {
     userId: Schema.Types.ObjectId;
+    movies: Schema.Types.ObjectId[];
 }
 
-interface FavoriteListDocument extends Document, IFavoriteList {}
-
-const favoriteListSchema = new Schema({
-    userId: { type: Schema.Types.ObjectId, ref: "User" },
+const favoriteListSchema = new Schema<IFavoriteList>({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     movies: [
         {
             type: Schema.Types.ObjectId,
@@ -19,11 +15,10 @@ const favoriteListSchema = new Schema({
     ],
 });
 
-const FavoriteListModel: Model<FavoriteListDocument> =
-    mongoose.model<FavoriteListDocument>(
-        "Favorites",
-        favoriteListSchema,
-        "favorites"
-    );
+const FavoriteListModel = mongoose.model<IFavoriteList>(
+    "Favorites",
+    favoriteListSchema,
+    "favorites"
+);
 
-export { FavoriteListModel, favoriteListSchema, FavoriteListDocument };
+export { FavoriteListModel, favoriteListSchema, IFavoriteList };

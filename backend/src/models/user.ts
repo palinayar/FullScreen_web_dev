@@ -1,22 +1,17 @@
 // External imports
-import mongoose from "mongoose";
-import { Schema, Model } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 // Internal imports
 import { FavoriteListModel } from "./favorites";
 
 interface IUser {
-    _id: Schema.Types.ObjectId;
     name?: string;
     email?: string;
     age?: number;
-    favoriteListId?: Schema.Types.ObjectId;
+    favoriteListId?: mongoose.Types.ObjectId;
 }
 
-// User Mongoose Document
-interface UserDocument extends Document, IUser {}
-
-const userSchema = new Schema<UserDocument>({
+const userSchema = new Schema<IUser>({
     name: {
         type: String,
         trim: true,
@@ -57,10 +52,6 @@ userSchema.pre("save", async function (next) {
     next(); // Proceed to save the User if all is well
 });
 
-const UserModel: Model<UserDocument> = mongoose.model(
-    "User",
-    userSchema,
-    "users"
-);
+const UserModel = mongoose.model<IUser>("User", userSchema, "users");
 
-export { UserModel, userSchema, IUser, UserDocument };
+export { UserModel, userSchema, IUser };

@@ -1,8 +1,6 @@
-import mongoose from "mongoose";
-import { Schema, Model } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 interface IMovie {
-    _id: Schema.Types.ObjectId;
     Poster_Link: string;
     Series_Title: string;
     Released_Year: number;
@@ -18,10 +16,7 @@ interface IMovie {
     No_of_Votes: number;
 }
 
-// Movie Mongoose Document
-interface MovieDocument extends Document, IMovie {}
-
-const movieSchema = new Schema<MovieDocument>({
+const movieSchema = new Schema<IMovie>({
     Poster_Link: {
         type: String,
         required: true,
@@ -92,10 +87,6 @@ const movieSchema = new Schema<MovieDocument>({
     },
 });
 
-const MovieModel: Model<MovieDocument> = mongoose.model(
-    "Movie",
-    movieSchema,
-    "movies"
-);
+const MovieModel = mongoose.model<IMovie>("Movie", movieSchema, "movies");
 
-export { MovieModel, movieSchema, IMovie, MovieDocument };
+export { MovieModel, movieSchema, IMovie };

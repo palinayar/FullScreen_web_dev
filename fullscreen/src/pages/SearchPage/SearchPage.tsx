@@ -16,9 +16,13 @@ import {
     genreFilterAtom,
     movieSortAtom,
     searchQueryAtom,
+    selectableGenresAtom,
 } from "../../recoil/atoms/searchState";
 import { errorState } from "../../recoil/atoms/errorState";
-import { GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING } from "../../graphql/movies/movieQueries";
+import {
+    GET_GENRES_BY_SEARCH_PARAMS,
+    GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
+} from "../../graphql/movies/movieQueries";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 
 // CSS Imports
@@ -32,13 +36,15 @@ import "./SearchPage.css";
  * related to search, genre filtering, and sorting preferences.
  *
  * @component
- * @returns {JSX.Element} The rendered SearchPage component.
+ * @returns The rendered SearchPage component.
  */
 const SearchPage = () => {
     // Use Recoil to manage global state for search and filter/sort options.
     const searchString = useRecoilValue(searchQueryAtom);
     const [movieGenreFilter, setGenreFilter] = useRecoilState(genreFilterAtom);
     const [movieSort, setSort] = useRecoilState(movieSortAtom);
+    const [selectableGenres, setSelectableGenres] =
+        useRecoilState(selectableGenresAtom);
     const setError = useSetRecoilState(errorState);
 
     const [displayCount, setDisplayCount] = useState(16);
@@ -46,30 +52,57 @@ const SearchPage = () => {
 
     const navigate = useNavigate();
 
-    const { data, loading, error, refetch } = useQuery(
-        GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING,
-        {
-            variables: {
-                substring: searchString,
-                sortParam: mapSortOptionToSortArray(movieSort),
-                genre: movieGenreFilter,
-                displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
-            },
-        }
-    );
+    const {
+        data: movieData,
+        loading: loading1,
+        error: error1,
+        refetch: refetchMovies,
+    } = useQuery(GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING, {
+        variables: {
+            substring: searchString,
+            sortParam: mapSortOptionToSortArray(movieSort),
+            genre: movieGenreFilter,
+            displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
+        },
+    });
+
+    const {
+        data: genreData,
+        loading: loading2,
+        error: error2,
+        refetch: refetchGenres,
+    } = useQuery(GET_GENRES_BY_SEARCH_PARAMS, {
+        variables: {
+            substring: searchString,
+        },
+    });
+
+    const isLoading = loading1 || loading2;
+    const error = error1 || error2;
 
     useEffect(() => {
-        refetch({
+        refetchMovies({
             substring: searchString,
             sortParam: mapSortOptionToSortArray(movieSort),
             genre: movieGenreFilter,
             displayCount: displayCount + 8, // Add 8 to prefetch the next 8 movies
         });
-    }, [searchString, displayCount, movieGenreFilter, movieSort, refetch]);
+
+        refetchGenres({
+            substring: searchString,
+        });
+    }, [
+        searchString,
+        displayCount,
+        movieGenreFilter,
+        movieSort,
+        refetchMovies,
+        refetchGenres,
+    ]);
 
     useEffect(() => {
-        if (data) {
-            const dataLen = data.searchMoviesBySubstring.length;
+        if (movieData) {
+            const dataLen = movieData.searchMoviesBySubstring.length;
 
             // Checks if there are more movies by seeing
             // if the prefetched data for the next movies contains at least one new movie
@@ -77,13 +110,17 @@ const SearchPage = () => {
                 setMoreMovies(false);
             }
         }
-    }, [data, displayCount]);
+
+        if (genreData) {
+            setSelectableGenres(genreData.getMatchingGenres);
+        }
+    }, [movieData, displayCount, genreData, setSelectableGenres]);
 
     // Reset displayCount and if there are more movies when a new search is made
     useEffect(() => {
         setMoreMovies(true);
         setDisplayCount(16);
-    }, [searchString]);
+    }, [searchString, movieGenreFilter]);
 
     if (error) {
         console.log(error);
@@ -91,7 +128,7 @@ const SearchPage = () => {
         navigate("/error");
     }
 
-    if (loading) {
+    if (isLoading) {
         return (
             <main>
                 <LoadingSpinner />
@@ -104,9 +141,29 @@ const SearchPage = () => {
         setDisplayCount(displayCount + 8);
     };
 
-    // Handler to update the genre filter state when a user selects a genre.
     const handleFilterClick = (e: MouseEvent<HTMLElement>) => {
-        setGenreFilter(e.currentTarget.id);
+        const clickedGenre = e.currentTarget.id;
+
+        // Check if the clicked genre is already in the filter array
+        if (movieGenreFilter.includes(clickedGenre)) {
+            // Remove the clicked genre
+            setGenreFilter((prevGenres: string[]) =>
+                prevGenres.filter((genre: string) => genre !== clickedGenre)
+            );
+        } else {
+            // Add the clicked genre
+            setGenreFilter((prevGenres: string[]) => [
+                ...prevGenres,
+                clickedGenre,
+            ]);
+        }
+
+        // Filter out genres that are not in selectableGenres
+        setGenreFilter((prevGenres: string[]) =>
+            prevGenres.filter((genre: string) =>
+                selectableGenres.includes(genre)
+            )
+        );
     };
 
     // Handler to update the sort option state when a user selects a sort method.
@@ -114,11 +171,10 @@ const SearchPage = () => {
         setSort(e.currentTarget.id);
     };
 
-    if (data) {
-        const movieData = data.searchMoviesBySubstring;
-
+    if (movieData && genreData) {
+        const movies = movieData.searchMoviesBySubstring;
         // Display a message if no movies match the search criteria.
-        if (movieData.length === 0) {
+        if (movies.length === 0) {
             return (
                 <>
                     <header role="banner">
@@ -149,9 +205,21 @@ const SearchPage = () => {
                                     {genres.map((genre) => (
                                         <button
                                             key={genre}
-                                            className="dropdown-item"
+                                            className={`dropdown-item ${
+                                                movieGenreFilter.includes(
+                                                    genre
+                                                ) &&
+                                                selectableGenres.includes(genre)
+                                                    ? "selected"
+                                                    : ""
+                                            }`}
                                             id={genre}
                                             onClick={handleFilterClick}
+                                            disabled={
+                                                !selectableGenres.includes(
+                                                    genre
+                                                )
+                                            }
                                         >
                                             {genre}
                                         </button>
@@ -161,7 +229,10 @@ const SearchPage = () => {
                         </section>
                         <section className="filter-sort-wrap center-responsive">
                             <section className="filterSortText">
-                                Filter: {movieGenreFilter}
+                                Filter:{" "}
+                                {movieGenreFilter.length > 0
+                                    ? movieGenreFilter.join(", ")
+                                    : "None"}
                             </section>
                         </section>
                         <section className="movies-result">
@@ -169,7 +240,7 @@ const SearchPage = () => {
                                 There are no movies matching your search "
                                 {searchString}".<br></br> The available
                                 search-fields are title, release year, director
-                                and actors.<br></br> You can also try to change
+                                and actors. <br></br> You can also try to change
                                 the filter, which is currently set to "
                                 {movieGenreFilter}".
                             </p>
@@ -221,9 +292,16 @@ const SearchPage = () => {
                                 {genres.map((genre) => (
                                     <button
                                         key={genre}
-                                        className="dropdown-item"
+                                        className={`dropdown-item ${
+                                            movieGenreFilter.includes(genre)
+                                                ? "selected"
+                                                : ""
+                                        }`}
                                         id={genre}
                                         onClick={handleFilterClick}
+                                        disabled={
+                                            !selectableGenres.includes(genre)
+                                        }
                                     >
                                         {genre}
                                     </button>
@@ -276,14 +354,17 @@ const SearchPage = () => {
                     </section>
                     <section className="filter-sort-wrap center-responsive">
                         <section className="filterSortText">
-                            Filter: {movieGenreFilter}
+                            Filter:{" "}
+                            {movieGenreFilter.length > 0
+                                ? movieGenreFilter.join(", ")
+                                : "None"}
                         </section>
                         <section className="filterSortText">
                             Sort by: {movieSort}
                         </section>
                     </section>
 
-                    <MovieList movies={movieData.slice(0, displayCount)} />
+                    <MovieList movies={movies.slice(0, displayCount)} />
                     {moreMovies && (
                         <button
                             data-test="load-more-button"

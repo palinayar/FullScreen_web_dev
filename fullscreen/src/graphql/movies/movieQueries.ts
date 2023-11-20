@@ -6,17 +6,6 @@ export const GET_MOVIE_BY_TITLE = gql`
             _id
             Poster_Link
             Series_Title
-            Released_Year
-            Runtime
-            Genre
-            IMDB_Rating
-            Overview
-            Director
-            Star1
-            Star2
-            Star3
-            Star4
-            No_of_Votes
         }
     }
 `;
@@ -48,17 +37,6 @@ export const GET_ALL_MOVIES = gql`
             _id
             Poster_Link
             Series_Title
-            Released_Year
-            Runtime
-            Genre
-            IMDB_Rating
-            Overview
-            Director
-            Star1
-            Star2
-            Star3
-            Star4
-            No_of_Votes
         }
     }
 `;
@@ -79,17 +57,6 @@ export const GET_MOVIE_BY_TITLE_CONTAINING_SUBSTRING = gql`
             _id
             Poster_Link
             Series_Title
-            Released_Year
-            Runtime
-            Genre
-            IMDB_Rating
-            Overview
-            Director
-            Star1
-            Star2
-            Star3
-            Star4
-            No_of_Votes
         }
     }
 `;
@@ -106,17 +73,6 @@ export const GET_MOVIES_MATCHING_TITLES = gql`
             _id
             Poster_Link
             Series_Title
-            Released_Year
-            Runtime
-            Genre
-            IMDB_Rating
-            Overview
-            Director
-            Star1
-            Star2
-            Star3
-            Star4
-            No_of_Votes
         }
     }
 `;

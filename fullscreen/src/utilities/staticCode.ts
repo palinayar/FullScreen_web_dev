@@ -91,6 +91,16 @@ export const staffMovieRecs = [
     "thor: ragnarok",
 ];
 
+export const trailerTitles = [
+    "lego batman",
+    "Forrest Gump",
+    "Avengers: Infinity War",
+    "Coco",
+    "About Time",
+    "Rain Man",
+    "Little Miss Sunshine",
+];
+
 export const testUser = {
     name: "Test User",
     email: "test@user.com",

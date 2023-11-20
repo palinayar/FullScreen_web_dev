@@ -1,21 +1,22 @@
 // External imports
 import { useRecoilValue } from "recoil";
+import { useQuery } from "@apollo/client";
 
 // Internal imports
 import MovieList from "../../components/MovieList/MovieList";
-import { Movie } from "../../types/MovieTypes";
 import { GET_FAVORITE_MOVIES } from "../../graphql/favorites/favoritesQueries";
 import { userState } from "../../recoil/atoms/userState";
+import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
+import { Movie } from "../../types/MovieTypes";
 
 // CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./FavoritesPage.css";
-import { useQuery } from "@apollo/client";
 
 /**
  * FavoritePage component which displays a list of the user's favorite movies.
  *
- * The component interacts with Recoil state to access the user's list of favorite movies
+ * The component fetches a favoriteList based on the userID,
  * and renders either a message indicating that there are no favorite movies, or a MovieList
  * of all favorited movies.
  *
@@ -25,21 +26,22 @@ import { useQuery } from "@apollo/client";
 const FavoritePage = () => {
     const userId = useRecoilValue(userState);
 
+    // After a refresh the recoil state is lost, so we need to fetch the userId from localStorage
+    userId ? userId : JSON.parse(localStorage.getItem("userId")!);
+
     // Apollo Client's useQuery hook to fetch favorite movies
     const { data, loading, error } = useQuery(GET_FAVORITE_MOVIES, {
         variables: { userId: userId },
     });
 
-    // If there's no data yet, return a loading state
-    if (loading) return <p>Loading...</p>;
-    // If there was an error fetching the data, return an error state
     if (error) {
         console.log("Error fetching favorite movies", error);
         return <p>An error occurred while fetching favorite movies.</p>;
     }
 
-    // If data is loaded, extract the favorite movies
-    const favoriteMovies: Movie[] = data.user.favoriteList.movies;
+    const favoriteMovies: Movie[] = loading
+        ? []
+        : data.user.favoriteList.movies;
 
     return (
         <>
@@ -56,7 +58,9 @@ const FavoritePage = () => {
                 <h1 className="fav-h1">Favorite Movies</h1>
             </header>
             <main>
-                {favoriteMovies.length === 0 ? (
+                {loading ? (
+                    <LoadingSpinner />
+                ) : favoriteMovies.length === 0 ? (
                     <p>No favorite movies selected.</p>
                 ) : (
                     <>

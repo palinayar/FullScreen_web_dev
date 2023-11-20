@@ -460,10 +460,10 @@ export const resolvers = {
 
                 if (favoriteList && favoriteList.movies.includes(movieId)) {
                     const index = favoriteList.movies.indexOf(movieId);
-                    const removedMovie = favoriteList.movies.splice(index, 1);
-                    console.log("Removed the movie:", removedMovie);
+                    favoriteList.movies.splice(index, 1);
                     await favoriteList.save();
                 }
+                console.log(favoriteList);
                 return favoriteList;
             } catch (error) {
                 console.error(

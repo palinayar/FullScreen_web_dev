@@ -26,9 +26,7 @@ import { Movie } from "./types/MovieTypes";
 function App() {
     let userId = null;
     const [user, setUser] = useRecoilState(userState);
-    const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
-        favoriteMovieIdsState
-    );
+    const [, setFavoriteMovieIds] = useRecoilState(favoriteMovieIdsState);
 
     if (!user) {
         const userInStorage = localStorage.getItem("userId");
@@ -62,25 +60,24 @@ function App() {
 
     const { data, loading, error } = useQuery(GET_FAVORITE_MOVIES, {
         variables: { userId },
-        skip: userId === "",
+        skip: userId === null,
     });
 
     useEffect(() => {
-        if (!loading && !userLoading && !userError && !error && data) {
+        if (!loading && !error && data) {
             if (data.user.favoriteList) {
                 const movies: Movie[] = data.user.favoriteList.movies;
                 const movieIds = movies.map(
                     (movie: { _id: string }) => movie._id
                 );
                 setFavoriteMovieIds(movieIds);
-                console.log("Got favorite movies:", favoriteMovieIds);
             }
         }
-    }, [userId, data, loading, error]);
+    }, [userId, data, loading, error, setFavoriteMovieIds]);
 
     return (
         <>
-            <Router>
+            <Router basename="/project2">
                 <section role="complementary">
                     <a href="#main" className="skip">
                         Skip to main content

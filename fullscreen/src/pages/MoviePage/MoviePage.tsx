@@ -92,6 +92,10 @@ const MoviePage: React.FC = () => {
                                             <td>{movie.IMDB_Rating} / 10</td>
                                         </tr>
                                         <tr>
+                                            <td>Genres:</td>
+                                            <td>{movie.Genre}</td>
+                                        </tr>
+                                        <tr>
                                             <td>Stars:</td>
                                             <td>
                                                 {movie.Star1}

@@ -14,7 +14,10 @@ import "./VideoPlayer.css";
  * @param {string} props.src - The source URL of the video.
  * @returns {JSX.Element} - The rendered JSX element.
  */
-const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
+const VideoPlayer: React.FC<{ src: string; title: string }> = ({
+    src,
+    title,
+}) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isMuted, setIsMuted] = useState(true);
 
@@ -42,14 +45,6 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
         }
     };
 
-    function getTitle(videoSrc: string) {
-        const videoParts = videoSrc.split("/");
-        const videoString = videoParts[videoParts.length - 1];
-        const titleString = videoString.split(".")[0];
-        const title = titleString.split(/(?=[A-Z])/).join(" ");
-        return title;
-    }
-
     return (
         <section className="video-container">
             <section className="video-player">
@@ -74,7 +69,7 @@ const VideoPlayer: React.FC<{ src: string }> = ({ src }) => {
                         className="icon-size"
                     />
                 </button>
-                <p className="video-title">Staff picks: {getTitle(src)}</p>
+                <p className="video-title">Staff picks: {title}</p>
             </section>
         </section>
     );

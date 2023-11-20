@@ -92,7 +92,7 @@ export const staffMovieRecs = [
 ];
 
 export const trailerTitles = [
-    "lego batman",
+    "Lego Batman",
     "Forrest Gump",
     "Avengers: Infinity War",
     "Coco",

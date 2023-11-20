@@ -7,19 +7,8 @@ export const GET_FAVORITE_MOVIES = gql`
                 _id
                 movies {
                     _id
-                    Star4
-                    Star3
-                    Star2
-                    Star1
                     Series_Title
-                    Runtime
                     Poster_Link
-                    Released_Year
-                    Overview
-                    No_of_Votes
-                    IMDB_Rating
-                    Genre
-                    Director
                 }
             }
         }

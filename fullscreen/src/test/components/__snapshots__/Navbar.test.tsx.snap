@@ -46,7 +46,7 @@ exports[`Navbar > renders navbar correctly 1`] = `
       <a
         class="nav-link"
         data-test="favorite-page-button"
-        href="/Favorites"
+        href="/favorites"
       >
         <section
           class="d-flex align-items-center"

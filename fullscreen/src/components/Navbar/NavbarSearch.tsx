@@ -80,7 +80,7 @@ const NavbarSearch = () => {
                 <Nav className="me-auto">
                     <Nav.Link
                         as={NavLink}
-                        to="/Favorites"
+                        to="/favorites"
                         data-test="favorite-page-button"
                     >
                         <section className="d-flex align-items-center">

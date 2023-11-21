@@ -171,6 +171,13 @@ const SearchPage = () => {
         setSort(e.currentTarget.id);
     };
 
+    const noResultsmessage = () => {
+        if (movieGenreFilter.length === 0) {
+            return `There are no movies matching your search "${searchString}". The available search-fields are title, release year, director and actors. You can also try to change the filter, which is currently set to "None".`;
+        }
+        return `There are no movies matching your search "${searchString}". The available search-fields are title, release year, director and actors. You can also try to change the filter, which is currently set to "${movieGenreFilter}".`;
+    };
+
     if (movieData && genreData) {
         const movies = movieData.searchMoviesBySubstring;
         // Display a message if no movies match the search criteria.
@@ -189,6 +196,7 @@ const SearchPage = () => {
                             >
                                 <button
                                     className="btn btn-secondary dropdown-toggle"
+                                    data-test="filter-button"
                                     type="button"
                                     id="dropdownMenuButton"
                                     data-bs-toggle="dropdown"
@@ -199,7 +207,7 @@ const SearchPage = () => {
                                 </button>
                                 <section
                                     className="dropdown-menu"
-                                    aria-labelledby="dropdownMenuButton"
+                                    aria-labelledby="dropdownMenuFilterButton"
                                 >
                                     <h6 className="dropdown-header">Genre</h6>
                                     {genres.map((genre) => (
@@ -213,6 +221,7 @@ const SearchPage = () => {
                                                     ? "selected"
                                                     : ""
                                             }`}
+                                            data-test="filter-choice"
                                             id={genre}
                                             onClick={handleFilterClick}
                                             disabled={
@@ -236,14 +245,7 @@ const SearchPage = () => {
                             </section>
                         </section>
                         <section className="movies-result">
-                            <p data-test="no-results">
-                                There are no movies matching your search "
-                                {searchString}".<br></br> The available
-                                search-fields are title, release year, director
-                                and actors. <br></br> You can also try to change
-                                the filter, which is currently set to "
-                                {movieGenreFilter}".
-                            </p>
+                            <p data-test="no-results">{noResultsmessage()}</p>
                         </section>
                     </main>
                 </>
@@ -276,6 +278,7 @@ const SearchPage = () => {
                         >
                             <button
                                 className="btn btn-secondary dropdown-toggle"
+                                data-test="filter-button"
                                 type="button"
                                 id="dropdownMenuButton"
                                 data-bs-toggle="dropdown"
@@ -286,7 +289,7 @@ const SearchPage = () => {
                             </button>
                             <section
                                 className="dropdown-menu"
-                                aria-labelledby="dropdownMenuButton"
+                                aria-labelledby="dropdownMenuFilterButton"
                             >
                                 <h6 className="dropdown-header">Genre</h6>
                                 {genres.map((genre) => (
@@ -297,6 +300,7 @@ const SearchPage = () => {
                                                 ? "selected"
                                                 : ""
                                         }`}
+                                        data-test="filter-choice"
                                         id={genre}
                                         onClick={handleFilterClick}
                                         disabled={
@@ -316,6 +320,7 @@ const SearchPage = () => {
                         >
                             <button
                                 className="btn btn-secondary dropdown-toggle"
+                                data-test="sort-button"
                                 type="button"
                                 id="dropdownMenuButton"
                                 data-bs-toggle="dropdown"
@@ -326,7 +331,7 @@ const SearchPage = () => {
                             </button>
                             <section
                                 className="dropdown-menu"
-                                aria-labelledby="dropdownMenuButton"
+                                aria-labelledby="dropdownMenuSortButton"
                             >
                                 {Object.entries(sortOptions).map(
                                     ([header, options]) => (
@@ -340,6 +345,7 @@ const SearchPage = () => {
                                                 <button
                                                     key={id}
                                                     className="dropdown-item"
+                                                    data-test="sort-choice"
                                                     id={id}
                                                     onClick={handleSortClick}
                                                 >

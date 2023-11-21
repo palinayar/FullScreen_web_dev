@@ -57,7 +57,7 @@ describe("Navbar", () => {
     it("contains a NavLink that points to the favorites page", async () => {
         await waitFor(() => {
             const movieNavLink = screen.getByTestId("favorite-page-button");
-            expect(movieNavLink).toHaveAttribute("href", "/Favorites");
+            expect(movieNavLink).toHaveAttribute("href", "/favorites");
         });
     });
 

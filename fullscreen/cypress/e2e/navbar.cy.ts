@@ -3,7 +3,7 @@
 describe("Navbar", () => {
     beforeEach(() => {
         /* bytt ut med vm? */
-        cy.visit("http://localhost:5173/");
+        cy.visit("http://localhost:5173/project2/");
     });
 
     it("FullScreen button should bring user to home page", () => {
@@ -11,9 +11,9 @@ describe("Navbar", () => {
         cy.url().should("include", "/");
     });
 
-    it("Favorites button shpuld bring user to favorite page", () => {
+    it("Favorites button should bring user to favorite page", () => {
         cy.get("[data-test='favorite-page-button']").click();
-        cy.url().should("include", "/Favorites");
+        cy.url().should("include", "/favorites");
     });
 
     it("Search button should bring user to search page", () => {

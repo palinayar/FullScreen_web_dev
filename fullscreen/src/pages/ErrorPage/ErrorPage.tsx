@@ -24,11 +24,11 @@ const ErrorPage = () => {
             <header
                 role="banner"
                 className="error-page header"
-                data-test="error-page-header"
+                data-test="error-heading"
             >
                 <h1>Oops!</h1>
             </header>
-            <main className="error-page">
+            <main className="error-page" data-test="error-page">
                 <h2>Something went wrong.</h2>
                 <p>
                     {errorMessage ||

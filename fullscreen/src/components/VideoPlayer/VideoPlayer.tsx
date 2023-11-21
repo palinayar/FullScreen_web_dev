@@ -47,7 +47,7 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
     };
 
     return (
-        <section className="video-container">
+        <section className="video-container" data-test="video-player">
             <section className="video-player">
                 <video
                     onClick={handlePlayPause}

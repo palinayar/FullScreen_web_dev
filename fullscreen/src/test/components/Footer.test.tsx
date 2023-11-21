@@ -1,4 +1,7 @@
+// External imports
 import { render, screen } from "@testing-library/react";
+
+// Internal imports
 import Footer from "../../components/Footer/footer";
 
 describe("Footer", () => {

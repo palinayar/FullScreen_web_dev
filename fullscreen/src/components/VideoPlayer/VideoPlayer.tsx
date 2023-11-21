@@ -10,9 +10,9 @@ import "./VideoPlayer.css";
 /**
  * Component for displaying a video player with play/pause and mute/unmute functionality.
  *
- * @param {Object} props - The props for the component.
- * @param {string} props.src - The source URL of the video.
- * @returns {JSX.Element} - The rendered JSX element.
+ * @param {Object} props The props for the component.
+ * @param {string} props.src The source URL of the video.
+ * @returns The rendered JSX element.
  */
 const VideoPlayer: React.FC<{ src: string; title: string }> = ({
     src,

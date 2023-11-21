@@ -25,7 +25,7 @@ import "./MoviePage.css";
  *
  * The movie is identified based on the title and release year extracted from the URL pathname.
  *
- * @returns JSX.Element - Rendered page with movie details or a not found message.
+ * @returns Rendered page with movie details or a not found message.
  */
 const MoviePage: React.FC = () => {
     //Extract movie id from the URL pathname.

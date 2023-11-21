@@ -25,7 +25,7 @@ import "./NavbarSearch.css";
  * A navigation bar with search functionality for the application.
  *
  * @component
- * @returns {JSX.Element} The rendered NavbarSearch component.
+ * @returns The rendered NavbarSearch component.
  */
 const NavbarSearch = () => {
     // Uses Recoil to store the search query, so that the value can be used by other components
@@ -72,9 +72,9 @@ const NavbarSearch = () => {
                 >
                     <section className="d-flex align-items-center">
                         <GiFilmProjector aria-hidden="true" />
-                        <div aria-label="Home page" className="white ms-2">
+                        <section aria-label="Home page" className="white ms-2">
                             FullScreen
-                        </div>
+                        </section>
                     </section>
                 </Navbar.Brand>
                 <Nav className="me-auto">
@@ -84,7 +84,7 @@ const NavbarSearch = () => {
                         data-test="favorite-page-button"
                     >
                         <section className="d-flex align-items-center">
-                            <div className="grey ms-2">Favorites</div>
+                            <section className="grey ms-2">Favorites</section>
                         </section>
                     </Nav.Link>
                 </Nav>

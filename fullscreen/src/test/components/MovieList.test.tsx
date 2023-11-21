@@ -1,10 +1,13 @@
+// External imports
 import { render, screen, within } from "@testing-library/react";
-import MovieList from "../../components/MovieList/MovieList";
-import { mockGetAllMovies, mockedMovies } from "../mocks/movieMocks";
 import { MemoryRouter } from "react-router-dom";
 import { MockedProvider } from "@apollo/client/testing";
 import { RecoilRoot } from "recoil";
+
+// Internal imports
+import MovieList from "../../components/MovieList/MovieList";
 import { Movie } from "../../types/MovieTypes";
+import { mockGetAllMovies, mockedMovies } from "../mocks/movieMocks";
 
 describe("MovieList", () => {
     const movies: Movie[] = mockedMovies.slice(0, 3);
@@ -42,7 +45,7 @@ describe("MovieList", () => {
             </MemoryRouter>
         );
 
-        const emptyMovieListElement = screen.getByTestId("empty-list-div");
+        const emptyMovieListElement = screen.getByTestId("empty-list");
         expect(emptyMovieListElement).toBeInTheDocument();
     });
 });

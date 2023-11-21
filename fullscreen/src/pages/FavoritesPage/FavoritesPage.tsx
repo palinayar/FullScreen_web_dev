@@ -22,7 +22,7 @@ import "./FavoritesPage.css";
  * and renders either a message indicating that there are no favorite movies, or a MovieList
  * of all favorited movies.
  *
- * @returns JSX.Element | void - Rendered component with favorite movies or message indicating no favorite movies
+ * @returns Rendered component with favorite movies or message indicating no favorite movies
  */
 
 const FavoritePage = () => {

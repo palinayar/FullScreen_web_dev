@@ -3,7 +3,7 @@
  * Displays copyright information and site branding.
  *
  * @component
- * @returns {JSX.Element} The rendered Footer component.
+ * @returns The rendered Footer component.
  */
 const Footer = () => {
     return (

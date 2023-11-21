@@ -6,7 +6,12 @@ import Spinner from "react-bootstrap/Spinner";
 const LoadingSpinner = () => {
     return (
         <section className="d-flex justify-content-center">
-            <Spinner variant="light" animation="border" role="status">
+            <Spinner
+                variant="light"
+                animation="border"
+                role="status"
+                data-test="loading-spinner"
+            >
                 <span className="visually-hidden">Loading...</span>
             </Spinner>
         </section>

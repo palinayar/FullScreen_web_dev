@@ -75,7 +75,7 @@ const FavoritePage = () => {
                     }
         `}
             </style>
-            <header id="main" role="banner">
+            <header id="main" role="banner" data-test="favorite-page-header">
                 <h1 className="fav-h1">Favorite Movies</h1>
             </header>
             <main>

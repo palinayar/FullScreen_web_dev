@@ -28,6 +28,7 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
         const video = videoRef.current;
         if (video) {
             video.paused ? video.play() : video.pause();
+            return true;
         }
     };
 
@@ -56,6 +57,7 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
                     autoPlay
                     muted
                     style={{ width: "100%" }}
+                    data-test="video"
                 >
                     <source src={src} type="video/mp4" />
                 </video>
@@ -63,10 +65,13 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
                     className="mute-btn"
                     aria-label="mute button"
                     onClick={(e) => handleMuteUnmute(e)}
+                    data-test="mute-button"
+                    data-muted={isMuted ? "muted" : "unmuted"}
                 >
                     <FontAwesomeIcon
                         icon={isMuted ? faVolumeXmark : faVolumeHigh}
                         className="icon-size"
+                        data-test="volume-icon"
                     />
                 </button>
                 <p className="video-title">Staff picks: {title}</p>

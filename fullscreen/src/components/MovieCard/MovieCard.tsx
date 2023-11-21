@@ -41,6 +41,7 @@ const MovieCard = ({ movie }: MovieCardProps) => {
                         className="movie-poster"
                         src={movie.Poster_Link}
                         alt={movie.Series_Title}
+                        data-test="movie-poster"
                     />
                 </NavLink>
             </section>

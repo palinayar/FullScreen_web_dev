@@ -14,7 +14,7 @@ import "./ErrorPage.css";
  * Provides a user-friendly message indicating that something went wrong.
  *
  * @component
- * @returns {JSX.Element} The rendered ErrorPage component.
+ * @returns The rendered ErrorPage component.
  */
 const ErrorPage = () => {
     const errorMessage = useRecoilValue(errorState);

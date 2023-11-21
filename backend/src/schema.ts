@@ -501,7 +501,6 @@ export const resolvers = {
                     favoriteList.movies.splice(index, 1);
                     await favoriteList.save();
                 }
-                console.log(favoriteList);
                 return favoriteList;
             } catch (error) {
                 console.error(

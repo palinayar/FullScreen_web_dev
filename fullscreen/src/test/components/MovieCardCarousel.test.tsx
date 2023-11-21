@@ -1,10 +1,13 @@
+// External imports
 import { screen, cleanup, render, within } from "@testing-library/react";
-import MovieCardCarousel from "../../components/MovieCardCarousel/MovieCardCarousel";
-import { Movie } from "../../types/MovieTypes";
-import { mockedMovies, mockGetAllMovies } from "../mocks/movieMocks";
 import { RecoilRoot } from "recoil";
 import { MemoryRouter } from "react-router-dom";
 import { MockedProvider } from "@apollo/client/testing";
+
+// Internal imports
+import MovieCardCarousel from "../../components/MovieCardCarousel/MovieCardCarousel";
+import { Movie } from "../../types/MovieTypes";
+import { mockedMovies, mockGetAllMovies } from "../mocks/movieMocks";
 
 describe("CardCarousel", () => {
     const movies: Movie[] = mockedMovies.slice(0, 7);

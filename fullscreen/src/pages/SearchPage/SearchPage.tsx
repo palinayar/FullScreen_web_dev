@@ -141,6 +141,11 @@ const SearchPage = () => {
         setDisplayCount(displayCount + 8);
     };
 
+    /**
+     * Handles the click event for filter buttons.
+     *
+     * @param {MouseEvent<HTMLElement>} e - The click event.
+     */
     const handleFilterClick = (e: MouseEvent<HTMLElement>) => {
         const clickedGenre = e.currentTarget.id;
 
@@ -237,7 +242,7 @@ const SearchPage = () => {
                             </section>
                         </section>
                         <section className="filter-sort-wrap center-responsive">
-                            <section className="filterSortText">
+                            <section>
                                 Filter:{" "}
                                 {movieGenreFilter.length > 0
                                     ? movieGenreFilter.join(", ")
@@ -359,15 +364,13 @@ const SearchPage = () => {
                         </section>
                     </section>
                     <section className="filter-sort-wrap center-responsive">
-                        <section className="filterSortText">
+                        <section>
                             Filter:{" "}
                             {movieGenreFilter.length > 0
                                 ? movieGenreFilter.join(", ")
                                 : "None"}
                         </section>
-                        <section className="filterSortText">
-                            Sort by: {movieSort}
-                        </section>
+                        <section>Sort by: {movieSort}</section>
                     </section>
 
                     <MovieList movies={movies.slice(0, displayCount)} />

@@ -1,9 +1,12 @@
+// External imports
 import { cleanup, render, screen, within } from "@testing-library/react";
-import MovieCard from "../../components/MovieCard/MovieCard";
-import { Movie } from "../../types/MovieTypes";
 import { MemoryRouter } from "react-router-dom";
 import { RecoilRoot } from "recoil";
 import { MockedProvider } from "@apollo/client/testing";
+
+// Internal imports
+import MovieCard from "../../components/MovieCard/MovieCard";
+import { Movie } from "../../types/MovieTypes";
 import { mockGetAllMovies } from "../mocks/movieMocks";
 
 describe("MovieCard", () => {

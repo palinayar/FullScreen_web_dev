@@ -8,7 +8,7 @@ import { CREATE_USER } from "./graphql/users/userQueries";
 import { GET_FAVORITE_MOVIES } from "./graphql/favorites/favoritesQueries";
 import { useEffect } from "react";
 
-// Component imports
+// Internal imports
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import FavoritesPage from "./pages/FavoritesPage/FavoritesPage";
 import MoviePage from "./pages/MoviePage/MoviePage";
@@ -17,11 +17,11 @@ import NavbarSearch from "./components/Navbar/NavbarSearch";
 import SearchPage from "./pages/SearchPage/SearchPage";
 import { favoriteMovieIdsState } from "./recoil/atoms/favoriteState";
 import { testUser } from "./utilities/staticCode";
+import Footer from "./components/Footer/footer";
+import { Movie } from "./types/MovieTypes";
 
 // CSS imports
 import "./App.css";
-import Footer from "./components/Footer/footer";
-import { Movie } from "./types/MovieTypes";
 
 function App() {
     let userId = null;

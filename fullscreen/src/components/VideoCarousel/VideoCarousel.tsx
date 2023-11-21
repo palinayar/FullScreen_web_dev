@@ -21,7 +21,7 @@ import "./VideoCarousel.css";
  * A carousel component that displays movie trailers using a VideoPlayer.
  *
  * @component
- * @returns {JSX.Element} The rendered VideoCarousel component.
+ * @returns The rendered VideoCarousel component.
  */
 const VideoCarousel = () => {
     const movieTrailers = [

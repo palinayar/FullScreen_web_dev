@@ -15,11 +15,11 @@ interface MovieListProps {
  * @component
  * @param {Object} props - The props for the component.
  * @param {Movie[]} props.movies - An array of Movie objects to be displayed.
- * @returns {JSX.Element} The rendered MovieList component.
+ * @returns The rendered MovieList component.
  */
 const MovieList = ({ movies }: MovieListProps) => {
     if (!movies || !Array.isArray(movies) || movies.length === 0) {
-        return <div data-test="empty-list-div">No movies to display.</div>;
+        return <section data-test="empty-list">No movies to display.</section>;
     }
     return (
         <section

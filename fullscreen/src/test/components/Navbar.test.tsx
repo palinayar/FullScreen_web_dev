@@ -1,7 +1,10 @@
+// External imports
 import { render, waitFor, screen, cleanup } from "@testing-library/react";
-import Navbar from "../../components/Navbar/NavbarSearch";
 import { RecoilRoot } from "recoil";
 import { MemoryRouter } from "react-router-dom";
+
+// Internal imports
+import Navbar from "../../components/Navbar/NavbarSearch";
 
 describe("Navbar", () => {
     beforeEach(() => {

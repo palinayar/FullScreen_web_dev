@@ -1,4 +1,8 @@
+// External imports
 import { MockedResponse } from "@apollo/client/testing";
+import { vi } from "vitest";
+
+// Internal imports
 import {
     GET_ALL_MOVIES,
     GET_MOVIES_MATCHING_TITLES,
@@ -8,7 +12,6 @@ import {
 import { Movie, User } from "../../types/MovieTypes";
 import { CREATE_USER } from "../../graphql/users/userQueries";
 import { ADD_MOVIE_TO_FAVORITE_LIST } from "../../graphql/favorites/favoritesQueries";
-import { vi } from "vitest";
 
 export const mockedMovies: Movie[] = Array.from(
     { length: 24 },

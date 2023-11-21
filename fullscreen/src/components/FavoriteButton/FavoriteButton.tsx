@@ -37,7 +37,6 @@ const FavoriteButton = ({ movieId }: FavoriteButtonProps) => {
     const [favoriteMovieIds, setFavoriteMovieIds] = useRecoilState(
         favoriteMovieIdsState
     );
-    // Local state to track if the movie is a favorite
     const [isFavorite, setIsFavorite] = useState(
         favoriteMovieIds.includes(movieId)
     );

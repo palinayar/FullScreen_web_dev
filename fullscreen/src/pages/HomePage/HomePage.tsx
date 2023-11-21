@@ -30,7 +30,7 @@ import "./HomePage.css";
  * - New releases
  * - Staff picks
  *
- * @returns JSX.Element - The rendered component.
+ * @returns The rendered component.
  */
 const HomePage = () => {
     const navigate = useNavigate();
@@ -82,13 +82,6 @@ const HomePage = () => {
             navigate("/error");
         }
     }, [error, setError, navigate]);
-
-    /**
-     * Render the HomePage component:
-     * - Display a different section for each movie category: Top rated, New releases, Staff picks.
-     * - If the data is still being fetched, display a loading spinner.
-     * - Once data is fetched, display a carousel of movies for each section.
-     */
 
     return (
         <>

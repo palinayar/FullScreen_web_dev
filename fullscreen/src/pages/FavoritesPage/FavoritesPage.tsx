@@ -9,7 +9,6 @@ import MovieList from "../../components/MovieList/MovieList";
 import { GET_FAVORITE_MOVIES } from "../../graphql/favorites/favoritesQueries";
 import { userState } from "../../recoil/atoms/userState";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
-import { Movie } from "../../types/MovieTypes";
 import { errorState } from "../../recoil/atoms/errorState";
 
 // CSS/Style imports
@@ -39,9 +38,23 @@ const FavoritePage = () => {
         variables: { userId: userId },
     });
 
-    const favoriteMovies: Movie[] = loading
-        ? []
-        : data.user.favoriteList.movies;
+    useEffect(() => {
+        if (error) {
+            console.log("An error occurred:", error);
+            setError("An error occurred while fetching favorite movies.");
+            navigate("/error");
+        }
+    }, [error, setError, navigate]);
+
+    if (loading) return <LoadingSpinner />;
+
+    if (!data && !loading) {
+        return (
+            <p>
+                No favorite movies available. Start adding your favorite movies!
+            </p>
+        );
+    }
 
     useEffect(() => {
         if (error) {
@@ -66,18 +79,11 @@ const FavoritePage = () => {
                 <h1 className="fav-h1">Favorite Movies</h1>
             </header>
             <main>
-                {loading ? (
-                    <LoadingSpinner />
-                ) : favoriteMovies.length === 0 ? (
-                    <p>No favorite movies selected.</p>
-                ) : (
-                    <>
-                        <p className="favorite-num-movies">
-                            Number of favorite movies: {favoriteMovies.length}
-                        </p>
-                        <MovieList movies={favoriteMovies} />
-                    </>
-                )}
+                <p className="favorite-num-movies">
+                    Number of favorite movies:{" "}
+                    {data.user.favoriteList.movies.length}
+                </p>
+                <MovieList movies={data.user.favoriteList.movies} />
             </main>
         </>
     );

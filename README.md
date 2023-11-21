@@ -21,7 +21,7 @@ Our web application features a responsive design, ensuring seamless functionalit
 
 ## Getting started
 
-If you have used our application before, make sure to delete “userId” from local storage as we might have updated the database since last time. See [user generated data](#user-generated-data) for more info on how userId is used in the app..
+If you have used our application before, make sure to delete “userId” from local storage as we might have updated the database since last time. See [user generated data](#user-generated-data) for more info on how userId is used in the app.
 
 To set up a local instance of our movie web application, follow these steps:
 Please note that the database is running remotely, so without access to this remote connection, our app will not work.
@@ -115,7 +115,7 @@ The web application has been tested on, and is compatible with, Google Chrome, S
 
 The application uses data based on the [1000 top rated movies on IMDb](https://www.kaggle.com/datasets/harshitshankhdhar/imdb-dataset-of-top-1000-movies-and-tv-shows). We chose this dataset because it had a number of interesting attributes for each of the movies and has a good amount of data which enabled us to show our implementation of dynamic loading.
 
-### Retrieval of Data
+### Retrieval of data
 
 Our data is retrieved from a mongoDB database hosted on a virtual machine ([see technology stack](#technology-stack)).
 
@@ -179,7 +179,7 @@ All components are gathered in a _components_ folder and all pages are located i
 
 On the same level as the _src_ folder, the _public_ folder is located which houses the browser tab icon.
 
-We use Cypress for End-2-End testing and Vitest with coverage by v8 for our component tests. The Cypress tests can be located in the folder _cypress_ within the folder _fullscreen_. The relevant tests lie in the folder _e2e_.
+We use Cypress for end-2-end testing and Vitest with coverage by v8 for our component tests. The Cypress tests can be located in the folder _cypress_ within the folder _fullscreen_. The relevant tests lie in the folder _e2e_.
 The component tests can be found in the folder _test_ inside _src_ inside _fullscreen_. Here the folder is divided into test files that are placed in the _component_ folder, the mock data that is found inside the _mocks_ folder and lastly a _setup.ts_ file for test environment setup.
 
 ### Backend
@@ -212,7 +212,7 @@ The testing phase for this application has successfully concluded, encompassing 
 
 Usability testing has been performed on one colorblind person to ensure that the colors used in the application are colorblind accessible. The test subject performed exploratory testing for five minutes, and reported no problems with accessibility or usability of any of the elements in the app.
 
-### End-2-End Testing
+### End-2-end testing
 
 When deciding on a tool for end-2-end testing, we primarily considered two options: Cypress and Playwright. Our research revealed that Cypress is often recommended for beginners because it’s easy to use, has built-in features, shows real-time results, and has a welcoming community. On the other hand, Playwright, while more powerful and flexible, can be harder to learn and may require more effort for setup and configuration.
 
@@ -232,7 +232,7 @@ A new window will appear and you can follow these steps:
 
 Click on the card with _E2E Testing_\
 Choose one of the browsers \
-Click on \_Start E2E Testing in ‘browserOfYourChoice’\
+Click on _Start E2E Testing in ‘browserOfYourChoice’_
 
 The chosen browser should open and show you a list of all the possible test files:
 
@@ -248,7 +248,8 @@ The chosen browser should open and show you a list of all the possible test file
 
 We have implemented component tests, focusing particularly on render and snapshot tests. This approach ensures that our components not only function as expected but also maintain their intended appearance over time. We have also used mocking of data so that the tests operate with predefined mocks.
 
-####Test Coverage Results
+**Test Coverage Results**
+
 The coverage report of all files covered with v8 is as follows:
 
 -   **Statement Coverage:** 95.81%
@@ -264,16 +265,17 @@ npm install
 npm run coverage
 ```
 
-####Component Tests
+**Component Tests**
+
 We use a combination of render tests and snapshot tests to achieve this coverage:
 
 Render Tests: These tests validate that each component renders correctly in various scenarios and with different props. They help us ensure that the component's logic and output remain consistent.
 
 Snapshot Tests: Snapshot tests are crucial for maintaining the visual consistency of our components. They capture the rendered output of a component and compare it against a known good “snapshot”. This approach is particularly valuable for detecting unintended changes in the component’s UI.
 
-Because we have chosen to focus on render and snapshot tests in our component testing, most of the components’ functionality is tested in our End-2-End tests. Additionally we have tested component functionality through various usability tests on our test object as mentioned above.
+Because we have chosen to focus on render and snapshot tests in our component testing, most of the components’ functionality is tested in our end-2-end tests. Additionally we have tested component functionality through various usability tests on our test object as mentioned above.
 
-**Tested components**
+**Tested components**\
 We have tested the following components in our project:
 
 -   Footer
@@ -282,7 +284,7 @@ We have tested the following components in our project:
 -   MovieList
 -   MovieCardCarousel
 -   Navbar
--   _FavoriteButton: this component is tested in the MovieCard test to avoid duplicate code_
+-   FavoriteButton: _this component is tested in the MovieCard test to avoid duplicate code_
 
 To run tests only, open a new terminal and insert the following commands:
 

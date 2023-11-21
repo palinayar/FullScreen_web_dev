@@ -1,6 +1,6 @@
 # Prosjekt 2 - Team 17 - FullScreen
 
-Our movie web application provides information and recommendations for movies. Users can easily explore recommendations on the homepage or find a specific movie by searching with filters and sort options. This intuitive interface allows users to customize the site by logging in with a user and favoritizing specific movies.
+Our movie web application provides information and recommendations for movies. Users can easily explore recommendations on the homepage or find a specific movie by searching with filters and sort options. This intuitive interface allows users to customize the site by favoritizing specific movies.
 
 ## Key Features
 
@@ -21,7 +21,10 @@ Our web application features a responsive design, ensuring seamless functionalit
 
 ## Getting started
 
-To get started with our movie web application, follow these steps:
+If you have used our application before, make sure to delete “userId” from local storage as we might have updated the database since last time. See [user generated data](#user-generated-data) for more info on how userId is used in the app..
+
+To set up a local instance of our movie web application, follow these steps:
+Please note that the database is running remotely, so without access to this remote connection, our app will not work.
 
 1. [Clone the repository](https://gitlab.stud.idi.ntnu.no/it2810-h23/Team-17/prosjekt-2.git) to your local machine.
 
@@ -76,35 +79,31 @@ npm run dev
 
 ### Correct Node Version?
 
-Make sure you are using the correct version of Node which would be **20.5.1**.
+This project is built to work with Node version **20.5.1**. You might encounter issues when using a different version
 
 ### Connected to VPN?
 
-In order to access our application, both from the (vm-link) and from your local host, you have to connect to NTNU’s Eduroam. This means that if you are not connected to Eduroam on one of NTNU’s buildings, you have to use [VPN](https://i.ntnu.no/wiki/-/wiki/Norsk/Installere+VPN).
+In order to access our application, both from the [VM](http://it2810-17.idi.ntnu.no/project2/) and from your local host, you have to connect to NTNU’s Eduroam. This means that if you are not connected to Eduroam on one of NTNU’s buildings, you have to use [VPN](https://i.ntnu.no/wiki/-/wiki/Norsk/Installere+VPN).
 
 ### Started backend successfully?
 
-There is no point in starting the Frontend (FullScreen folder) if the backend has not been initialized, so make sure you follow the guide in Getting Started Section.
+Make sure you have started the backend successfully as the frontend does not work without it. Make sure you follow the guide in the [Getting Started Section](#getting-started).
 
 ### Technical error message in console
 
-If none of the options above solves your issue, have a look in your browser’s console. Any other technical error messages are only displayed in the console.
-
-### "The requested URL was not found on this server"
-
-If you get this message, check that the URL in your address bar includes "/project2/".
+If none of the options above solves your issue, have a look in your browser’s console. More technical error messages are displayed in the console, not in the UI.
 
 ## Technology stack
 
 ### Frontend
 
-The frontend of our application is implemented using TypeScript and React. We have used Vite as the build tool. TypeScript ensures strong typing and error checking, which leads to more robust code, while React allows you to create responsive and component-based UIs. Vite provides a fast and efficient development environment, improving the overall performance of your application. We chose these technology because it was the requirement for the project
+The frontend of our application is implemented using TypeScript and React. We have used Vite as the build tool. TypeScript ensures strong typing and error checking, which leads to more robust code, while React allows us to create responsive and component-based UIs. Vite provides a fast and efficient development environment, improving the overall performance of your application. We chose these technologies because it was the requirement for the project.
 
-To manage navigation and routing in our application, we have integrated React Router DOM, which allows for smooth and organized navigation between different components and views. We chose this router as we were familiar with it already. For creating consistent and responsive UI components, we have incorporated React Bootstrap, a library that provides a set of pre-designed, customizable components to enhance the user experience and visual appeal.
+To manage navigation and routing in our application, we have integrated React Router DOM, which allows for smooth and organized navigation between different components and views. We chose this router as we were familiar with it already. For creating consistent and responsive UI components, we have incorporated React Bootstrap, a library that provides a set of pre-designed, customizable components to enhance the user experience and visual appeal. We chose this component library, because we have positive experiences with using it in other projects.
 
 ### Backend
 
-The backend of our application is built using TypeScript, with MongoDB as the database system and Mongoose as the ODM (Object Data Modeling) library to interact with MongoDB. We have also integrated Apollo Server, which allows us to create a GraphQL API for your application. This enables efficient data retrieval and manipulation. Additionally, Apollo Client is used on the frontend to connect to the GraphQL API provided by Apollo Server.
+The backend of our application is built using TypeScript, with MongoDB as the database system and Mongoose as the ODM (Object Data Modeling) library to interact with MongoDB. We have also integrated Apollo Server, which allows us to create a GraphQL API for the application. This enables efficient data retrieval and manipulation. Additionally, Apollo Client is used on the frontend to connect to the GraphQL API provided by Apollo Server.
 
 We chose mongoDB with Mongoose as it was recommended by the student assistants, because of its comprehensive documentation and relative ease of use. Furthermore, we choose Apollo server and client because the documentation was easy to understand, and they were rather simple to implement.
 
@@ -114,19 +113,21 @@ The web application has been tested on, and is compatible with, Google Chrome, S
 
 ## Data
 
-The application uses data based on the [1000 top rated movies on IMDb](https://www.kaggle.com/datasets/harshitshankhdhar/imdb-dataset-of-top-1000-movies-and-tv-shows). We chose this dataset because it had a number of interesting attributes for each of the movies.
+The application uses data based on the [1000 top rated movies on IMDb](https://www.kaggle.com/datasets/harshitshankhdhar/imdb-dataset-of-top-1000-movies-and-tv-shows). We chose this dataset because it had a number of interesting attributes for each of the movies and has a good amount of data which enabled us to show our implementation of dynamic loading.
 
 ### Retrieval of Data
 
-Our data is retrieved from a mongoDB database hosted on a virtual machine (see technology stack for more info).
+Our data is retrieved from a mongoDB database hosted on a virtual machine ([see technology stack](#technology-stack)).
+
+When showing movies on the search page, it will only show 16 movies to start. To see more of the result, the user has to click on a “Show more movies”-button, meaning we have implemented dynamic loading. If you look at the code used in this retrieval, you might notice that we are technically refetching the same movies already being shown when you try click on the button to see additional movies from the search result. This seems inefficient, but we are using [Apollo Client which uses automatic caching](https://www.apollographql.com/docs/react/data/queries/#:~:text=Whenever%20Apollo%20Client%20fetches%20query,automatically%20caches%20those%20results%20locally.). This means that if a movie has recently been retrieved from the database, it will skip it, thus eliminating the inefficiency problem.
 
 ### User generated data
 
-When a user first visits the web application, a user instance is automatically created in the database. Since we have been told to not have a login-page, we have decided to also store the userId in localstorage. This way, the next time a user visits the webpage, the userId is used to identify the user in the database. In a real-life scenario, we would of course be using a login-page to identify the return of an old user. Alongside the user, a favoritList instance will also be created in the database. This will be used to hold the movies a user has marked as favorites.
+When a user first visits the web application, a user instance is automatically created in the database. Since we have been [advised not to have user login](https://piazza.com/class/llxfyt1xe9z2jn/post/133), we have decided to also store the userId in localstorage. This way, the next time a user visits the webpage, the userId is used to identify the user in the database. In a real-life scenario, we would of course be using a login-page to identify the return of an old user. Alongside the user, a favoriteList instance is also created in the database. This is used to hold the movies a user has marked as favorites.
 
 ## State management
 
-For state management we are using the recoil library. This allows us to share states between components using atoms. In our case, recoil has mainly been used to hold the current userId and an array of favoritList. This way, any component that need to know which movies are favorites, can use the state without having to query to the database everytime.
+For state management we are using the recoil library. This allows us to share states between components using atoms. In our case, recoil has mainly been used to hold the current userId and an array of favoriteList. This way, any component that need to know which movies are favorites, can use the state without having to query to the database everytime.
 
 ## Development and project management
 
@@ -134,9 +135,11 @@ For state management we are using the recoil library. This allows us to share st
 
 To keep track of our development tasks, we use Gitlab’s issues. This allows us to structure and organize our tasks for each deliverable. To keep track of the progress on issues, we employ an issue board. The visual columns in the board makes it easy for all team members to keep track of what others are doing and see what tasks are left. When naming the issues we aim to use short, descriptive names with the imperative verb tense. Any additional information is located in the description of the issue. We also use tags to describe the scope and priority of the issue. Example of scopes are documentation, feature, and chore. Priorities range from critical to low. These labels help us get a quick overview of the issue.
 
-### Branches and commits
+### Branches
 
-When completing an issue, we create a new branch for it. This helps us work on new features, address issues, or test new concepts in a controlled part of the project without affecting the main codebase. We name the branches using the following format [issueNum]-description-of-branch, i.e., 34-automated-end-to-end-testing. By adding the issue number to the start of the branch, we connect the issue with the branch which is helpful when creating merge requests (see below).
+When completing an issue, we create a new branch for it. This helps us work on new features, address issues, or test new concepts in a controlled part of the project without affecting the main codebase. We name the branches using the following format [issueNum]-description-of-branch, i.e., 34-automated-end-to-end-testing. By adding the issue number to the start of the branch, we connect the issue with the branch in Gitlab which is helpful when creating [merge requests](#merge-requests).
+
+### Commits
 
 When coding in the branches we aim to create a commit each time we complete a part of the task. Commits help us track and manage changes, maintain a history of the project, and revert to previous states if needed. Our commits are defined as either feat (feature), fix (bug fix), chore (cleanup) or doc (documentation) We write the commit messages using the following format “#[issueNum] [commitType]: Description of what has happened”, i.e., “#34 doc: Update readme with info about Cypress”. The description in the commit message is written in the imperative verb tense because it lets a developer know what will happen if they revert to that commit.
 
@@ -144,7 +147,7 @@ When coding in the branches we aim to create a commit each time we complete a pa
 
 Before a branch is merged into main, a merge request is created. We require that at least one person has approved the merge, before it happens. This allows us to intercept overlooked bugs before they make it into main, and keeps us motivated to keep up with coding conventions as we know others will go through our code. In the merge request, we summerize the main changes as well as tagging the issue being completed.
 
-We use the automatically generated name for the merge requests. For branches with one commit it is the commit message, and for multiple commits it is “Resolve” plus the name of the issue referenced in the branch name. In addition, to keep main’s commit log clean and organized, we choose to squash the commits with the merge. This results in main’s commit log containing only the name of the merge, not the commit messages.
+We use the automatically generated name for the merge requests. For branches with one commit it is the commit message, and for multiple commits it is “Resolve” plus the name of the issue referenced in the branch name. In addition, to keep main’s commit log clean and organized, we choose to squash the commits with the merge. This results in main’s commit log containing only the name of the merge request, not the commit messages.
 
 ## Code quality
 
@@ -156,7 +159,7 @@ Prettier is a code formatting tool that ensures a uniform and visually pleasing 
 
 ### Linting
 
-We use ESLint as the project's linting tool which analyzes the code for potential issues, enforces coding standards, and promotes best practices, enhancing code maintainability and preventing bugs. Run linting by typing the following command in the terminal (Make sure you are in the folder _fullscreen_):
+We use ESLint as the project's linting tool which analyzes the code for potential issues, enforces coding standards, and promotes best practices, enhancing code maintainability and preventing bugs. Run linting by opening a new terminal and typing in the following command:
 
 ```
 cd fullscreen/
@@ -164,21 +167,20 @@ npm install
 npm run lint
 ```
 
-Currently, this project has one lint error and one lint warning. We were not able to fix these problems without causing the app to crash. We will focus on fixing these going forward.
-
 ## Project architecture
 
 ### Frontend
 
 Our frontend implementation is located in the _src_ folder within the folder _fullscreen_.
 
-In the _src_ folder under _recoil/atoms_ you can find the different atoms for state management. Furthermore, in _utilities_, there are three files containing various util functions used in different components and larger constants not well-suited in the more readable component files.
+In the _src_ folder under _recoil/atoms_ you can find the different atoms for state management. Furthermore, in _utilities_, we have one file containing various larger constants not well-suited in the more readable component files.
 
 All components are gathered in a _components_ folder and all pages are located in the _pages_ folder as per React project architecture conventions. Every component and page is located in a dedicated folder containing the source code tsx file and the styling css file. Furthermore, the types we have created to use in this project is located in _src/types_.
 
 On the same level as the _src_ folder, the _public_ folder is located which houses the browser tab icon.
 
-As for now, we only use Cypress for testing, which is its own folder _cypress_ within the folder _fullscreen_. The relevant tests lie in the folder _e2e_.
+We use Cypress for End-2-End testing and Vitest with coverage by v8 for our component tests. The Cypress tests can be located in the folder _cypress_ within the folder _fullscreen_. The relevant tests lie in the folder _e2e_.
+The component tests can be found in the folder _test_ inside _src_ inside _fullscreen_. Here the folder is divided into test files that are placed in the _component_ folder, the mock data that is found inside the _mocks_ folder and lastly a _setup.ts_ file for test environment setup.
 
 ### Backend
 
@@ -190,7 +192,7 @@ In the _src_ folder under _models_ you can also find the models used in the quer
 
 The FullScreen application prioritizes accessibility by sticking to the Accessibility Guidelines outlined by [W3Schools](https://www.w3schools.com/accessibility/). A fundamental aspect of our approach is to ensure that all HTML tags are appropriately equipped with role names and landmarks. Careful choosing of HTML elements makes it easier for assistive technologies like screen readers to smoothly interact with the elements on our website. In addition, we have strived to use relative units when sizing elements, so that the application also supports text resizing. Moreover, our application is optimized for keyboard navigation, incorporating essential elements such as [Visual Focus](https://www.w3schools.com/accessibility/accessibility_visual_focus.php) and [Skip Links](https://www.w3schools.com/accessibility/accessibility_skip_links.php). By adhering to these guidelines, we not only enhance the user experience for individuals with disabilities but also ensure that they can fully utilize the FullScreen application.
 
-Additionally, we have employed axeDevTools, a google chrome extension, to conduct accessibility scans of our web pages, ensuring that they meet accessibility standards without any issues. Furthermore, we have achieved a perfect accessibility rating of 100% using the Lighthouse testing tool.
+Additionally, we have employed axe DevTools, a Google Chrome extension, to perform accessibility scans on our web pages, ensuring adherence to accessibility standards. To get started with axe DevTools, install it as a Chrome extension from the [Chrome Web Store here](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd?pli=1) . Once installed, access axe DevTools through the Inspect menu, available as a dedicated tab. To commence an accessibility scan, click on "Scan ALL of my page," (the only option that is free). For a comprehensive evaluation, navigate to different pages and rerun the scan. Ensure the effectiveness of your accessibility enhancements by keeping the "Best Practice" option turned ON, guaranteeing a thorough examination against industry-leading accessibility standards.
 
 ## Sustainability
 
@@ -200,36 +202,37 @@ In order to mitigate user behavior characterized by frequent navigation between 
 
 Although we acknowledge that the inclusion of videos and images may raise sustainability concerns, they are essential to our application's core functionality. Removing these elements would compromise the intended user experience of our website.
 
+By using GraphQL we are able to only fetch the data needed, thus avoiding overfetching.
+
 ## Testing
 
-The technical testing phase for this application has just begun. We have already conducted initial End-to-End tests with Cypress.
+The testing phase for this application has successfully concluded, encompassing both usability testing, end-2-end, and component testing. Cypress was employed for end-2-end testing, ensuring the robustness of the application's functionality across its entirety. Concurrently, Vitest was utilized to validate the individual components, contributing to a thorough examination of the application's overall integrity. In addition to these efforts, usability testing was conducted with a colorblind individual, further enhancing our commitment to inclusivity. With testing now finalized, we are confident in the reliability, performance, and accessibility of the application.
 
 ### Usability testing
 
-Usability testing has been performed on one colorblind person to ensure that the colors used in the application are colorblind accessible. The test subject performed exploratory testing for five minutes, and reported no problems with accessibility of any of the elements in the app.
+Usability testing has been performed on one colorblind person to ensure that the colors used in the application are colorblind accessible. The test subject performed exploratory testing for five minutes, and reported no problems with accessibility or usability of any of the elements in the app.
 
 ### End-2-End Testing
-
-In the upcoming project phase, we will enhance and expand our testing procedures for E2E-testing.
 
 When deciding on a tool for end-2-end testing, we primarily considered two options: Cypress and Playwright. Our research revealed that Cypress is often recommended for beginners because it’s easy to use, has built-in features, shows real-time results, and has a welcoming community. On the other hand, Playwright, while more powerful and flexible, can be harder to learn and may require more effort for setup and configuration.
 
 Therefore, we chose Cypress for our end-2-end testing tool for two significant reasons. Firstly, it offers straightforward setup and configuration, making it easy for us to get started. Additionally, it includes an integrated test runner, simplifying test writing and execution. Secondly, Cypress provides extensive documentation and an active user community which makes it easier to find resources, get assistance and resolve issues. There are also many tutorials and example projects available that we have found useful to look at.
 
-In order to open Cypress and run the test, you have to ensure that both the backend and frontend are running, see the guide in the **Getting Started section**. Cypress uses localhost:5173 to run its test, so if you use another port than 5173, make sure you update it.
+In order to open Cypress and run the test, you have to ensure that both the backend and frontend are running, see the guide in the [Getting Started section](#getting-started). Cypress uses localhost:5173 to run its test, so if you use another port than 5173, make sure you update it.
 
-To open Cypress, go into folder _fullscreen_ and insert the following command:
+To open Cypress, open a new terminal and insert the following commands:
 
 ```
+cd fullscreen/
 npm install
 npm run cypress:open
 ```
 
 A new window will appear and you can follow these steps:
 
-Click on the card with _E2E Testing_
-Choose one of the browser
-Click on _Start E2E Testing in ‘browserOfYourChoice’ _
+Click on the card with _E2E Testing_\
+Choose one of the browsers \
+Click on \_Start E2E Testing in ‘browserOfYourChoice’\
 
 The chosen browser should open and show you a list of all the possible test files:
 
@@ -238,15 +241,55 @@ The chosen browser should open and show you a list of all the possible test file
 -   movie.cy.ts - tests for MoviePage.tsx
 -   navbar.cy.ts - tests for NavbarSearch.tsx
 -   search.cy.ts - tests for SearchPage.tsx
+-   error.cy.ts - tests for ErrorPage.tsx and general error-handling across pages
+    You can run the test by clicking on the file. In a window to the left, you can see all the tests that were run.
 
-You can run the test by clicking on the file. In a window to the left, you can see all the tests that were run.
+### Component testing
 
-Take note that these tests are just in their start phase and are not yet completed.
+We have implemented component tests, focusing particularly on render and snapshot tests. This approach ensures that our components not only function as expected but also maintain their intended appearance over time. We have also used mocking of data so that the tests operate with predefined mocks.
 
-## Reflection
+####Test Coverage Results
+The coverage report of all files covered with v8 is as follows:
 
-Since having a login option was not something the examiner would like us to have due to unnecessary time usage for creating a user for all applications, we decided to automatically create a unique user id when the application is visited. This id will be stored in localstorage and will therefore be reused when the user revisits the application. The id is used for a user's favorite list that will be stored in the database. This implementation of favorites would be bad in a real world scenario, since if the user clears his/hers web-data, we would end up with a database that contains a favorite list that no longer would be accessible.
+-   **Statement Coverage:** 95.81%
+-   **Branch Coverage:** 82.35%
+-   **Function Coverage:** 52.38%
+-   **Line Coverage:** 95.81%
 
-As of now it is possible to filter on genres that do not appear in the movies from the search result. This is something we will fix in the next phase, so that it is not possible to choose a filter that would give zero search results. As a quick fix, we have made the filter-dropdown available in the case of no matching movies to the search query, and added a line saying that the user can try changing the filter to see if there are any matching movies with other genres.
+To run tests and get a coverage report, open a new terminal and insert the following commands:
 
-In the VM version of the app, the name of the trailers includes an string of letters and numbers that should not be there. We were not able to fix it for this deliverable, but will work on it going forward.
+```
+cd fullscreen/
+npm install
+npm run coverage
+```
+
+####Component Tests
+We use a combination of render tests and snapshot tests to achieve this coverage:
+
+Render Tests: These tests validate that each component renders correctly in various scenarios and with different props. They help us ensure that the component's logic and output remain consistent.
+
+Snapshot Tests: Snapshot tests are crucial for maintaining the visual consistency of our components. They capture the rendered output of a component and compare it against a known good “snapshot”. This approach is particularly valuable for detecting unintended changes in the component’s UI.
+
+Because we have chosen to focus on render and snapshot tests in our component testing, most of the components’ functionality is tested in our End-2-End tests. Additionally we have tested component functionality through various usability tests on our test object as mentioned above.
+
+**Tested components**
+We have tested the following components in our project:
+
+-   Footer
+-   VideoPlayer
+-   MovieCard
+-   MovieList
+-   MovieCardCarousel
+-   Navbar
+-   _FavoriteButton: this component is tested in the MovieCard test to avoid duplicate code_
+
+To run tests only, open a new terminal and insert the following commands:
+
+```
+cd fullscreen/
+npm install
+npm run test
+```
+
+Additionally, we store our mocks GraphQL queries for favorites, movies, and users in the _mocks_ folder. The usage of mocking ensures that there are not any unexpected problems with real data fetching while running the tests. This way the tests can focus on testing the behavior of components and not fail because of wrong data.

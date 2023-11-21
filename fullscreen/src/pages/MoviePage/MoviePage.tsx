@@ -50,9 +50,11 @@ const MoviePage: React.FC = () => {
     }, [error, setError, navigate]);
 
     if (loading) {
-        <main>
-            <LoadingSpinner />
-        </main>;
+        return (
+            <main>
+                <LoadingSpinner />
+            </main>
+        );
     }
 
     if (data) {

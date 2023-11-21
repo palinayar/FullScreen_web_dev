@@ -61,7 +61,7 @@ const ControlledCarousel = ({ movies }: CarouselProps) => {
     const items = [];
     for (let i = 0; i < movies.length; i += cardsPerView) {
         items.push(
-            <Carousel.Item key={i}>
+            <Carousel.Item key={i} data-test="carousel-list">
                 <MovieList movies={movies.slice(i, i + cardsPerView)} />
             </Carousel.Item>
         );
@@ -74,6 +74,7 @@ const ControlledCarousel = ({ movies }: CarouselProps) => {
             activeIndex={index}
             onSelect={handleSelect}
             data-bs-theme="white"
+            data-test="carousel"
         >
             {items}
         </Carousel>

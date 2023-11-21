@@ -18,11 +18,14 @@ interface MovieListProps {
  * @returns {JSX.Element} The rendered MovieList component.
  */
 const MovieList = ({ movies }: MovieListProps) => {
-    if (!movies || !Array.isArray(movies)) {
-        return <div>No movies to display.</div>;
+    if (!movies || !Array.isArray(movies) || movies.length === 0) {
+        return <div data-test="empty-list-div">No movies to display.</div>;
     }
     return (
-        <section className="movie-card-container">
+        <section
+            className="movie-card-container"
+            data-test="movie-card-container"
+        >
             {movies.map((movie, index) => (
                 <MovieCard key={index} movie={movie} />
             ))}

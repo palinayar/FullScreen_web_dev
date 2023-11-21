@@ -1,0 +1,16 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Footer > matches snapshot 1`] = `
+<footer
+  aria-label="footer"
+  class="bottom bg-dark text-center text-white"
+  data-test="footer"
+  role="contentinfo"
+>
+  <section
+    class="black text-center p-3"
+  >
+    © 2023 Copyright: FullScreen | All Rights Reserved
+  </section>
+</footer>
+`;

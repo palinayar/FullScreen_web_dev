@@ -1,0 +1,103 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Navbar > renders navbar correctly 1`] = `
+<nav
+  class="sticky-top style-navbar navbar navbar-expand-md navbar-light"
+  data-bs-theme="dark"
+  data-test="search-bar"
+>
+  <div
+    class="container-fluid"
+  >
+    <a
+      aria-current="page"
+      class="logo navbar-brand active"
+      data-test="home-page-button"
+      href="/"
+    >
+      <section
+        class="d-flex align-items-center"
+      >
+        <svg
+          aria-hidden="true"
+          fill="currentColor"
+          height="1em"
+          stroke="currentColor"
+          stroke-width="0"
+          viewBox="0 0 512 512"
+          width="1em"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M266 51.727c-39.32 0-71 31.68-71 71 0 39.319 31.68 71.002 71 71.002s71-31.683 71-71.002c0-39.32-31.68-71-71-71zm-144 32c-30.483 0-55 24.517-55 55 0 30.482 24.517 55.002 55 55.002s55-24.52 55-55.002c0-30.483-24.517-55-55-55zm-23 128v110.002h238V211.727zm350 4.648l-94 40.285v20.133l94 40.285zm-386 2.352v32h18v-32zm113 121.002v17.998h13.012l-51.123 136.275h19.222l51.507-136.275.382 136.275h18l.382-136.275 51.507 136.275h19.222l-51.123-136.275H260v-17.998c-28.003-.003-55.997 0-84 0z"
+          />
+        </svg>
+        <div
+          aria-label="Home page"
+          class="white ms-2"
+        >
+          FullScreen
+        </div>
+      </section>
+    </a>
+    <div
+      class="me-auto navbar-nav"
+    >
+      <a
+        class="nav-link"
+        data-test="favorite-page-button"
+        href="/Favorites"
+      >
+        <section
+          class="d-flex align-items-center"
+        >
+          <div
+            class="grey ms-2"
+          >
+            Favorites
+          </div>
+        </section>
+      </a>
+    </div>
+    <button
+      aria-controls="navbarScroll"
+      aria-label="Toggle navigation"
+      class="navbar-toggler collapsed"
+      type="button"
+    >
+      <span
+        class="navbar-toggler-icon"
+      />
+    </button>
+    <div
+      class="navbar-collapse collapse"
+      id="navbarScroll"
+    >
+      <form
+        class="d-flex align-search"
+      >
+        <input
+          aria-label="Search"
+          class="me-2 form-control"
+          data-test="search-input"
+          placeholder="Search for title, actor, director or release year"
+          type="search"
+          value=""
+        />
+        <a
+          class=""
+          data-test="search-button"
+          href="/search/"
+        >
+          <button
+            class="btn btn-outline-success"
+            type="button"
+          >
+            Search
+          </button>
+        </a>
+      </form>
+    </div>
+  </div>
+</nav>
+`;

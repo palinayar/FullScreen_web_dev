@@ -21,7 +21,11 @@ const ErrorPage = () => {
 
     return (
         <>
-            <header role="banner" className="error-page header">
+            <header
+                role="banner"
+                className="error-page header"
+                data-test="error-page-header"
+            >
                 <h1>Oops!</h1>
             </header>
             <main className="error-page">

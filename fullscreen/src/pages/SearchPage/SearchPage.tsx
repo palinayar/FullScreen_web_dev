@@ -177,7 +177,7 @@ const SearchPage = () => {
         if (movies.length === 0) {
             return (
                 <>
-                    <header role="banner">
+                    <header role="banner" data-test="search-page-header">
                         <h1 className="search-h1">Search Results</h1>
                     </header>
                     <main>

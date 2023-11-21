@@ -1,8 +1,8 @@
 // External imports
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
-import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 // Internal imports
 import MovieList from "../../components/MovieList/MovieList";
@@ -27,8 +27,8 @@ import "./FavoritesPage.css";
 
 const FavoritePage = () => {
     const userId = useRecoilValue(userState);
-    const setError = useSetRecoilState(errorState);
     const navigate = useNavigate();
+    const setError = useSetRecoilState(errorState);
 
     // After a refresh the recoil state is lost, so we need to fetch the userId from localStorage
     userId ? userId : JSON.parse(localStorage.getItem("userId")!);
@@ -41,52 +41,52 @@ const FavoritePage = () => {
     useEffect(() => {
         if (error) {
             console.log("An error occurred:", error);
-            setError("An error occurred while fetching favorite movies.");
+            setError("An error occurred while loading the favorite page.");
             navigate("/error");
         }
     }, [error, setError, navigate]);
 
-    if (loading) return <LoadingSpinner />;
-
-    if (!data && !loading) {
+    if (data)
         return (
-            <p>
-                No favorite movies available. Start adding your favorite movies!
-            </p>
-        );
-    }
-
-    useEffect(() => {
-        if (error) {
-            console.log("An error occurred:", error);
-            setError("An error occurred while fetching favorite movies.");
-            navigate("/error");
-        }
-    }, [error, setError, navigate]);
-
-    return (
-        <>
-            <style type="text/css">
-                {`
+            <>
+                <style type="text/css">
+                    {`
                     .movie-card-wrapper {
                         margin-bottom: 0.938rem;
                         margin-left: 0.938rem;
                         items-align: right;
                     }
         `}
-            </style>
-            <header id="main" role="banner" data-test="favorite-page-header">
-                <h1 className="fav-h1">Favorite Movies</h1>
-            </header>
-            <main>
-                <p className="favorite-num-movies">
-                    Number of favorite movies:{" "}
-                    {data.user.favoriteList.movies.length}
-                </p>
-                <MovieList movies={data.user.favoriteList.movies} />
-            </main>
-        </>
-    );
+                </style>
+                <header
+                    id="main"
+                    role="banner"
+                    data-test="favorite-page-header"
+                >
+                    <h1 className="fav-h1">Favorite Movies</h1>
+                </header>
+                <main>
+                    {loading ? (
+                        <LoadingSpinner />
+                    ) : data.user.favoriteList.movies.length === 0 ? (
+                        <p data-test="no-favorites">
+                            You have no movies in your favorites. Go to the home
+                            page and add some!
+                        </p>
+                    ) : (
+                        <>
+                            <p
+                                className="favorite-num-movies"
+                                data-test="number-favorites"
+                            >
+                                Number of favorite movies:{" "}
+                                {data.user.favoriteList.movies.length}
+                            </p>
+                            <MovieList movies={data.user.favoriteList.movies} />
+                        </>
+                    )}
+                </main>
+            </>
+        );
 };
-
 export default FavoritePage;

@@ -78,7 +78,7 @@ const HomePage = () => {
     useEffect(() => {
         if (error) {
             console.log("An error occurred:", error);
-            setError("Home page could not load.");
+            setError("An error occurred while loading the page.");
             navigate("/error");
         }
     }, [error, setError, navigate]);

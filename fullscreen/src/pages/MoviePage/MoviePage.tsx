@@ -1,17 +1,20 @@
 // External imports
-import React from "react";
+import React, { useEffect } from "react";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Table from "react-bootstrap/Table";
 import { useQuery } from "@apollo/client";
+import { useNavigate } from "react-router-dom";
+import { useSetRecoilState } from "recoil";
 
 // Internal imports
 import FavoriteButton from "../../components/FavoriteButton/FavoriteButton";
 import { Movie } from "../../types/MovieTypes";
 import { GET_MOVIE_BY_ID } from "../../graphql/movies/movieQueries";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
+import { errorState } from "../../recoil/atoms/errorState";
 
 // CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -29,6 +32,8 @@ const MoviePage: React.FC = () => {
     const pathnameParts = window.location.pathname.split("/");
     const idIndex = pathnameParts.indexOf("movies");
     const movieId = pathnameParts[idIndex + 1];
+    const navigate = useNavigate();
+    const setError = useSetRecoilState(errorState);
 
     const { data, loading, error } = useQuery(GET_MOVIE_BY_ID, {
         variables: {
@@ -36,9 +41,13 @@ const MoviePage: React.FC = () => {
         },
     });
 
-    if (error) {
-        return <h1 className="movie-not-found">Movie not found</h1>;
-    }
+    useEffect(() => {
+        if (error) {
+            console.log("An error occurred:", error);
+            setError(error.message);
+            navigate("/error");
+        }
+    }, [error, setError, navigate]);
 
     if (loading) {
         <main>

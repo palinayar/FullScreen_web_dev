@@ -108,8 +108,13 @@ export const resolvers = {
          *
          * @returns JavaScipt object containing a list of Movie objects
          */
-        getMovies: async (): Promise<Array<IMovie>> => {
-            return await MovieModel.find({}).lean();
+        getMovies: async (): Promise<Array<IMovie> | string> => {
+            try {
+                return await MovieModel.find({}).lean();
+            } catch (error) {
+                console.error("Error fetching movies:", error);
+                return "Failed to fetch movies";
+            }
         },
 
         /**
@@ -118,8 +123,15 @@ export const resolvers = {
          * @param id database ID of a movie
          * @returns JavaScipt object containing a Movie object with id matching id parameter
          */
-        getMovie: async (_: any, { id }: any): Promise<IMovie | null> => {
-            return await MovieModel.findById(id).lean();
+        getMovie: async (_: any, { id }: any): Promise<IMovie | string> => {
+            try {
+                const movie = await MovieModel.findById(id).lean();
+                if (!movie) return "Movie not found";
+                return movie;
+            } catch (error) {
+                console.error(`Error fetching movie with ID ${id}:`, error);
+                return "Failed to fetch movie";
+            }
         },
 
         /**
@@ -128,10 +140,17 @@ export const resolvers = {
          * @param title title of movie to find
          * @returns JavaScipt object containing a Movie object with title matching the title parameter
          */
-        searchMovieByTitle: async (_, { title }): Promise<IMovie | null> => {
-            return await MovieModel.findOne({
-                Series_Title: { $regex: title, $options: "i" },
-            }).lean();
+        searchMovieByTitle: async (_, { title }): Promise<IMovie | string> => {
+            try {
+                const movie = await MovieModel.findOne({
+                    Series_Title: { $regex: title, $options: "i" },
+                }).lean();
+                if (!movie) return "Movie not found";
+                return movie;
+            } catch (error) {
+                console.error("Error searching movie by title:", error);
+                return "Failed to search movie by title";
+            }
         },
 
         /**
@@ -147,47 +166,51 @@ export const resolvers = {
         searchMoviesBySubstring: async (
             _,
             { substring, sortParam, genre, displayCount }
-        ): Promise<Array<IMovie> | null> => {
-            const regex = new RegExp(substring, "i");
-            const orConditions = [
-                { Series_Title: { $regex: regex } },
-                { Star1: { $regex: regex } },
-                { Star2: { $regex: regex } },
-                { Star3: { $regex: regex } },
-                { Star4: { $regex: regex } },
-                { Director: { $regex: regex } },
-            ];
+        ): Promise<Array<IMovie> | string> => {
+            try {
+                const regex = new RegExp(substring, "i");
+                const orConditions = [
+                    { Series_Title: { $regex: regex } },
+                    { Star1: { $regex: regex } },
+                    { Star2: { $regex: regex } },
+                    { Star3: { $regex: regex } },
+                    { Star4: { $regex: regex } },
+                    { Director: { $regex: regex } },
+                ];
 
-            // Check if substring is not empty and is numeric
-            if (substring && !isNaN(substring)) {
-                orConditions.push({
-                    Released_Year: parseInt(substring, 10),
-                } as any);
-            }
+                // Check if substring is not empty and is numeric
+                if (substring && !isNaN(substring)) {
+                    orConditions.push({
+                        Released_Year: parseInt(substring, 10),
+                    } as any);
+                }
 
-            const queryConditions =
-                genre.length > 0
-                    ? {
-                          $and: [
-                              { $or: orConditions },
-                              {
-                                  Genre: {
-                                      $in: genre.map(
-                                          (genre: string) =>
-                                              new RegExp(genre, "i")
-                                      ),
+                const queryConditions =
+                    genre.length > 0
+                        ? {
+                              $and: [
+                                  { $or: orConditions },
+                                  {
+                                      Genre: {
+                                          $in: genre.map(
+                                              (genre: string) =>
+                                                  new RegExp(genre, "i")
+                                          ),
+                                      },
                                   },
-                              },
-                          ],
-                      }
-                    : { $or: orConditions }; // Skip genre filtering if genre is empty
+                              ],
+                          }
+                        : { $or: orConditions }; // Skip genre filtering if genre is empty
 
-            const result = await MovieModel.find(queryConditions)
-                .sort([sortParam])
-                .limit(displayCount)
-                .lean();
-
-            return result;
+                const result = await MovieModel.find(queryConditions)
+                    .sort([sortParam])
+                    .limit(displayCount)
+                    .lean();
+                return result;
+            } catch (error) {
+                console.error("Error searching movies by substring:", error);
+                return "Failed to search movies by substring";
+            }
         },
 
         /**
@@ -197,45 +220,53 @@ export const resolvers = {
          * @param substring string to search matches for
          * @returns Array of unique genres matching the given parameters
          */
-        getMatchingGenres: async (_, { substring }): Promise<string[]> => {
-            const regex = new RegExp(substring, "i");
-            const orConditions = [
-                { Series_Title: { $regex: regex } },
-                { Star1: { $regex: regex } },
-                { Star2: { $regex: regex } },
-                { Star3: { $regex: regex } },
-                { Star4: { $regex: regex } },
-                { Director: { $regex: regex } },
-            ];
+        getMatchingGenres: async (
+            _,
+            { substring }
+        ): Promise<string[] | string> => {
+            try {
+                const regex = new RegExp(substring, "i");
+                const orConditions = [
+                    { Series_Title: { $regex: regex } },
+                    { Star1: { $regex: regex } },
+                    { Star2: { $regex: regex } },
+                    { Star3: { $regex: regex } },
+                    { Star4: { $regex: regex } },
+                    { Director: { $regex: regex } },
+                ];
 
-            // Check if substring is not empty and is numeric
-            if (substring && !isNaN(substring)) {
-                orConditions.push({
-                    Released_Year: parseInt(substring, 10),
-                } as any);
+                // Check if substring is not empty and is numeric
+                if (substring && !isNaN(substring)) {
+                    orConditions.push({
+                        Released_Year: parseInt(substring, 10),
+                    } as any);
+                }
+
+                const queryConditions = { $or: orConditions };
+
+                const result = await MovieModel.find(queryConditions).lean();
+
+                // Extract unique genres from the result
+                const genres = Array.from(
+                    new Set(
+                        result.reduce((acc, movie) => {
+                            if (movie.Genre && movie.Genre.length > 0) {
+                                // Split each genre string into individual genres
+                                const individualGenres = movie.Genre.split(
+                                    ","
+                                ).map((genre) => genre.trim());
+                                acc = acc.concat(individualGenres);
+                            }
+                            return acc;
+                        }, [])
+                    )
+                );
+
+                return genres;
+            } catch (error) {
+                console.error("Error getting matching genres:", error);
+                return "Failed to get matching genres";
             }
-
-            const queryConditions = { $or: orConditions };
-
-            const result = await MovieModel.find(queryConditions).lean();
-
-            // Extract unique genres from the result
-            const genres = Array.from(
-                new Set(
-                    result.reduce((acc, movie) => {
-                        if (movie.Genre && movie.Genre.length > 0) {
-                            // Split each genre string into individual genres
-                            const individualGenres = movie.Genre.split(",").map(
-                                (genre) => genre.trim()
-                            );
-                            acc = acc.concat(individualGenres);
-                        }
-                        return acc;
-                    }, [])
-                )
-            );
-
-            return genres;
         },
 
         /**
@@ -247,13 +278,20 @@ export const resolvers = {
         searchMoviesByTitles: async (
             _,
             { titles }
-        ): Promise<Array<IMovie> | null> => {
-            const query = {
-                Series_Title: {
-                    $in: titles.map((title: string) => new RegExp(title, "i")),
-                },
-            };
-            return await MovieModel.find(query).lean();
+        ): Promise<Array<IMovie> | string> => {
+            try {
+                const query = {
+                    Series_Title: {
+                        $in: titles.map(
+                            (title: string) => new RegExp(title, "i")
+                        ),
+                    },
+                };
+                return await MovieModel.find(query).lean();
+            } catch (error) {
+                console.error("Error searching movies by titles:", error);
+                return "Failed to search movies by titles";
+            }
         },
 
         /**
@@ -271,7 +309,7 @@ export const resolvers = {
                 return user;
             } catch (error) {
                 console.error("Error fetching user:", error);
-                return error.message;
+                return "Failed to fetch user";
             }
         },
     },
@@ -303,7 +341,7 @@ export const resolvers = {
                 return favoriteList;
             } catch (error) {
                 console.error("Error fetching favorite list:", error);
-                return error.message;
+                return "Failed to fetch favorite list";
             }
         },
     },
@@ -321,7 +359,7 @@ export const resolvers = {
                 return await movie.save();
             } catch (error) {
                 console.error("Error adding movie:", error);
-                return error.message;
+                return "Failed to add movie";
             }
         },
 
@@ -346,7 +384,7 @@ export const resolvers = {
                 return updatedMovie;
             } catch (error) {
                 console.error("Error updating movie:", error);
-                return error.message;
+                return "Failed to update movie";
             }
         },
 
@@ -365,7 +403,7 @@ export const resolvers = {
                 return true;
             } catch (error) {
                 console.error("Error deleting movie:", error);
-                return error.message;
+                return "Failed to delete movie";
             }
         },
 
@@ -407,7 +445,7 @@ export const resolvers = {
                 return updatedUser;
             } catch (error) {
                 console.error("Error updating user:", error);
-                return error.message;
+                return "Failed to update user";
             }
         },
 
@@ -421,7 +459,7 @@ export const resolvers = {
         addMovieToFavoriteList: async (
             _,
             { userId, movieId }
-        ): Promise<IFavoriteList> => {
+        ): Promise<IFavoriteList | string> => {
             try {
                 const user = await UserModel.findById(userId);
                 const favoriteListId = user.favoriteListId;
@@ -436,7 +474,7 @@ export const resolvers = {
                 return favoriteList;
             } catch (error) {
                 console.error("Error adding movie to favorite list:", error);
-                return error.message;
+                return "Failed to add movie to favorite list";
             }
         },
 
@@ -450,7 +488,7 @@ export const resolvers = {
         removeMovieFromFavoriteList: async (
             _,
             { userId, movieId }
-        ): Promise<IFavoriteList> => {
+        ): Promise<IFavoriteList | string> => {
             try {
                 const user = await UserModel.findById(userId);
                 const favoriteListId = user.favoriteListId;
@@ -470,7 +508,7 @@ export const resolvers = {
                     "Error removing movie from favorite list:",
                     error
                 );
-                return error.message;
+                return "Failed to remove movie from favorite list";
             }
         },
     },

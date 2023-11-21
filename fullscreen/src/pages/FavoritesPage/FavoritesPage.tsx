@@ -1,6 +1,8 @@
 // External imports
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 // Internal imports
 import MovieList from "../../components/MovieList/MovieList";
@@ -8,6 +10,7 @@ import { GET_FAVORITE_MOVIES } from "../../graphql/favorites/favoritesQueries";
 import { userState } from "../../recoil/atoms/userState";
 import LoadingSpinner from "../../components/LoadingSpinner/LoadingSpinner";
 import { Movie } from "../../types/MovieTypes";
+import { errorState } from "../../recoil/atoms/errorState";
 
 // CSS/Style imports
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -25,6 +28,8 @@ import "./FavoritesPage.css";
 
 const FavoritePage = () => {
     const userId = useRecoilValue(userState);
+    const setError = useSetRecoilState(errorState);
+    const navigate = useNavigate();
 
     // After a refresh the recoil state is lost, so we need to fetch the userId from localStorage
     userId ? userId : JSON.parse(localStorage.getItem("userId")!);
@@ -34,14 +39,17 @@ const FavoritePage = () => {
         variables: { userId: userId },
     });
 
-    if (error) {
-        console.log("Error fetching favorite movies", error);
-        return <p>An error occurred while fetching favorite movies.</p>;
-    }
-
     const favoriteMovies: Movie[] = loading
         ? []
         : data.user.favoriteList.movies;
+
+    useEffect(() => {
+        if (error) {
+            console.log("An error occurred:", error);
+            setError("An error occurred while fetching favorite movies.");
+            navigate("/error");
+        }
+    }, [error, setError, navigate]);
 
     return (
         <>

@@ -101,7 +101,9 @@ const NavbarSearch = () => {
                             data-test="search-input"
                             aria-label="Search"
                             value={searchString}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) =>
+                                setSearch(e.target.value.trimStart())
+                            }
                         />
                         <NavLink to={"/search/"} data-test="search-button">
                             <Button variant="outline-success">Search</Button>

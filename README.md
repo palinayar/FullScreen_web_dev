@@ -261,8 +261,8 @@ We have implemented component tests, focusing particularly on render and snapsho
 The coverage report of all files covered with v8 is as follows:
 
 -   **Statement Coverage:** 95.81%
--   **Branch Coverage:** 82.35%
--   **Function Coverage:** 52.38%
+-   **Branch Coverage:** 67.50%
+-   **Function Coverage:** 50.00%
 -   **Line Coverage:** 95.81%
 
 To run tests and get a coverage report, open a new terminal and insert the following commands:

@@ -1,6 +1,7 @@
 // External imports
 import React, { useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCirclePlay } from "@fortawesome/free-solid-svg-icons/faCirclePlay";
 import { faVolumeXmark } from "@fortawesome/free-solid-svg-icons/faVolumeXmark";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons/faVolumeHigh";
 
@@ -32,37 +33,37 @@ const VideoPlayer: React.FC<videoProps> = ({
     onVideoEnd,
 }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-
+    const video = videoRef.current;
+    const [isPlaying, setIsPlaying] = React.useState(false);
     /**
      * Toggles play and pause of the video when the container is clicked.
      */
     const handlePlayPause = () => {
-        const video = videoRef.current;
         if (video) {
-            video.paused ? video.play() : video.pause();
+            if (video.paused) {
+                video.play();
+                setIsPlaying(true);
+            } else {
+                video.pause();
+                setIsPlaying(false);
+            }
             return true;
         }
     };
 
     useEffect(() => {
-        const video = videoRef.current;
-        if (video) {
-            if (isActive) {
-                video.play();
-            } else {
-                video.pause();
-            }
+        if (video && !isActive) {
+            video.pause();
         }
     }, [isActive]);
 
     useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.muted = isMuted;
+        if (video) {
+            video.muted = isMuted;
         }
     }, [isMuted]);
 
     useEffect(() => {
-        const video = videoRef.current;
         if (video) {
             video.onended = () => {
                 onVideoEnd();
@@ -87,7 +88,6 @@ const VideoPlayer: React.FC<videoProps> = ({
                     onClick={handlePlayPause}
                     ref={videoRef}
                     playsInline
-                    autoPlay
                     muted
                     style={{ width: "100%" }}
                     data-test="video"
@@ -103,10 +103,22 @@ const VideoPlayer: React.FC<videoProps> = ({
                 >
                     <FontAwesomeIcon
                         icon={isMuted ? faVolumeXmark : faVolumeHigh}
-                        className="icon-size"
+                        className="icon-mute-size"
                         data-test="volume-icon"
                     />
                 </button>
+                {isPlaying ? null : (
+                    <button
+                        className="play-btn"
+                        aria-label="play button"
+                        onClick={handlePlayPause}
+                    >
+                        <FontAwesomeIcon
+                            icon={faCirclePlay}
+                            className="icon-play-size"
+                        />
+                    </button>
+                )}
                 <p className="video-title">Staff picks: {title}</p>
             </section>
         </section>

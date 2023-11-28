@@ -3,9 +3,7 @@
 exports[`VideoPlayer > matches snapshot 1`] = `
 [
   <video
-    autoplay=""
     data-test="video"
-    loop=""
     playsinline=""
     style="width: 100%;"
   >

@@ -1,20 +1,32 @@
 // External imports
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 // Internal imports
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 
 describe("VideoPlayer", () => {
     const testSrc = "../../assets/videos/LegoBatman.mp4";
+    const mockToggleMute = vi.fn();
+    const mockOnVideoEnd = vi.fn();
 
     beforeEach(() => {
-        render(<VideoPlayer src={testSrc} title={"Lego Batman"} />);
+        render(
+            <VideoPlayer
+                src={testSrc}
+                title={"Lego Batman"}
+                isActive={false}
+                isMuted={false}
+                onToggleMute={mockToggleMute}
+                onVideoEnd={mockOnVideoEnd}
+            />
+        );
     });
 
     afterEach(() => {
         cleanup();
+        vi.clearAllMocks();
     });
 
     it("matches snapshot", () => {
@@ -29,21 +41,19 @@ describe("VideoPlayer", () => {
         expect(sourceElement).toHaveAttribute("src", testSrc);
     });
 
-    it("changes icon on mute button click", async () => {
+    it("calls toggleMute on mute button click", async () => {
         const muteButton = screen.getByTestId("mute-button");
-
-        expect(muteButton).toHaveAttribute("data-muted", "muted");
 
         userEvent.click(muteButton);
 
         await waitFor(() => {
-            expect(muteButton).toHaveAttribute("data-muted", "unmuted");
+            expect(mockToggleMute).toHaveBeenCalled();
         });
 
         userEvent.click(muteButton);
 
         await waitFor(() => {
-            expect(muteButton).toHaveAttribute("data-muted", "muted");
+            expect(mockToggleMute).toHaveBeenCalledTimes(2);
         });
     });
 

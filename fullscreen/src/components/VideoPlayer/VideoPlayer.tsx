@@ -1,5 +1,5 @@
 // External imports
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faVolumeXmark } from "@fortawesome/free-solid-svg-icons/faVolumeXmark";
 import { faVolumeHigh } from "@fortawesome/free-solid-svg-icons/faVolumeHigh";
@@ -14,12 +14,24 @@ import "./VideoPlayer.css";
  * @param {string} props.src The source URL of the video.
  * @returns The rendered JSX element.
  */
-const VideoPlayer: React.FC<{ src: string; title: string }> = ({
+
+interface videoProps {
+    src: string;
+    title: string;
+    isActive: boolean;
+    isMuted: boolean;
+    onToggleMute: () => void;
+    onVideoEnd: () => void;
+}
+const VideoPlayer: React.FC<videoProps> = ({
     src,
     title,
+    isActive,
+    isMuted,
+    onToggleMute,
+    onVideoEnd,
 }) => {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const [isMuted, setIsMuted] = useState(true);
 
     /**
      * Toggles play and pause of the video when the container is clicked.
@@ -32,6 +44,32 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
         }
     };
 
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video) {
+            if (isActive) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+    }, [isActive]);
+
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.muted = isMuted;
+        }
+    }, [isMuted]);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video) {
+            video.onended = () => {
+                onVideoEnd();
+            };
+        }
+    }, [onVideoEnd]);
+
     /**
      * Toggles mute and unmute of the video when the mute button is clicked.
      *
@@ -39,11 +77,7 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
      */
     const handleMuteUnmute = (e: React.MouseEvent) => {
         e.stopPropagation();
-        const video = videoRef.current;
-        if (video) {
-            video.muted = !video.muted;
-            setIsMuted(video.muted);
-        }
+        onToggleMute();
     };
 
     return (
@@ -52,7 +86,6 @@ const VideoPlayer: React.FC<{ src: string; title: string }> = ({
                 <video
                     onClick={handlePlayPause}
                     ref={videoRef}
-                    loop
                     playsInline
                     autoPlay
                     muted

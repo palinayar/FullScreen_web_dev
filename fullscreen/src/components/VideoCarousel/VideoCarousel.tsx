@@ -1,5 +1,6 @@
 // External imports
 import { Carousel } from "react-bootstrap";
+import { useState } from "react";
 
 // Internal imports
 import videoFile1 from "../../assets/videos/LegoBatman.mp4";
@@ -24,6 +25,9 @@ import "./VideoCarousel.css";
  * @returns The rendered VideoCarousel component.
  */
 const VideoCarousel = () => {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [isMuted, setIsMuted] = useState(true);
+
     const movieTrailers = [
         videoFile1,
         videoFile2,
@@ -35,11 +39,37 @@ const VideoCarousel = () => {
     ];
     const titles = trailerTitles;
 
+    //Handles the selection of a carousel item.
+    const handleSelect = (selectedIndex: number) => {
+        setActiveIndex(selectedIndex);
+    };
+
+    const toggleMute = () => {
+        setIsMuted(!isMuted);
+    };
+
+    const handleVideoEnd = () => {
+        const nextIndex = (activeIndex + 1) % movieTrailers.length;
+        setActiveIndex(nextIndex);
+    };
+
     return (
-        <Carousel className="carousel">
+        <Carousel
+            className="carousel"
+            activeIndex={activeIndex}
+            onSelect={handleSelect}
+            interval={null}
+        >
             {movieTrailers.map((videoSrc, index) => (
-                <Carousel.Item key={index} interval={30000}>
-                    <VideoPlayer src={videoSrc} title={titles[index]} />
+                <Carousel.Item key={index}>
+                    <VideoPlayer
+                        src={videoSrc}
+                        title={titles[index]}
+                        isActive={index === activeIndex}
+                        isMuted={isMuted}
+                        onToggleMute={toggleMute}
+                        onVideoEnd={handleVideoEnd}
+                    />
                 </Carousel.Item>
             ))}
         </Carousel>

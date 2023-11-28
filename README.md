@@ -167,6 +167,14 @@ npm install
 npm run lint
 ```
 
+For running linting in the backend, open a new folder and run:
+
+```
+cd backend/
+npm install
+npm run lint
+```
+
 ## Project architecture
 
 ### Frontend

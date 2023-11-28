@@ -55,13 +55,13 @@ const VideoPlayer: React.FC<videoProps> = ({
         if (video && !isActive) {
             video.pause();
         }
-    }, [isActive]);
+    }, [isActive, video]);
 
     useEffect(() => {
         if (video) {
             video.muted = isMuted;
         }
-    }, [isMuted]);
+    }, [isMuted, video]);
 
     useEffect(() => {
         if (video) {
@@ -69,7 +69,7 @@ const VideoPlayer: React.FC<videoProps> = ({
                 onVideoEnd();
             };
         }
-    }, [onVideoEnd]);
+    }, [onVideoEnd, video]);
 
     /**
      * Toggles mute and unmute of the video when the mute button is clicked.

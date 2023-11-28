@@ -1,10 +1,20 @@
 // External imports
 import { gql } from "graphql-tag";
+import mongoose from "mongoose";
 
 // Internal imports
 import { MovieModel, IMovie } from "./models/movie";
 import { IUser, UserModel } from "./models/user";
 import { FavoriteListModel, IFavoriteList } from "./models/favorites";
+
+type Condition =
+    | { Series_Title: { $regex: RegExp } }
+    | { Star1: { $regex: RegExp } }
+    | { Star2: { $regex: RegExp } }
+    | { Star3: { $regex: RegExp } }
+    | { Star4: { $regex: RegExp } }
+    | { Director: { $regex: RegExp } }
+    | { Released_Year: number };
 
 export const typeDefs = gql`
     type Movie {
@@ -123,7 +133,10 @@ export const resolvers = {
          * @param id database ID of a movie
          * @returns JavaScipt object containing a Movie object with id matching id parameter
          */
-        getMovie: async (_: any, { id }: any): Promise<IMovie | string> => {
+        getMovie: async (
+            _,
+            { id }: mongoose.Types.ObjectId
+        ): Promise<IMovie | string> => {
             try {
                 const movie = await MovieModel.findById(id).lean();
                 if (!movie) return "Movie not found";
@@ -169,7 +182,7 @@ export const resolvers = {
         ): Promise<Array<IMovie> | string> => {
             try {
                 const regex = new RegExp(substring, "i");
-                const orConditions = [
+                const orConditions: Condition[] = [
                     { Series_Title: { $regex: regex } },
                     { Star1: { $regex: regex } },
                     { Star2: { $regex: regex } },
@@ -182,7 +195,7 @@ export const resolvers = {
                 if (substring && !isNaN(substring)) {
                     orConditions.push({
                         Released_Year: parseInt(substring, 10),
-                    } as any);
+                    });
                 }
 
                 const queryConditions =
@@ -226,7 +239,7 @@ export const resolvers = {
         ): Promise<string[] | string> => {
             try {
                 const regex = new RegExp(substring, "i");
-                const orConditions = [
+                const orConditions: Condition[] = [
                     { Series_Title: { $regex: regex } },
                     { Star1: { $regex: regex } },
                     { Star2: { $regex: regex } },
@@ -239,7 +252,7 @@ export const resolvers = {
                 if (substring && !isNaN(substring)) {
                     orConditions.push({
                         Released_Year: parseInt(substring, 10),
-                    } as any);
+                    });
                 }
 
                 const queryConditions = { $or: orConditions };

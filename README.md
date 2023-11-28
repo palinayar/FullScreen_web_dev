@@ -200,7 +200,7 @@ Dark mode offers not only visual comfort, but it also contributes to energy cons
 
 In order to mitigate user behavior characterized by frequent navigation between pages, known as the "jojo-behavior", we have incorporated a 'favorite' button in the top-right corner of each movie card. This feature allows users to favorite their movies without the need to access individual movie pages.
 
-Although we acknowledge that the inclusion of videos and images may raise sustainability concerns, they are essential to our application's core functionality. Removing these elements would compromise the intended user experience of our website.
+Although we acknowledge that the inclusion of videos and images may raise sustainability concerns, they are essential to our application's core functionality. Removing these elements would compromise the intended user experience of our website. With the latest update videos are no longer being automatically played. This was implemented to avoid unnecessarily energy usage.
 
 By using GraphQL we are able to only fetch the data needed, thus avoiding overfetching.
 

@@ -30,11 +30,39 @@
     }
 }
 
-.icon-size {
+.icon-mute-size {
     @media (max-width: 31rem) {
         height: 1rem;
         width: 1rem;
         margin: 0 0 2rem 0;
+    }
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust for the button's own size */
+    height: 4rem;
+    width: 6rem;
+    background: #cc4adaa4;
+    color: whitesmoke;
+    border: none;
+    border-radius: 0.3rem;
+    display: flex; /* Use flexbox */
+    justify-content: center; /* Center horizontally in flex container */
+    align-items: center; /* Center vertically in flex container */
+    @media (max-width: 31rem) {
+        height: 2rem;
+        width: 3rem;
+    }
+}
+.icon-play-size {
+    height: 2rem;
+    width: 2rem;
+    @media (max-width: 31rem) {
+        height: 1rem;
+        width: 1rem;
     }
 }
 
